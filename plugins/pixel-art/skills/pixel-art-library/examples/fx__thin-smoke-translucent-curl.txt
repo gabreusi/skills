@@ -1,0 +1,40 @@
+EXAMPLE 12x16 px, 2 panels, one legend; letters rise with L (OKLab 0-100); rows, cols from 1; after panel 1, - = unchanged, rows end at their last change
+SHOWS: thin smoke 4 (rows 10-16), a step off the rock 1 behind it; FRAME 2 redraws it a little further along its curve: the changes run diagonally (rows 9-13)
+legend: 1 L26 dull crimson; 2 L33 red; 3 L36 dull crimson; 4 L39 red; 5 L42 dull crimson; 6 L60 red
+USE the pattern at your own size and palette, never these pixels.
+```
+FRAME 0 (70 ms)
+111111111166
+111111111166
+111111111166
+111111111166
+111111111166
+111111111166
+111111111136
+111111111116
+111111111116
+444111111116
+444411114336
+144441114434
+144444111553
+444444444555
+124444444555
+111441144555
+FRAME 2 (70 ms)
+-
+-
+--3
+-
+-
+-
+-
+-
+--4
+---4
+----4---5
+-----4---5
+------4
+-
+-1------5
+-2
+```

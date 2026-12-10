@@ -1,0 +1,116 @@
+# Construction sheet: how artists build one subject, restated as data a maker can place on a canvas.
+# Copy this file, fill every field, then run:  scripts/construction.py check <file>
+#                                              scripts/construction.py sketch <file> --steps --out sketch.png
+# Made by playbooks/research-a-construction.md. A worked sheet: constructions/head-front.yaml.
+#
+# Rules the checker holds:
+# - Every number is a named entry under `values` with a basis. Steps, landmarks, guides and all prose
+#   refer to it by name ({name} in prose, the bare name in an expression). A digit anywhere else is an error
+#   (a `why`, a disagreement's `reading` and `owner_notes` may hold numbers: they report, they do not instruct).
+#   Sources often agree on a form and state no number: say so with `sources` on the step or the shape fact,
+#   and mark the sizes as choices. A count a variant changes must change what is drawn, or it is prose.
+# - Expressions are arithmetic on names: value names, `landmark.x`, `landmark.y`, + - * / and brackets.
+#   The only free numbers are 0, 1 and 2 (a sign, a mirror, a half). Anything else is a proportion: name it.
+# - Every step names the guides or landmarks that draw it. A step that cannot be drawn is advice: rewrite
+#   it until it names two landmarks, or drop it.
+# - No address, site, author or title of a source, no quoted sentence, no picture. Sources are s1, s2, ...
+#   with a few words on what kind of source each is; their addresses go to the private index (`add --sources`).
+# - Text inside a one-line {...} that holds a comma or a colon must be quoted.
+
+sheet: 1
+subject: <lower-case-words-with-hyphens>      # the file is <subject>.yaml
+title: <the subject and the view, in a few words>
+area: <body | clothing | landscape | object>
+aliases: [<every word a request might use for it>, <...>]     # the lookup matches these
+default: <what the sheet's numbers draw when no variant is asked: which body, which kind of tree>
+# base: <subject of the sheet this one is drawn on>   # a garment on a body: its landmarks become yours;
+#                                                     # then leave out `unit` and `frame`. Measure from the
+#                                                     # base's landmarks and values, never from the origin, so
+#                                                     # your sheet follows the base's variants (a child, a chibi)
+# code: <pixkit.module>                               # only when a module runs this sheet
+
+covers:
+  views: [<front | side | three-quarter | top-down | isometric | ...>]
+  sizes: <the range in pixels it is meant for, with the limits as {values}>
+  styles: [<realistic | anime | chibi | cartoon | ...>]
+not_covered:                                  # say what the sheet does not do; at least one line
+  - <a view, a pose, a size or a kind of the subject that needs its own sheet>
+
+unit: {name: <short name>, is: <what one unit measures on the subject>}     # one unit for everything
+frame: {origin: <where x = 0 and y = 0 lie on the subject>, y: <down | up>}  # x runs to the viewer's right
+
+values:
+  # Stated by two or more independent sources that agree:
+  <name>: {value: <number or fraction such as 2/3>, basis: sourced, sources: [s1, s2], is: <what it measures>}
+  # Stated by one source, or by none: a choice, with the reason. "Not stated" stays visible here.
+  <name>: {value: <number>, basis: choice, why: "<no source read states it; why this value>", is: <what it measures>}
+  # Arithmetic on other values:
+  <name>: {from: <expression>, basis: derived, is: <what it measures>}
+
+steps:                                        # in the order a tutorial draws them; at least three. Go down to the
+                                              # smallest form that reads (a tree's leaf clump, a fold, a plank),
+                                              # not only the block-in: a maker paints what the last step leaves.
+                                              # Say in a step how the final outline departs from its guide
+                                              # (an ellipse becomes a run of uneven clumps), or the guide gets painted
+  - do: "<one action, as arithmetic on the unit or between named landmarks; numbers as {name}>"
+    guides: [<guide ids this step draws>]
+    landmarks: [<landmarks this step places>]
+    sources: [s1, s2]                         # optional: the sources that draw this step at this place in the order
+  - do: "<a step with nothing to draw, such as erasing the guides>"
+    no_guide: <why it draws nothing>
+
+landmarks:                                    # what a maker places things from; an expression may use another
+                                              # landmark's coordinates (`crest.x`, `shoulder_l.y`)
+  <name>: {x: <expression>, y: <expression>, is: <what is placed from it>}
+  <name>: {x: <expression>, y: <expression>, mirror: true, is: <...>}   # gives <name>_l and <name>_r about x = 0
+
+guides:                                       # the construction sketch: every step drawn from the numbers
+  - {id: <id>, line: [<landmark or [x, y]>, <landmark or [x, y]>]}
+  - {id: <id>, hline: <y>, span: [<x0>, <x1>], label: <word>}        # vline: <x>, span: [<y0>, <y1>]
+  - {id: <id>, circle: [<centre>, <r>]}                              # ellipse: [<centre>, <rx>, <ry>]
+  - {id: <id>, box: [<corner>, <opposite corner>]}
+  - {id: <id>, poly: [<point>, <point>, <point>], closed: true}     # straight edges
+  - {id: <id>, curve: [<point>, <point>, <point>], mirror: true}    # a smooth line through the points
+  # On a closed shape, `fill: lit | mid | dark | cast` shows where light falls (a plane's tone, a cast shadow).
+  # `only: [<variant>, default]` draws a guide for those variants alone (an edge a rounded kind does not have);
+  # `except: [<variant>]` hides it when one of those is active. A landmark takes both the same way.
+  # `sketch --steps` builds the default; `--steps --variant <name>` builds that variant, with its own guides.
+
+shape_facts:                                  # what separates the subject from its look-alikes; at least two
+  - fact: "<a fact that can be checked against the silhouette>"
+    against: "<the look-alike it rules out>"
+    sources: [s1, s2]                         # optional: the sources that state the fact
+
+variants:                                     # other bodies, ages, kinds: what changes, as values
+  - name: <short-name>
+    changes: "<what differs from the default, in words>"
+    set:
+      <value name>: {value: <number>, basis: <sourced | choice>, sources: [s1, s2], why: "<for a choice>"}
+
+light:                                        # two or three lines: how it is lit, what its surface does.
+                                              # The whole form first (which side of the crown, the figure, the
+                                              # rock is lit), then its parts; parts lit one by one read as flat
+  - "<where the light falls on this form and where the shadow starts>"
+  - "<what the surface does: matte, glossy, rough; how many tones it takes>"
+
+mistakes:                                     # the ones the sources warn about; at least two
+  - "<a mistake, said so that it can be seen in a picture>"
+
+disagreements:                                # where sources differ; [] when they agree on all they state
+  - about: <the value or step>
+    readings:
+      - {reading: "<what these sources say>", sources: [s1]}
+      - {reading: "<what those say>", sources: [s2, s3]}
+    took: "<the reading used>"
+    why: "<the reason>"
+
+rules: [<topic/slug>, <topic/slug>]            # the rule library's entries that finish this subject at the pixel
+                                              # (surface, edge, light): found with `lib.py list` and `lib.py show`
+                                              # in ../pixel-art-library, each read against its SCOPE; [] when none fits
+
+sources:                                      # at least two, independent of each other; kinds only
+  s1: <what kind of source it is, in a few words>
+  s2: <...>
+
+# owner_notes:                                # optional: dated lines on what the owner's verdict or edit of a
+#   - "<date>: <what it showed about the form>"   # piece drawn from this sheet showed (numbers allowed here)

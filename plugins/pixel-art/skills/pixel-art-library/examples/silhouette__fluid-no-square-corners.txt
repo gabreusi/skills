@@ -1,0 +1,22 @@
+EXAMPLE 8x7 px, 2 panels, one legend; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: top right corner of a slime block: WRONG turns the outline (1) square at row 2, col 7; RIGHT replaces it with a diagonal of alternating 2-px and 1-px runs from row 2 col 1 to row 7 col 7, and the light rim (4) follows it
+legend: 1 L0 gray; 2 L29 dull magenta (background); 3 L56 teal; 4 L82 green
+USE the pattern at your own size and palette, never these pixels.
+```
+WRONG
+22222222
+11111122
+44444412
+44444412
+33334412
+33334412
+33334412
+RIGHT
+22222222
+11222222
+44122222
+44112222
+33441222
+33441122
+33334412
+```

@@ -1,0 +1,193 @@
+# Construction sheet (format: templates/construction-sheet.yaml). Drawn on human-body-front.
+sheet: 1
+subject: clothing-on-body
+title: Cloth on a standing figure, front view - support points, tension points, stand-off and folds
+area: clothing
+aliases: [clothing, clothes, cloth on a body, garment, outfit, folds, clothing folds, fabric folds, wrinkles, drapery on a figure, how clothes hang, clothes on a figure, fabric]
+default: a medium-weight garment of regular fit (a top and trousers) on the default man of human-body-front, standing, arms down
+base: human-body-front
+
+covers:
+  views: [front, standing, arms hanging]
+  sizes: "a figure from about {garment_min_px} to {max_px} pixels tall; fold lines are drawn only when a head is at least {fold_min_head_px} pixels tall, below that only the stand-off and the shadow side show; any stand-off this sheet puts in is kept at least {min_gap_px} pixel wide"
+  styles: [realistic, stylised, pixel sprite]
+not_covered:
+  - any pose other than standing with the arms down (bent arms, walking, sitting, wind, wet cloth); side, three-quarter and back views
+  - one garment's own cut (necklines, seams, sleeves, hems); a sleeved top is the sheet sleeved-top, other garments need their own sheets
+  - skirts, dresses, capes and coats flaring from the hips (pipe folds from the hip are named, not drawn)
+  - texture and sheen of single materials (velvet, leather, vinyl, fur), patterns and prints
+  - the folds of the back view (under the buttocks, between the shoulder blades)
+
+values:
+  ease:          {value: 0.06, basis: choice, why: "no source read gives a number; sources say a looser fit stands further off the body. About one pixel on a figure of the largest size", is: "how far a regular-fit garment's outline stands off the body at the rows where it rests (chest, hips), in H"}
+  leg_ease:      {value: 0.05, basis: choice, why: no source read gives a trouser leg's width; a little less than the top's stand-off, is: how far a trouser leg's outline stands off the knee and the calf}
+  thick:         {value: 0.02, basis: choice, why: no source read gives cloth thickness; a hair above the body so the support reads, is: how far cloth lying on a support stands above the body (its thickness)}
+  fold_len:      {value: 0.3, basis: choice, why: "sources say thin cloth makes smaller folds and thick cloth bigger ones, with no number; a third of a head for a medium weight", is: length of one fold line running away from its tension point}
+  fold_gap:      {value: 0.1, basis: choice, why: "sources say thin cloth folds closer together and heavy cloth wider apart, with no number", is: spacing between neighbouring fold lines and the half-width of a fold's crease}
+  fold_sag:      {value: 0.08, basis: choice, why: "sources say a diaper fold's sag grows with the slack between its supports and give no number", is: how deep a diaper fold's U or a half-lock's crease drops}
+  mark_r:        {value: 0.05, basis: choice, why: a marker for the sketch only; it is never painted, is: radius of the circle that marks a support or tension point on the sketch}
+  garment_min_px: {value: 32, basis: choice, why: the smallest figure the request names, is: smallest figure height in pixels the sheet is meant for}
+  fold_min_head_px: {value: 8, basis: choice, why: "no source read gives a pixel size; at a head under eight pixels a fold of a third of a head is two or three pixels long and reads as noise", is: smallest head height in pixels at which fold lines are drawn}
+  min_gap_px:    {value: 1, basis: choice, why: "a stand-off thinner than a pixel disappears and the cloth reads as skin", is: smallest width in pixels of a stand-off the sheet puts in}
+  side_t:        {from: (waist_y - nipple_y) / (hip_y - nipple_y), basis: derived, is: how far down from the chest row to the hip row the waist lies}
+  bridge_x:      {from: chest_hw + ease + (hips_hw - chest_hw) * side_t, basis: derived, is: half-width of a top's straight side at the waist's row}
+  leg_out_x:     {from: leg_x + calf_hw + leg_ease, basis: derived, is: half-width of a trouser leg's outer edge from the knee down}
+  leg_in_x:      {from: leg_x - calf_hw - leg_ease, basis: derived, is: x of a trouser leg's inner edge from the knee down}
+
+steps:
+  - do: "Draw the body from the sheet human-body-front first; every garment line below starts and ends at its landmarks. Every drop down the body given below is for the eight-head canon and is multiplied by the base's {body_scale} on a shorter figure; widths stay as given."
+    no_guide: the body is the base sheet's drawing
+    sources: [s3, s6]
+  - do: "Mark the support points, where the garment hangs: a top rests on the line from each neck base to each shoulder top and lies {thick} above it; trousers and skirts hang from the band at the hip crest."
+    guides: [support_shoulder, support_neck, support_band, shoulder_rest, band]
+    landmarks: [cloth_shoulder]
+    sources: [s3, s4, s5]
+  - do: "Mark the tension points, where the garment is pulled or bent and folds start: the armpits, the elbows, the band at the hip crest, the crotch and the knees; the ankles take the cloth that stacks on the shoe."
+    guides: [tension_armpit, tension_elbow, tension_crotch, tension_knee, tension_ankle]
+    sources: [s1, s2, s7]
+  - do: "Draw the outline where the cloth rests and where it stands off: a top touches at the chest's side and at the hips, {ease} out from the body, and runs straight between them, so it stands off the waist; a trouser leg runs straight from the hip to the knee's outside and then straight down to the ankle, standing off the calf and the ankle by {leg_ease} or more."
+    guides: [top_side, trouser_out, trouser_in, trouser_hem]
+    landmarks: [top_chest, top_hip, top_waist, trouser_knee_out, trouser_hem_out, trouser_knee_in, trouser_hem_in]
+    sources: [s3, s5]
+  - do: "A tight garment instead follows the body's side through the waist and the hip crest, with no stand-off."
+    guides: [tight_side]
+    sources: [s3, s4]
+  - do: "Run the folds away from the tension points, never between two random places: drop folds fan down and in from each armpit; a half-lock crease bunches on the inside of each elbow; leftover folds rise from the band where a top is tucked in; tension folds run from the crotch down to the inner thighs; a zigzag crosses each knee; the hem stacks in half-locks just above each ankle. Each fold is {fold_len} long and {fold_gap} from its neighbour."
+    guides: [armpit_fold, elbow_lock, band_fold, crotch_fold, knee_zigzag, ankle_stack, armpit_shadow, elbow_recess]
+    landmarks: [armpit_fold_end, crotch_fold_end]
+    sources: [s1, s2, s7]
+  - do: "A tight garment shows pull lines instead of hanging folds: short lines from each armpit across the chest and across the hips toward the crotch."
+    guides: [tight_pull_chest, tight_pull_hip]
+    sources: [s1, s5]
+  - do: "Loose or heavy cloth adds pipe folds, hanging straight down from the chest's high points to the hip row; loose cloth also sags in a diaper fold between the two chest points, {fold_sag} deep."
+    guides: [chest_pipe, chest_diaper]
+    sources: [s1, s4, s7]
+  - do: "Thin cloth adds a second, shorter fold beside each armpit and knee fold; heavy cloth keeps only the long ones."
+    guides: [armpit_fold_thin, knee_fold_thin]
+    sources: [s1, s2, s4]
+  - do: "Erase the markers and guides; paint the cloth's outline, the folds' shadow sides and the stand-off as the cloth's own colour, never the body's."
+    no_guide: nothing new is drawn
+
+landmarks:
+  cloth_shoulder:   {x: shoulder_hw, y: shoulder_y - thick * body_scale, mirror: true, is: "the top of the cloth where it rests on the shoulder; a top's outline passes over it"}
+  top_chest:        {x: chest_hw + ease, y: nipple_y, mirror: true, is: "where a top rests against the chest's side; its width across the chest is taken here"}
+  top_hip:          {x: hips_hw + ease, y: hip_y, mirror: true, is: "where a top long enough rests on the widest hips"}
+  top_waist:        {x: bridge_x, y: waist_y, mirror: true, is: "where a top's straight side crosses the waist's row; the gap to the waist is the stand-off"}
+  trouser_knee_out: {x: leg_out_x, y: knee_y, mirror: true, is: "where a trouser leg's outside rests on the knee and starts to fall straight"}
+  trouser_hem_out:  {x: leg_out_x, y: ankle_y, mirror: true, is: "the outer corner of a trouser hem at the ankle, standing off the ankle"}
+  trouser_knee_in:  {x: leg_in_x, y: knee_y, mirror: true, is: "the inside of a trouser leg at the knee"}
+  trouser_hem_in:   {x: leg_in_x, y: ankle_y, mirror: true, is: the inner corner of a trouser hem}
+  armpit_fold_end:  {x: chest_hw + ease - fold_gap, y: armpit_y + fold_len * body_scale, mirror: true, is: "where a drop fold from the armpit fades out, down and in toward the chest"}
+  crotch_fold_end:  {x: leg_x - fold_gap, y: crotch_y + fold_len * body_scale, mirror: true, is: "where a tension fold from the crotch fades out on the inner thigh"}
+
+guides:
+  - {id: support_shoulder, circle: [cloth_shoulder, mark_r], mirror: true}
+  - {id: support_neck, circle: [neck_base, mark_r], mirror: true}
+  - {id: support_band, circle: [hip_crest, mark_r], mirror: true}
+  - {id: shoulder_rest, line: [neck_base, cloth_shoulder], mirror: true}
+  - {id: band, hline: pelvis_y, span: [0 - crest_hw - ease, crest_hw + ease], label: band}
+  - {id: tension_armpit, circle: [armpit, mark_r], mirror: true}
+  - {id: tension_elbow, circle: [elbow, mark_r], mirror: true}
+  - {id: tension_crotch, circle: [crotch, mark_r]}
+  - {id: tension_knee, circle: [knee, mark_r], mirror: true}
+  - {id: tension_ankle, circle: [ankle, mark_r], mirror: true}
+  - {id: top_side, line: [top_chest, top_hip], mirror: true, only: [default, thin, heavy, loose]}
+  - {id: tight_side, curve: [armpit, chest, waist, hip_crest, hip], mirror: true, only: [tight]}
+  - {id: trouser_out, poly: [[hips_hw + leg_ease, hip_y], trouser_knee_out, trouser_hem_out], mirror: true}
+  - {id: trouser_in, poly: [crotch, trouser_knee_in, trouser_hem_in], mirror: true}
+  - {id: trouser_hem, line: [trouser_hem_in, trouser_hem_out], mirror: true}
+  - {id: armpit_fold, line: [[chest_hw + ease, armpit_y], armpit_fold_end], mirror: true, only: [default, thin, heavy, loose]}
+  - {id: armpit_shadow, poly: [[chest_hw + ease, armpit_y], armpit_fold_end, [chest_hw + ease, armpit_y + fold_len * body_scale]], closed: true, fill: cast, mirror: true, only: [default, thin, heavy, loose]}
+  - {id: armpit_fold_thin, line: [[chest_hw + ease, armpit_y + fold_gap], [chest_hw + ease - fold_gap, armpit_y + fold_gap + fold_len * body_scale / 2]], mirror: true, only: [thin, loose]}
+  - {id: elbow_lock, poly: [[elbow.x - elbow_hw, elbow_y - fold_gap], [elbow.x - elbow_hw + fold_sag * body_scale, elbow_y], [elbow.x - elbow_hw, elbow_y + fold_gap]], mirror: true, only: [default, thin, heavy, loose]}
+  - {id: elbow_recess, poly: [[elbow.x - elbow_hw, elbow_y - fold_gap / 2], [elbow.x - elbow_hw + fold_sag * body_scale / 2, elbow_y], [elbow.x - elbow_hw, elbow_y + fold_gap / 2]], closed: true, fill: dark, mirror: true, only: [default, thin, heavy, loose]}
+  - {id: band_fold, line: [[waist_hw, pelvis_y], [waist_hw - fold_gap, pelvis_y - fold_len * body_scale]], mirror: true, only: [default, thin, heavy, loose]}
+  - {id: crotch_fold, line: [crotch, crotch_fold_end], mirror: true}
+  - {id: knee_zigzag, poly: [[leg_x - knee_hw, knee_y - fold_gap], [leg_x + knee_hw, knee_y - fold_gap / 2], [leg_x - knee_hw, knee_y]], mirror: true, only: [default, thin, heavy, loose]}
+  - {id: knee_fold_thin, line: [[leg_x - knee_hw, knee_y + fold_gap], [leg_x + knee_hw / 2, knee_y + fold_gap + fold_gap / 2]], mirror: true, only: [thin, loose]}
+  - {id: ankle_stack, curve: [[leg_in_x, ankle_y - fold_gap], [leg_x, ankle_y - fold_gap / 2], [leg_out_x, ankle_y - fold_gap]], mirror: true}
+  - {id: tight_pull_chest, line: [armpit, [chest_hw - fold_len * body_scale, armpit_y + fold_gap]], mirror: true, only: [tight]}
+  - {id: tight_pull_hip, line: [hip, [hips_hw - fold_len * body_scale, hip_y + fold_gap / 2]], mirror: true, only: [tight]}
+  - {id: chest_pipe, line: [nipple, [nipple.x, hip_y]], mirror: true, only: [loose, heavy]}
+  - {id: chest_diaper, curve: [nipple_l, [0, nipple_y + fold_sag * body_scale], nipple_r], only: [loose]}
+
+shape_facts:
+  - fact: "Cloth rests on the body's widest rows (the shoulder tops, the chest's sides, the hips, the knee's outside) and runs straight between them, so a garment's outline stands off the waist, the calf and the ankle instead of following them."
+    against: cloth painted onto the skin, the body's own outline recoloured
+    sources: [s3, s5]
+  - fact: "Every fold starts at a support or a tension point (shoulder, armpit, elbow, band, crotch, knee, ankle) and runs away from it; no fold floats between two places with neither."
+    against: wrinkles scattered as texture
+    sources: [s1, s2]
+  - fact: "A pipe fold hangs straight down from one support; a diaper fold sags in a U between two supports; a half-lock is a short crease bunched on the inside of a bend; a zigzag crosses a tube such as a trouser leg at the knee."
+    against: every fold drawn as the same parallel diagonal hatch
+    sources: [s1, s7]
+  - fact: "Thin cloth makes more, shorter, closer folds with sharp shadow edges; heavy cloth fewer, longer, wider folds with soft edges; a tight fit shows almost no hanging folds, only short pull lines."
+    against: one fold pattern used whatever the cloth and the fit
+    sources: [s1, s2, s4]
+
+variants:
+  - name: thin
+    changes: "Thin cloth such as a shirt's cotton or silk: folds shorter and closer together, a second fold beside the armpit and knee folds, cloth lying closer to the body."
+    set:
+      fold_len: {value: 0.2, basis: choice, why: "sources say thin cloth makes smaller folds, with no number"}
+      fold_gap: {value: 0.07, basis: choice, why: "sources say thin cloth makes more folds, closer together, with no number"}
+      fold_sag: {value: 0.05, basis: choice, why: no source read gives a number}
+      thick:    {value: 0.01, basis: choice, why: thin cloth lies almost on the body}
+  - name: heavy
+    changes: "Heavy cloth such as wool, denim or a coat's cloth: fewer, longer, wider folds, pipe folds from the chest, the cloth standing further off and higher on its supports."
+    set:
+      fold_len: {value: 0.45, basis: choice, why: "sources say heavy cloth makes bigger folds, with no number"}
+      fold_gap: {value: 0.16, basis: choice, why: "sources say heavy cloth makes fewer, wider folds, with no number"}
+      fold_sag: {value: 0.12, basis: choice, why: no source read gives a number}
+      thick:    {value: 0.05, basis: choice, why: heavy cloth has a thickness that shows at the shoulder}
+      ease:     {value: 0.1, basis: choice, why: heavy cloth cannot follow small hollows; it stands further off}
+  - name: tight
+    changes: "A tight or stretch fit: the outline follows the body through the waist, no stand-off, no hanging folds, only short pull lines from the armpits and across the hips."
+    set:
+      ease:     {value: 0, basis: choice, why: sources say a tight cut follows and wraps the body}
+      leg_ease: {value: 0.01, basis: choice, why: a tight trouser leg follows the calf; a hair of cloth stays}
+      fold_len: {value: 0.15, basis: choice, why: pull lines are short; no source gives a number}
+  - name: loose
+    changes: "A loose or oversized fit: the outline stands well off the body, the folds are longer and droop, pipe folds hang from the chest and a diaper fold sags between the chest points."
+    set:
+      ease:     {value: 0.2, basis: choice, why: "sources say a loose cut has more room and more droopy folds, with no number"}
+      leg_ease: {value: 0.12, basis: choice, why: no source read gives a number}
+      fold_len: {value: 0.4, basis: choice, why: "sources say loose cloth has more space in its folds, with no number"}
+      fold_sag: {value: 0.12, basis: choice, why: no source read gives a number}
+
+light:
+  - "One light from an upper side: the cloth's top planes over the shoulders, the chest and the knees take the light; the side of each fold away from the light and the hollows under the armpits take the shadow, and the deepest tone sits in the creases and where cloth presses into itself (the inside of the elbow, the crotch)."
+  - "Thin, smooth cloth gives folds hard-edged shadows and small bright highlights; thick or textured cloth is matte, its folds soft-edged and its shadows doing the work."
+
+mistakes:
+  - "Folds placed at random spots instead of starting at a seam, a support or a tension point."
+  - "So many folds that the body under them looks small and flat; a few long folds read better than many short ones."
+  - "Cloth drawn on the body's own outline, pinched in at the waist and the ankle, so the figure looks painted rather than dressed."
+  - "Loose, soft folds on a figure that should read crisp, or heavy folds on a small or distant figure: both flatten its form."
+  - "Straight lines used where one layer of cloth overlaps another; overlaps curve."
+
+disagreements:
+  - about: how folds are classified
+    readings:
+      - {reading: "seven kinds by how cloth hangs: pipe, diaper, spiral, zigzag, half-lock, drop and inert", sources: [s1, s7]}
+      - {reading: "three kinds by cause: pulled cloth, leftover cloth and overlapping cloth", sources: [s2]}
+      - {reading: "by shape: droopy folds toward the ground, hollows where a bent form presses, small bumps in narrow cloth", sources: [s4]}
+    took: "the seven kinds for naming, placed at the points the three-kind reading gives (pulled at the joints, leftover at the band and the ankles)"
+    why: "two sources name the seven; the others describe the same folds by cause and shape, and their placements agree"
+  - about: whether a zigzag fold is its own kind or a half-lock
+    readings:
+      - {reading: "a zigzag is a softer, more geometric spiral round a tube", sources: [s1]}
+      - {reading: "a zigzag is cloth buckling in alternating directions, distinct from the half-lock though often confused with it", sources: [s7]}
+    took: "a zigzag across the trouser leg at the knee; a half-lock on the inside of the elbow"
+    why: both sources put zigzags on trouser legs and half-locks at bends
+
+rules: [form/cloth-fold-strokes, form/cloth-tension-wedges-at-attachment, palette/matte-cloth-three-tones]
+
+sources:
+  s1: a community tutorial on fold kinds and fabric materials
+  s2: a second community tutorial on folds by material and stress point
+  s3: a fashion-drawing guide page on drawing a shirt on a figure
+  s4: a painting-software lesson on folds by fabric, cut and movement
+  s5: a garment printer's guide to how T-shirt fits sit on the body
+  s6: a short painting tutorial on drawing anime clothes
+  s7: an artist's blog review of the seven classical fold types

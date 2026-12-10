@@ -1,0 +1,20 @@
+EXAMPLE 18x14 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: unlined little houses: lit walls cream i, shaded walls tan h, roofs in dark brown 3 and red-brown b, windows 1-2 px of blue 5, 8; no outline anywhere
+legend: 1 L35 gray; 2 L37 dull green; 3 L39 dull brown; 4 L41 dull teal; 5 L42 blue; 6 L47 teal; 7 L48 gray; 8 L49 blue; 9 L53 dull crimson; a L56 dull green; b L57 brown; c L59 green; d L59 teal; e L64 green; f L70 green; g L73 dull green; h L74 dull orange; i L89 gray
+USE the pattern at your own size and palette, never these pixels.
+```
+333533333333bbbbbb
+333533333333bbbbbb
+hhh533333333bbbbbb
+h7h5hhhhhhhhiiiiii
+dgg4hhh5hh5hii5i5i
+6622hhh5hh8hii5i8i
+6622hhhghhhhiiiiii
+aaaaaaaaahhhiiiiaa
+d6d6agahaghhiiiid6
+eeeeeeeeeeeefffffe
+11111999eeeeffffff
+11111999ecedfceeff
+hhhhhiii6a6a6aecff
+hh7hhii33333bbbbbb
+```

@@ -1,0 +1,178 @@
+# Rule ids
+
+Ids used by the `pxl.py` validator, the style profiles and `references/`.
+
+- **ALG-01**: Rasterize lines with integer error
+- **ALG-02**: Quantize in a perceptual space
+- **ALG-03**: Normals independent of the mask edge
+- **ALG-04**: Bayer only interpolates neighbouring steps
+- **ALG-05**: Discrete outline with a defined neighbourhood
+- **ALG-06**: Jaggies are a hypothesis about steps
+- **ALG-07**: Banding as parallel edges
+- **ALG-08**: Pillow shading by compared correlation
+- **ALG-09**: Minimum contrast for review
+- **ALG-10**: Palette economy is a review, not a law
+- **ALG-11**: Ramps ordered by lightness
+- **ALG-12**: Opaque orphan without neighbours
+- **ALG-13**: Autotile 47 needs diagonal pruning
+- **ALG-14**: A seam is an explicit contract
+- **ANI-01**: Main poses before in-betweens
+- **ANI-02**: Timing is an explicit parameter
+- **ANI-03**: Canvas, palette and pivot stay stable
+- **ANI-04**: The 12 principles fit in few poses
+- **ANI-05**: Smear, impact and hitstop have different roles
+- **ANI-06**: Sub-pixel motion uses coverage or colour change
+- **ANI-07**: Close the cycle without a jump
+- **ANI-08**: Frame-count ranges are starting points
+- **ENV-01**: Define the grid before the setting
+- **ENV-02**: Declare the seam contract
+- **ENV-03**: Autotile needs a defined neighbourhood
+- **ENV-04**: Variation without repetition noise
+- **ENV-05**: Perspective is a spatial contract
+- **ENV-06**: Depth also comes from contrast
+- **ENV-07**: Parallax keeps grid and period
+- **ENV-08**: Colour cycling changes colour, not grid
+- **COL-01**: Order ramps by perceptual lightness
+- **COL-02**: Distinguishable steps
+- **COL-03**: Contrast is tested in the game
+- **COL-04**: Hue shift is a contextual option
+- **COL-05**: Saturation and harmony with intent
+- **COL-06**: Small, shared budget
+- **COL-07**: OKLab for distance, linear RGB for energy
+- **COL-08**: Information does not rely on colour alone
+- **COL-09**: Credit and licence are separate data
+- **REV-01**: Does the intent survive at 1x?
+- **REV-02**: Are there details that only make noise?
+- **REV-03**: Do volume, light and material agree?
+- **REV-04**: Are the edges intentional?
+- **REV-05**: Does the palette serve the asset's function?
+- **REV-06**: Does the animation convey action without jitter?
+- **REV-07**: Does the setting organise attention?
+- **REV-08**: Does the report separate proof from judgement?
+- **DTH-01**: Alternate existing colours
+- **DTH-02**: Dithering costs texture
+- **DTH-03**: Ordered, manual and noise are not interchangeable
+- **DTH-04**: Fake transparency is coverage
+- **FX-01**: Reproducible particles
+- **FX-02**: Fire rises in masses
+- **FX-03**: Smoke expands and loses structure
+- **FX-04**: An explosion has stages
+- **FX-05**: Sparks need a path
+- **FX-06**: Magic chooses a language of form
+- **FX-07**: Impact puts readability first
+- **FX-08**: Dust is a low, passing mass
+- **FX-09**: Rain and snow differ in motion
+- **FX-10**: Liquids close flow and cycle
+- **FMT-01**: Indexed palette preserved
+- **FMT-02**: Binary alpha is a contract
+- **FMT-03**: Determinism has a defined environment
+- **FMT-04**: GIF uses hundredths of a second
+- **FMT-05**: APNG keeps rational timing
+- **FMT-06**: Sprite sheet with a stable origin
+- **FMT-07**: The .pal extension is ambiguous
+- **FMT-08**: Check disposal and loop
+- **FUN-01**: Silhouette before details
+- **FUN-02**: Clusters and orphan pixels
+- **FUN-03**: Coherent steps
+- **FUN-04**: Banding is not any strip
+- **FUN-05**: Volume does not come from the edge
+- **FUN-06**: Manual anti-aliasing depends on the ground
+- **FUN-07**: Outline weight is a style decision
+- **FUN-08**: Export on the native grid
+- **FUN-09**: Consistent detail scale
+- **HW-ATA-01**: One eight-pixel mask per player
+- **HW-ATA-02**: Resolution describes a kernel
+- **HW-ATA-03**: TIA codes are not exact RGB
+- **HW-ATA-04**: The scene must represent TIA objects
+- **HW-ATA-05**: A look of silhouettes and bands
+- **HW-C64-01**: Explicit wide pixel
+- **HW-C64-02**: Shared sprite colours
+- **HW-C64-03**: Bitmap is not character multicolour
+- **HW-C64-04**: Identified analogue palette
+- **HW-C64-05**: Tricks with a declared cost
+- **HW-CGA-01**: Four colours from a legal set
+- **HW-CGA-02**: Tell 320x200 from 640x200
+- **HW-EGA-01**: Sixteen choices out of sixty-four
+- **HW-EGA-02**: Pack rgbRGB
+- **HW-CGA-03**: Visual identity is a documented choice
+- **HW-GB-01**: DMG has four levels, OBJ three opaque indices
+- **HW-GB-02**: Object grid and selection
+- **HW-GB-03**: Ten objects per scanline
+- **HW-GB-04**: CGB uses RGB555 and separate banks
+- **HW-GB-05**: LCD and sRGB look different
+- **HW-GB-06**: Contrast is part of the look
+- **HW-SMS-01**: RGB222 and two sub-palettes
+- **HW-SMS-02**: Transparency depends on the plane
+- **HW-SMS-03**: Eight OBJ on the same line
+- **HW-SMS-04**: Do not confuse resolution variants
+- **HW-SMS-05**: Look and DAC
+- **HW-MD-01**: Four shared palettes
+- **HW-MD-02**: The horizontal mode sets the budget
+- **HW-MD-03**: Sprites are rectangles of tiles
+- **HW-MD-04**: DAC levels are not linear
+- **HW-MD-05**: The look does not need dithering everywhere
+- **HW-1BIT-01**: Two visible colours
+- **HW-MOD-01**: Modern still needs a grid
+- **HW-MSX-01**: Attribute per tile line
+- **HW-MSX-02**: Monochrome sprite
+- **HW-MSX-03**: Count four pieces on the line
+- **HW-MSX-04**: Index zero means transparency or backdrop
+- **HW-MSX-05**: The look depends on the mode
+- **HW-NES-01**: Three opaque colours per OBJ
+- **HW-NES-02**: Background attributes are 16x16
+- **HW-NES-03**: Eight sprites per line
+- **HW-NES-04**: Storage pixels and display pixels
+- **HW-NES-05**: An interpreted palette, not universal RGB
+- **HW-PCE-01**: One palette per piece
+- **HW-PCE-02**: Count 16-pixel units on the scanline
+- **HW-PCE-03**: Valid sprite sizes
+- **HW-PCE-04**: RGB333 with its own order
+- **HW-PCE-05**: Look and tricks apart from conformance
+- **HW-P8-01**: The default target has 16 colours
+- **HW-P8-02**: Tiles do not force one drawing size
+- **HW-P8-03**: Transparency can be remapped
+- **HW-P8-04**: Check the palette codes
+- **HW-P8-05**: Few tones can cross hues
+- **HW-SNES-01**: Four bpp does not describe every background
+- **HW-SNES-02**: RGB555 has 32768 codes
+- **HW-SNES-03**: Two separate scanline limits
+- **HW-SNES-04**: Sizes are chosen in pairs
+- **HW-SNES-05**: A look of layers and volume
+- **HW-ZX-01**: Two tones per attribute
+- **HW-ZX-02**: BRIGHT is shared
+- **HW-ZX-03**: RGB is a preview convention
+- **HW-ZX-04**: FLASH swaps the roles
+- **HW-ZX-05**: Design for the blocks
+- **LIT-01**: One shared main light
+- **LIT-02**: Form, terminator and cast shadow are distinct
+- **LIT-03**: Ambient and occlusion have different functions
+- **LIT-04**: Rim and bounce light need a cause
+- **LIT-05**: Specular highlights convey finish
+- **MAT-01**: Skin
+- **MAT-02**: Hair
+- **MAT-03**: Metal
+- **MAT-04**: Gold
+- **MAT-05**: Cloth
+- **MAT-06**: Leather
+- **MAT-07**: Wood
+- **MAT-08**: Stone
+- **MAT-09**: Glass
+- **MAT-10**: Water
+- **MAT-11**: Ice
+- **MAT-12**: Foliage
+- **MAT-13**: Slime
+- **VAL-01**: The asset's palette is closed
+- **VAL-02**: Binary alpha per profile
+- **VAL-03**: Colours per logical sprite
+- **VAL-04**: Colours per tile
+- **VAL-05**: Attribute areas and shared palette
+- **VAL-06**: Colours per line or unit
+- **VAL-07**: Size, alignment and hardware geometry
+- **VAL-08**: The scanline counts real units
+- **VAL-09**: Frames share size and palette
+- **VAL-10**: Stable pivot or explicit motion
+- **VAL-11**: Repetition meets the edge contract
+- **VAL-12**: Production on the native 1x grid
+- **VAL-13**: Complete spec in a known domain
+- **VAL-14**: Hardware banks and encoding
+- **VAL-15**: Shared light is a single reference

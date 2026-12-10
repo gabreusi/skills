@@ -1,0 +1,4 @@
+# Where the analysis folder is: maintenance only (`assets`, `stale`, `trace`, `sections`, and the
+# pointer checks of `check`). An installed plugin has none and needs none. Set it for your machine
+# in data/config.local.yaml (git-ignored), with --analysis DIR, or in PIXEL_ART_ANALYSIS:
+# analysis_root: /path/to/analysis

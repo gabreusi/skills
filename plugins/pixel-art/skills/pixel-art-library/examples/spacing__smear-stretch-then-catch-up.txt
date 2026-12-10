@@ -1,0 +1,30 @@
+EXAMPLE 6x7 px, 3 panels, one legend; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: the hair tip (letter 4, col 3) is 1 px at row 4, stretches over rows 4-5 for one frame in its own colour, then sits 1 px at row 5: front moves first, back catches up
+legend: 1 L30 violet (background); 2 L44 red; 3 L48 gray; 4 L56 red
+USE the pattern at your own size and palette, never these pixels.
+```
+FRAME 5 (100 ms)
+111112
+111111
+111111
+114111
+111444
+111144
+111133
+FRAME 6 (100 ms)
+111122
+111112
+111111
+114111
+114114
+111444
+111133
+FRAME 7 (100 ms)
+111122
+111112
+111112
+111111
+114111
+111444
+111133
+```

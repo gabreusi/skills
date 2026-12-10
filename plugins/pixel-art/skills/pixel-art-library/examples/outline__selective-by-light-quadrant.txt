@@ -1,0 +1,20 @@
+EXAMPLE 14x14 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: the contour follows the light: upper-left edge a (L64, rows 5-6), left side and bottom 7 (L49), far right side 4 (L38, cols 12-13); no AA toward the white ground
+legend: 1 L27 dull magenta; 2 L33 dull magenta; 3 L33 gray; 4 L38 red; 5 L42 magenta; 6 L44 crimson; 7 L49 red; 8 L55 dull teal; 9 L62 red; a L64 red; b L82 green; c L87 green; d L88 dull orange; e L100 gray (background)
+USE the pattern at your own size and palette, never these pixels.
+```
+eeeeeeeeeeeeee
+eeeee3eeeeeeee
+eeeee1eecbbeee
+eeeee62c88eeee
+eeea7728844eee
+eea9aa685664ee
+e79dda9775664e
+e79daa9977564e
+e79aa99997564e
+e79aa99997564e
+ee7aa9997754ee
+ee79aa997554ee
+eee79aa7754eee
+eeee777744eeee
+```

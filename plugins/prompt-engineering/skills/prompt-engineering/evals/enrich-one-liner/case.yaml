@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: enrich-one-liner
+expected_outcome: |
+  An English task prompt in the standard XML skeleton that goes well beyond the one-line request: platform limits
+  checked at the source, stack decision with a reason, a first end-to-end slice, task-specific pitfalls, a runnable
+  verification and 3 to 7 non-obvious ideas with the decision rule. Saved under .prompts/.
+context:
+  scaffold_script: place-files.sh

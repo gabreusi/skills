@@ -1,0 +1,12 @@
+EXAMPLE 6x6 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: where the stem enters, two dark pixels 1 and 2 (rows 3-4, cols 2-3) with no contour around them
+legend: 1 L27 dull magenta; 2 L33 dull magenta; 3 L33 gray; 4 L38 red; 5 L42 magenta; 6 L44 crimson; 7 L49 red; 8 L55 dull teal; 9 L64 red; a L82 green; b L87 green; c L100 gray
+USE the pattern at your own size and palette, never these pixels.
+```
+cccccc
+c3cccc
+c1ccba
+c62b88
+772884
+996856
+```

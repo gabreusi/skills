@@ -1,0 +1,60 @@
+{
+ "id": "pc-engine",
+ "name": "PC Engine / TurboGrafx-16",
+ "resolution": [
+  256,
+  224
+ ],
+ "palette": "pce-db32",
+ "pixel_aspect": {
+  "value": null,
+  "unverified": true,
+  "reason": "Depends on dot clock/display mode and television framing."
+ },
+ "background": "#202830",
+ "typical_sizes": {
+  "object": [
+   16,
+   16
+  ],
+  "character": [
+   32,
+   32
+  ]
+ },
+ "look": "16 palettes of 15 colors for sprites, 16x16 base sprites, vivid arcade colors.",
+ "common_mistakes": [
+  "sprite widths that are not 16/32"
+ ],
+ "modes": {
+  "strict": {
+   "supported": false,
+   "reason": "strict limits not modelled in this version; use inspired"
+  },
+  "inspired": {
+   "color_budget": 16
+  }
+ },
+ "allow_partial_alpha": false,
+ "research": "research/hardware-pc-engine.md",
+ "sources": [
+  201,
+  202,
+  203,
+  204,
+  224
+ ],
+ "rule_ids": [
+  "HW-PCE-01",
+  "HW-PCE-02",
+  "HW-PCE-03",
+  "HW-PCE-04",
+  "HW-PCE-05"
+ ],
+ "unverified": [
+  "resolution preset as a hardware timing configuration",
+  "physical pixel aspect",
+  "raster timing",
+  "physical RGB transfer"
+ ]
+}

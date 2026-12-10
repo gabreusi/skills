@@ -1,0 +1,46 @@
+# Atari 2600 strict: one 8-px player, one color register per line (HW-ATA-01). Color changes
+# happen between lines, which gives the horizontal banding typical of the platform (HW-ATA-05).
+name: atari2600-rocket
+style: atari2600
+mode: strict
+kind: sprite
+canvas: [8, 16]
+palette: atari2600-ntsc
+view: side
+outline: none
+regions: |
+  ...aa...
+  ..bbbb..
+  ..cccc..
+  .dddddd.
+  .ee..ee.
+  .ff..ff.
+  .gggggg.
+  .hhhhhh.
+  .iiiiii.
+  jjjjjjjj
+  kk.kk.kk
+  l..ll..l
+  ...mm...
+  ..nnnn..
+  ...oo...
+  ...p....
+legend: {a: nose_hi, b: nose, c: hull_hi, d: hull_hi, e: hull, f: hull, g: hull, h: hull_lo, i: hull_lo,
+         j: fin, k: fin, l: fin_lo, m: flame_hi, n: flame, o: flame_lo, p: flame_lo}
+materials:
+  nose_hi: {ramp: [37], volume: flat}
+  nose: {ramp: [35], volume: flat}
+  hull_hi: {ramp: [6], volume: flat}
+  hull: {ramp: [5], volume: flat}
+  hull_lo: {ramp: [4], volume: flat}
+  fin: {ramp: [34], volume: flat}
+  fin_lo: {ramp: [33], volume: flat}
+  flame_hi: {ramp: [15], volume: flat}
+  flame: {ramp: [29], volume: flat}
+  flame_lo: {ramp: [27], volume: flat}
+hardware:
+  palettes: [[4, 5, 6, 15, 27, 29, 33, 34, 35, 37]]
+  sprites: [{x: 0, y: 0, w: 8, h: 16, palette: 0}]
+pivot: [4, 15]
+background: '#000000'
+notes: Original rocket. Each row is a single material, so the validator can prove one color per line.

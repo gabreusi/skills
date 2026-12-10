@@ -1,0 +1,62 @@
+# PixelLab prompt template: objects and props (1 or 8 directions).
+# Official examples are bare noun phrases: 'wooden barrel', 'forest mushroom', 'stone fountain' (O1).
+family: object
+version: 1
+status: untested
+
+fields:
+  subject:   {required: true, max_words: 5, help: "what it is: 'travel lantern', 'iron-bound chest'"}
+  material:  {max_words: 8, help: "materials and their colours: 'tarnished brass frame, amber glass'"}
+  parts:     {max_words: 10, help: "the parts that identify it: 'ring handle on top, short chimney'"}
+  condition: {max_words: 8, help: "state: 'dented, soot-blackened, lit'"}
+description_order: [subject, material, parts, condition]
+
+tools:
+  create_1_direction_object:
+    texts: {description: [subject, material, parts, condition]}
+    params:
+      size: {from: size, type: int, min: 16, max: 256}
+      view: {from: object_view, enum: [top-down, sidescroller], default: top-down}
+      name: {from: name, type: str}
+      item_descriptions: {from: item_descriptions, type: list}
+      palette: {from: palette, type: list}
+      palette_name: {from: palette_name, type: str}
+      max_colors: {from: max_colors, type: int, min: 2, max: 64}
+  create_8_direction_object:
+    texts: {description: [subject, material, parts, condition]}
+    params:
+      size: {from: size, type: int, min: 24, max: 168}
+      view: {from: view, enum: [low top-down, high top-down, side], default: low top-down}
+      name: {from: name, type: str}
+      reference_image_base64: {from: reference_base64, type: str}
+      style_image_base64: {from: style_base64, type: str}
+      style_object_id: {from: style_object_id, type: str}
+      palette: {from: palette, type: list}
+      palette_name: {from: palette_name, type: str}
+      max_colors: {from: max_colors, type: int, min: 2, max: 64}
+  create_object_pro_flash:
+    texts: {description: [subject, material, parts, condition]}
+    params:
+      width:  {from: size, type: int, min: 16, max: 256, multiple: 4}
+      height: {from: size, type: int, min: 16, max: 256, multiple: 4}
+      view: {from: view, enum: [low top-down, high top-down, side], default: low top-down}
+      n_directions: {from: n_directions, enum: [1, 8], default: 1}
+      seed: {from: seed, type: int, min: 0, default: 0}
+      name: {from: name, type: str}
+  # A seeded single image of the object: the cheap way to compare prompts (1 generation).
+  create_image_pixen:
+    texts: {description: [subject, material, parts, condition]}
+    params:
+      width:  {from: size, type: int, min: 16, max: 768, multiple: 4, required: true}
+      height: {from: size, type: int, min: 16, max: 768, multiple: 4, required: true}
+      view: {from: view, enum: [side, low top-down, high top-down]}
+      direction: {from: direction, enum: [north, north-east, east, south-east, south, south-west, west, north-west]}
+      outline: {from: outline, enum: [single color black outline, single color outline, selective outline, lineless]}
+      detail: {from: detail, enum: [low detail, medium detail, highly detailed], default: medium detail}
+      no_background: {type: bool, default: true}
+      seed: {from: seed, type: int, min: 0}
+rules:
+  - {tool: create_8_direction_object, one_of_max: [reference_image_base64, style_image_base64]}
+  - {tool: create_8_direction_object, if_set: [reference_image_base64, style_image_base64], drop: [size], why: "the image sets the size (spec)"}
+  - {tool: create_1_direction_object, needs: {palette_name: palette}}
+  - {tool: create_8_direction_object, needs: {palette_name: palette}}

@@ -1,0 +1,20 @@
+EXAMPLE 12x14 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: hollow rings: a 1-px wall of the light step 3 around plain water 1, about 6 px across (rows 8-13), stacked in a rising column
+legend: 1 L38 dull blue (background); 2 L58 blue
+USE the pattern at your own size and palette, never these pixels.
+```
+111121111211
+111121111211
+111112112111
+111111221111
+111111111111
+111111111111
+111111111111
+111122111111
+111211211111
+112111121111
+112111121111
+111211211111
+111122111111
+111111111111
+```

@@ -1,0 +1,14 @@
+EXAMPLE 24x8 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: grass tips 7 and 5 (rows 5-7) rise 1-2 px over the bottom of the creature's black foot line 1 (rows 4-6), drawn in front of the feet, on the ground 8
+legend: 1 L0 gray; 2 L42 blue; 3 L43 teal; 4 L53 red; 5 L57 green; 6 L71 orange; 7 L74 green; 8 L84 green
+USE the pattern at your own size and palette, never these pixels.
+```
+222146666444444444444412
+222216664111111111444122
+222216441222222222144122
+222216612222222222214122
+112221122222122111214112
+771117511121311577111751
+711311778813315771131177
+888777788788777788877778
+```

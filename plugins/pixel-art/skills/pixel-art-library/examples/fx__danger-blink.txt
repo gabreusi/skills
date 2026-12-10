@@ -1,0 +1,24 @@
+EXAMPLE 14x8 px, 2 panels, one legend; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: the dangerous shot swaps its whole fill between ramp halves: dark 2 in FRAME 0, bright 4 and white 5 in FRAME 2, 60 ms each
+legend: 1 L30 dull blue (background); 2 L42 blue; 3 L65 blue; 4 L85 cyan; 5 L100 gray
+USE the pattern at your own size and palette, never these pixels.
+```
+FRAME 0 (60 ms)
+11111111111111
+11112222222211
+11222222222231
+13322222222333
+13332222222333
+13332222222333
+13322222222333
+11222222222231
+FRAME 2 (60 ms)
+11111333331111
+11133334444411
+11333344444441
+13333444555444
+13333445555544
+13333445555544
+13333444555444
+11333344444441
+```

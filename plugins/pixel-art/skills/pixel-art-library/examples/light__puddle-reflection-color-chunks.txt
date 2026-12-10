@@ -1,0 +1,16 @@
+EXAMPLE 20x10 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: on the dark mud strip (low letters) a few 2-3 px chunks of the subject's brightest colours (the highest letters) stand in for a mirror image
+legend: 1 L11 dull crimson; 2 L14 gray; 3 L14 gray; 4 L16 gray; 5 L19 gray; 6 L21 dull blue; 7 L21 gray; 8 L22 gray; 9 L26 dull blue; a L29 dull cyan; b L29 red; c L29 dull magenta; d L32 dull cyan; e L37 dull red; f L41 blue; g L47 red; h L51 red; i L59 dull blue; j L59 dull cyan; k L61 gray; m L78 dull cyan; n L88 dull green; o L88 teal; p L89 dull teal; q L92 dull teal; r L95 dull green; s L97 gray
+USE the pattern at your own size and palette, never these pixels.
+```
+cc7777777777cccccccc
+777777773333333333cc
+33333333s7rrmkkjff33
+dddddddddd7orqjmid33
+99899ddddpenn3313333
+3389a99a933333113999
+333333333c3311ob9999
+33333313331h64og4997
+7785331a643o422o7777
+3855166a9aa43733777c
+```

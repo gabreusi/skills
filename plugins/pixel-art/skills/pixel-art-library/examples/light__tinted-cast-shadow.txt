@@ -1,0 +1,12 @@
+EXAMPLE 13x6 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: the gem's cast shadow is one flat violet 7, ground darkened toward the gem's backlight hue, with its pink glow c spilling in (rows 3-5, cols 6-9)
+legend: 1 L12 dull crimson; 2 L18 dull violet; 3 L24 magenta; 4 L31 red; 5 L39 red; 6 L43 dull blue; 7 L50 violet; 8 L57 dull magenta; 9 L59 gray; a L61 crimson; b L65 dull red; c L81 red
+USE the pattern at your own size and palette, never these pixels.
+```
+89977634aa455
+977777744aa45
+777778c744aa4
+777778ccb2235
+7777778cc8761
+8877777777777
+```

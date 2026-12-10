@@ -1,0 +1,30 @@
+EXAMPLE 11x7 px, 3 panels, one legend; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: the box's right edge column (col 10) is full cyan 4, then a single dark 2 among background 1, then empty: one ramp step per frame until the edge has moved a whole pixel
+legend: 1 L21 dull violet (background); 2 L42 blue; 3 L85 cyan
+USE the pattern at your own size and palette, never these pixels.
+```
+FRAME 4 (100 ms)
+11111111111
+33333333331
+33333333331
+33333333331
+33333333331
+33333333331
+11111111111
+FRAME 8 (100 ms)
+11111111111
+33333333311
+33333333311
+33333333321
+33333333311
+33333333311
+11111111111
+FRAME 12 (100 ms)
+11111111111
+33333333311
+33333333311
+33333333311
+33333333311
+33333333311
+11111111111
+```

@@ -1,0 +1,30 @@
+{
+  "name": "gabreusi-skills",
+  "description": "Skills by gabreusi for Claude Code",
+  "owner": {
+    "name": "gabreusi"
+  },
+  "plugins": [
+    {
+      "name": "prompt-engineering",
+      "source": "./plugins/prompt-engineering",
+      "description": "Turns rough requests into complete, robust prompts for Claude Code and Claude models."
+    },
+    {
+      "name": "maestro",
+      "source": "./plugins/maestro",
+      "description": "Orchestrates project work through subagents, with token sizing and result checks."
+    },
+    {
+      "name": "pixel-art",
+      "source": "./plugins/pixel-art",
+      "description": "Pixel art drawn by code, with construction sheets and a scoped craft library that keeps the user's own rules; PixelLab is an optional generator.",
+      "version": "0.4.1"
+    },
+    {
+      "name": "learn",
+      "source": "./plugins/learn",
+      "description": "Teach the user a new skill or concept over multiple sessions, within this workspace, with HTML lessons, quizzes and saved progress."
+    }
+  ]
+}

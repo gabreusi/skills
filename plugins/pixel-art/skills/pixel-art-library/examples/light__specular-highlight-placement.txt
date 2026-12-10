@@ -1,0 +1,14 @@
+EXAMPLE 9x8 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: 3 px of near-white 9 (L88) at rows 5-6, cols 5-6, two pixels in from the outline 4 on the lit upper-left; never on the outline
+legend: 1 L27 dull magenta; 2 L33 dull magenta; 3 L44 crimson; 4 L49 red; 5 L55 dull teal; 6 L62 red; 7 L64 red; 8 L87 green; 9 L88 dull orange; a L100 gray (background)
+USE the pattern at your own size and palette, never these pixels.
+```
+aaaaaa1aa
+aaaaaa328
+aaaa74425
+aaa767735
+aa4699764
+aa4697766
+aa4677666
+aa4677666
+```

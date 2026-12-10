@@ -1,0 +1,18 @@
+EXAMPLE 10x12 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: light band 3 over dark band 2 (row 4): one tongue of 3 runs down 4 rows (cols 4-5); below, tongues of 2 drop 3 and 4 rows into the next 3 band (cols 2, 7)
+legend: 1 L21 dull violet; 2 L39 dull blue; 3 L52 dull blue (background)
+USE the pattern at your own size and palette, never these pixels.
+```
+1333333331
+3333333333
+3333333333
+2223322222
+2223322222
+2222322222
+2222322222
+2222222222
+3223322333
+3223322333
+3233332333
+3333332333
+```

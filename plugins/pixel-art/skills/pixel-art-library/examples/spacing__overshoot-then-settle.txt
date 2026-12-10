@@ -1,0 +1,24 @@
+EXAMPLE 18x5 px, 3 panels, one legend; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: the spear tip (row 3, 5 edged in 1) reaches col 15 in FRAME 6, comes back to col 10 in FRAME 7 and holds at col 8 for 320 ms in FRAME 8
+legend: 1 L0 gray; 2 L33 dull cyan; 3 L42 blue (background); 4 L81 orange; 5 L88 dull yellow
+USE the pattern at your own size and palette, never these pixels.
+```
+FRAME 6 (80 ms)
+333333333333333332
+111111111111113332
+444444445555551332
+111155555555113332
+333311155511333332
+FRAME 7 (80 ms)
+333333333333333332
+333333333333333332
+111111111333333332
+444555555133333332
+111111111333333332
+FRAME 8 (320 ms)
+333333333333333332
+111111133333333332
+455555513333333332
+111111133333333332
+333333333333333332
+```

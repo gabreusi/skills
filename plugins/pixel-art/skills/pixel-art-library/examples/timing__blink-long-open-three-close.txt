@@ -1,0 +1,28 @@
+EXAMPLE 13x10 px, 2 panels, one legend; letters rise with L (OKLab 0-100); rows, cols from 1; after panel 1, - = unchanged, rows end at their last change
+SHOWS: the open eye holds 800 ms; the blink frame redraws only eye and brow: the lid 1 drops 1-2 rows over the pale sclera 8, 9 and the brow follows (rows 1-5)
+legend: 1 L32 dull magenta; 2 L40 dull brown; 3 L51 brown; 4 L60 gray; 5 L63 red; 6 L70 magenta; 7 L75 orange; 8 L84 orange; 9 L89 dull blue
+USE the pattern at your own size and palette, never these pixels.
+```
+FRAME 0 (800 ms)
+3311137777887
+3311111118888
+7333111118888
+7321113118888
+7214411338877
+7299111188777
+7399111188755
+7719411287255
+7731111387265
+7773113772665
+FRAME 2 (100 ms)
+-
+-
+-
+---2
+---11
+-3
+-71-4--2
+--311--3
+--73--377
+--887788
+```

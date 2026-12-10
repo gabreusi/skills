@@ -1,0 +1,139 @@
+# Construction sheet (format: ../templates/construction-sheet.yaml; checker: scripts/construction.py check).
+# This one is the worked case: it restates what pixkit/head.py runs. It was transcribed from that
+# module and the research record behind it, not made by a new research pass.
+sheet: 1
+subject: head-front
+title: Head, front view, by ball and cross
+area: body
+aliases: [head, face, portrait, bust, front-view head, anime head]
+default: a classic adult head, realistic proportions
+code: pixkit.head
+covers:
+  views: [front, no tilt]
+  sizes: a ball radius from about {min_r_px} pixels up; below that the guide lines fall on the same rows
+  styles: [realistic, anime]
+not_covered:
+  - three-quarter and side views, a tilted or turned head
+  - ears as drawn shapes (only the rows they span)
+  - hair (its own construction, pixkit.hair), expressions, age and sex differences
+  - the neck below its first rows and the shoulders (a body sheet)
+
+unit: {name: r, is: the radius of the ball drawn for the cranium}
+frame: {origin: the centre of the ball on the face axis, y: down}
+
+values:
+  cut:        {value: 0.745, basis: sourced, sources: [s1, s2], is: half-width of the head at the brow line once the ball's sides are cut}
+  third:      {value: 2/3, basis: sourced, sources: [s1, s2], is: "one third of the face: hairline to brow, brow to nose, nose to chin"}
+  hairline_y: {from: 0 - third, basis: derived, is: row of the hairline}
+  nose_y:     {from: third, basis: derived, is: row of the nose's base}
+  chin_y:     {from: third + third, basis: derived, is: row of the chin}
+  eye_frac:   {value: 1/3, basis: sourced, sources: [s1, s2], is: how far down from the brow line to the nose line the eye line lies}
+  eye_y:      {from: nose_y * eye_frac, basis: derived, is: row of the eyes' centres}
+  eyes_across: {value: 5, basis: sourced, sources: [s1, s3], is: how many eye widths the face is wide at the eye line}
+  eye_w:      {from: 2 * cut / eyes_across, basis: derived, is: width of one eye}
+  eye_gap:    {from: eye_w, basis: derived, is: space between the eyes (one eye)}
+  eye_h:      {value: 0.13, basis: choice, why: no source read gives an eye's height; a realistic eye is a little under half as tall as wide, is: height of one eye}
+  mouth_frac: {value: 0.45, basis: choice, why: sources say the lip line is a little above halfway from nose to chin and give no number, is: how far down from nose to chin the mouth line lies}
+  mouth_y:    {from: nose_y + mouth_frac * (chin_y - nose_y), basis: derived, is: row of the mouth line}
+  ear_top_y:  {value: 0, basis: sourced, sources: [s1, s2], is: row of the ears' tops (the brow line)}
+  chin_hw:    {value: 0.2, basis: choice, why: sources draw the chin's width and state no number, is: half-width of the chin's flat}
+  jaw_full:   {value: 0.94, basis: choice, why: sources draw the jaw's curve and state no number; this keeps the cheek straight for most of its length, is: "the jaw's half-width halfway from eyes to chin, as a share of cut"}
+  neck_hw:    {value: 0.42, basis: choice, why: sources say only that the neck is narrower than the jaw, is: half-width of the neck}
+  neck_drop:  {value: 0.45, basis: choice, why: how much neck to show is the piece's decision, is: length of neck drawn below the chin}
+  hair_off:   {value: 0.12, basis: choice, why: sources say hair never lies flat on the skull and give no distance, is: how far the hair's crown stands above the skull}
+  min_r_px:   {value: 10, basis: choice, why: "below this the hairline, eye and nose rows are one or two pixels apart and features are single pixels", is: smallest ball radius in pixels the sheet is meant for}
+
+steps:
+  - {do: "Draw the ball: a circle one unit in radius for the cranium.", guides: [ball]}
+  - {do: "Draw the cross: the face axis down the middle and the brow line through the ball's centre.", guides: [axis, brow_line]}
+  - {do: "Cut the ball's sides: a head is narrower than a ball, {cut} of the radius either side of the axis at the brow line.", guides: [side_cut], landmarks: [side]}
+  - {do: "Mark the thirds on the axis: the hairline {third} above the brow line, the nose's base {third} below it, the chin one more third below the nose.", guides: [hairline_line, nose_line, chin_line], landmarks: [hairline, nose, chin]}
+  - {do: "Place the eye line {eye_frac} of the way from the brow line to the nose line; the face is {eyes_across} eyes wide there, with one eye's width between the eyes.", guides: [eye_line, eye_box], landmarks: [eye]}
+  - {do: "Draw the jaw: the sides run straight down from the cut to the eye line, then curve in to the chin's corners.", guides: [jaw, chin_edge], landmarks: [jaw_turn, jaw_mid, chin_corner]}
+  - {do: "Put the mouth line a little above halfway from nose to chin; the ears span from the brow line to the nose line; the neck drops from inside the jaw.", guides: [mouth_line, ear, neck_side], landmarks: [mouth, ear_top, ear_bottom, neck]}
+  - {do: "Mark where the hair's crown stands above the skull; hair is built outside the head's shape.", landmarks: [skull_top, crown]}
+  - {do: "Erase the guides: they are data for placing parts and never paint.", no_guide: nothing new is drawn}
+
+landmarks:
+  ball_c:      {x: 0, y: 0, is: "centre of the ball; the brow line passes through it"}
+  skull_top:   {x: 0, y: 0 - 1, is: top of the skull}
+  crown:       {x: 0, y: 0 - 1 - hair_off, is: top of the hair}
+  hairline:    {x: 0, y: hairline_y, is: where forehead and hair meet on the axis}
+  side:        {x: cut, y: 0, mirror: true, is: the head's side at the brow line}
+  eye:         {x: eye_gap / 2 + eye_w / 2, y: eye_y, mirror: true, is: centre of an eye}
+  jaw_turn:    {x: cut, y: eye_y, mirror: true, is: where the straight side ends and the jaw starts to curve in}
+  jaw_mid:     {x: cut * jaw_full, y: (eye_y + chin_y) / 2, mirror: true, is: the jaw halfway from eyes to chin}
+  nose:        {x: 0, y: nose_y, is: base of the nose}
+  mouth:       {x: 0, y: mouth_y, is: the line between the lips}
+  chin:        {x: 0, y: chin_y, is: bottom of the chin}
+  chin_corner: {x: chin_hw, y: chin_y, mirror: true, is: end of the chin's flat}
+  ear_top:     {x: cut, y: ear_top_y, mirror: true, is: top of an ear}
+  ear_bottom:  {x: cut, y: nose_y, mirror: true, is: bottom of an ear}
+  neck:        {x: neck_hw, y: chin_y, mirror: true, is: the neck's side at the chin's row}
+
+guides:
+  - {id: ball, circle: [ball_c, 1]}
+  - {id: axis, line: [crown, chin], label: face axis}
+  - {id: brow_line, hline: 0, span: [0 - 1, 1], label: brow}
+  - {id: side_cut, line: [[cut, hairline_y], jaw_turn], mirror: true}
+  - {id: hairline_line, hline: hairline_y, span: [0 - cut, cut], label: hairline}
+  - {id: nose_line, hline: nose_y, span: [0 - cut, cut], label: nose}
+  - {id: chin_line, hline: chin_y, span: [0 - cut, cut], label: chin}
+  - {id: eye_line, hline: eye_y, span: [0 - cut, cut], label: eyes}
+  - {id: eye_box, box: [[eye.x - eye_w / 2, eye_y - eye_h / 2], [eye.x + eye_w / 2, eye_y + eye_h / 2]], mirror: true}
+  - {id: jaw, curve: [jaw_turn, jaw_mid, chin_corner], mirror: true}
+  - {id: chin_edge, line: [chin_corner_l, chin_corner_r]}
+  - {id: mouth_line, hline: mouth_y, span: [0 - eye_w, eye_w], label: mouth}
+  - {id: ear, line: [ear_top, ear_bottom], mirror: true}
+  - {id: neck_side, line: [neck, [neck_hw, chin_y + neck_drop]], mirror: true}
+
+shape_facts:
+  - {fact: "The skull is a ball and the face hangs below it: the head is taller than wide, widest at the brow line.", against: "a circle with features, or an egg widest at its middle"}
+  - {fact: "The eyes sit near the middle of the head's height, with the forehead and hair above them taking the whole upper half.", against: a face drawn in the top half of the head (a child's drawing)}
+  - {fact: "The sides are straight from brow to eye line and only then turn in to the chin.", against: a heart or a triangle that narrows from the temples}
+  - {fact: "Both halves are the same about the face axis, feature for feature.", against: a turned head}
+
+variants:
+  - name: anime
+    changes: "A rounder face and a shorter drop to the chin; the eyes are large and hang directly below the line at half the head's height; the nose is halfway from that line to the chin; the chin is small, almost a point; the ears span from the half line to the nose."
+    set:
+      cut:        {value: 0.84, basis: choice, why: sources draw a rounder face and give no width}
+      chin_y:     {value: 1.45, basis: choice, why: sources shorten the lower face and give no number; this was the drop the owner accepted}
+      eye_h:      {value: 0.46, basis: choice, why: no source read gives an anime eye's size; large eyes were the owner's request}
+      eye_w:      {value: 0.54, basis: choice, why: no source read gives an anime eye's size}
+      eye_gap:    {value: 0.38, basis: choice, why: no source read gives the spacing; less than one eye apart}
+      eye_y:      {from: (chin_y - 1) / 2 + eye_h / 2, basis: derived}
+      ear_top_y:  {from: (chin_y - 1) / 2, basis: derived}
+      nose_y:     {from: ((chin_y - 1) / 2 + chin_y) / 2, basis: derived}
+      mouth_frac: {value: 0.42, basis: choice, why: one source puts the lower lip halfway from nose to chin; the mouth line sits just above it, sources: [s4]}
+      chin_hw:    {value: 0.07, basis: choice, why: sources say small and almost pointed}
+      jaw_full:   {value: 0.86, basis: choice, why: full cheeks that still reach a small chin}
+      neck_hw:    {value: 0.3, basis: choice, why: sources say a slender neck}
+      hair_off:   {value: 0.18, basis: choice, why: anime hair stands further off the skull}
+
+light:
+  - One light from an upper side. The forehead and the cheek on that side are the lightest skin; the far side of the face, under the fringe, under the nose and under the chin are one step darker.
+  - Skin is matte and takes few tones; the eyes carry the only sharp highlights, on the light's side of each iris.
+
+mistakes:
+  - Eyes too high, in the top third of the head, because the hair's mass is forgotten.
+  - A face as wide as the ball; the sides must be cut.
+  - Features placed by eye, so the two sides differ; draw one side and mirror it.
+  - Guides left in the picture as lines.
+
+disagreements:
+  - about: where the eye line lies
+    readings:
+      - {reading: a third of the way from the brow line to the nose line, sources: [s1, s2]}
+      - {reading: on the line at half the head's height, sources: [s3]}
+      - {reading: "anime: the eyes hang directly below the line at half the head's height", sources: [s4]}
+    took: "the third from brow to nose for the classic head; the hanging eyes for the anime variant"
+    why: the first two readings land within a few hundredths of a radius of each other on this head, and the anime reading is a different style kept as its own variant
+
+rules: [outline/skin-lines-from-skin-ramp, shading/skin-flat-plus-one-band]
+
+sources:
+  s1: a beginner's tutorial on the ball-and-plane head, front view
+  s2: a second tutorial on the ball-and-plane head, with measured thirds
+  s3: face proportion basics from an anatomy-for-artists series
+  s4: a front-view anime head tutorial

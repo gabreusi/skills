@@ -1,0 +1,140 @@
+{
+ "id": "mega-drive",
+ "name": "Sega Mega Drive / Genesis",
+ "resolution": [
+  320,
+  224
+ ],
+ "palette": "md-db32",
+ "pixel_aspect": {
+  "value": null,
+  "unverified": true
+ },
+ "background": "#202830",
+ "typical_sizes": {
+  "object": [
+   16,
+   16
+  ],
+  "character": [
+   32,
+   48
+  ]
+ },
+ "look": "RGB333 color, 4 shared 15-color palettes, high contrast, darker saturated ramps, crisp dark outlines.",
+ "common_mistakes": [
+  "colors off the RGB333 grid",
+  "5+ palettes on screen",
+  "pastel low-contrast shading"
+ ],
+ "modes": {
+  "strict": {
+   "supported": true,
+   "scope": "H40 V28, no shadow/highlight, no raster CRAM updates. Shared four banks, with transparent entry zero in each.",
+   "color_space": {
+    "type": "bits",
+    "bits": 3
+   },
+   "sprite": {
+    "sizes": [
+     [
+      8,
+      8
+     ],
+     [
+      8,
+      16
+     ],
+     [
+      8,
+      24
+     ],
+     [
+      8,
+      32
+     ],
+     [
+      16,
+      8
+     ],
+     [
+      16,
+      16
+     ],
+     [
+      16,
+      24
+     ],
+     [
+      16,
+      32
+     ],
+     [
+      24,
+      8
+     ],
+     [
+      24,
+      16
+     ],
+     [
+      24,
+      24
+     ],
+     [
+      24,
+      32
+     ],
+     [
+      32,
+      8
+     ],
+     [
+      32,
+      16
+     ],
+     [
+      32,
+      24
+     ],
+     [
+      32,
+      32
+     ]
+    ],
+    "colors": 15,
+    "banks": 4,
+    "per_scanline": 20,
+    "total": 80
+   },
+   "tile": {
+    "size": [
+     8,
+     8
+    ],
+    "colors": 16
+   }
+  },
+  "inspired": {
+   "color_budget": 15
+  }
+ },
+ "allow_partial_alpha": false,
+ "research": "research/hardware-mega-drive.md",
+ "sources": [
+  120,
+  121,
+  122,
+  123
+ ],
+ "rule_ids": [
+  "HW-MD-01",
+  "HW-MD-02",
+  "HW-MD-03",
+  "HW-MD-04",
+  "HW-MD-05"
+ ],
+ "unverified": [
+  "pixel_aspect"
+ ]
+}

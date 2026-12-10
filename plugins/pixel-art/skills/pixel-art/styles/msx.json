@@ -1,0 +1,66 @@
+{
+ "id": "msx",
+ "name": "MSX1 (TMS9918A Screen 2)",
+ "resolution": [
+  256,
+  192
+ ],
+ "palette": "msx1",
+ "pixel_aspect": {
+  "value": null,
+  "unverified": true,
+  "reason": "PAL/NTSC device and TV-dependent."
+ },
+ "background": "#000000",
+ "typical_sizes": {
+  "object": [
+   16,
+   16
+  ]
+ },
+ "look": "2 colors per 8x1 line segment, monochrome sprites layered for color, Spectrum-like but per-line attributes.",
+ "common_mistakes": [
+  "3 colors in 8 horizontal pixels",
+  "5+ sprites per line"
+ ],
+ "modes": {
+  "strict": {
+   "supported": true,
+   "scope": "Graphics II only, per-8x1 attributes; global sprite size, 1 color per piece, 4/line and 32/frame. Excludes MSX2, undocumented modes and cycle budgets.",
+   "color_space": {
+    "type": "table",
+    "palette": "msx1"
+   },
+   "attribute": {
+    "size": [
+     8,
+     1
+    ],
+    "colors": 2,
+    "count_transparent": false,
+    "applies_to_all_kinds": true
+   }
+  },
+  "inspired": {
+   "color_budget": 8
+  }
+ },
+ "allow_partial_alpha": false,
+ "research": "research/hardware-msx.md",
+ "sources": [
+  212,
+  213
+ ],
+ "rule_ids": [
+  "HW-MSX-01",
+  "HW-MSX-02",
+  "HW-MSX-03",
+  "HW-MSX-04",
+  "HW-MSX-05"
+ ],
+ "unverified": [
+  "physical pixel aspect",
+  "physical RGB transfer",
+  "Young/Nabet palette redistribution license"
+ ]
+}

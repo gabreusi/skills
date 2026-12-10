@@ -1,0 +1,19 @@
+EXAMPLE 13x13 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: just inside the dark lower-right contour 1 a 1-px line of the lighter 4 follows it (cols 11-12, rows 1-9, then cols 2-5, rows 10-12), against shadow 2 and 3
+legend: 1 L22 dull brown; 2 L34 dull violet; 3 L43 violet; 4 L53 blue; 5 L57 dull violet; 6 L71 cyan; 7 L73 gray; 8 L84 dull blue; 9 L100 gray
+USE the pattern at your own size and palette, never these pixels.
+```
+9448833822317
+9844338622317
+9888886222417
+8886222222417
+8622333223417
+8233333224317
+8233332234177
+2333322343177
+2332223431777
+2222234317777
+2223443155555
+3444311555555
+1111155555555
+```

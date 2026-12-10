@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: trim-bloated-claude-md
+expected_outcome: |
+  A shorter CLAUDE.md that keeps the rules that prevent mistakes (the test command, never committing on main,
+  languages, reading animal.rs by ranges) and drops generic advice. The milestone diary is moved to a file read
+  on demand, not deleted. Emphasis drops to at most one or two rules.
+context:
+  scaffold_script: place-files.sh

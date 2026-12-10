@@ -1,0 +1,18 @@
+EXAMPLE 15x12 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: engraved strokes of 4 and 5, two steps below the face 7, each with a lighter lip c, d or e on the side toward the light (rows 2-8, cols 2-7); no outline round the marks
+legend: 1 L18 dull brown; 2 L24 brown; 3 L30 brown; 4 L35 brown; 5 L43 brown; 6 L53 brown; 7 L59 brown; 8 L62 blue; 9 L65 gray; a L66 yellow; b L71 orange; c L78 orange; d L87 yellow; e L97 yellow
+USE the pattern at your own size and palette, never these pixels.
+```
+883aa7777aaaaaa
+92cc55777aaaaaa
+1eb577477aaaaaa
+6d55444755aaaaa
+7c5773c6774aaaa
+77756d67774aaaa
+57777c6764aaa7a
+557777c55aad576
+655677777ad656a
+665556777c6c5aa
+666555567aac6aa
+6666555547aaaaa
+```

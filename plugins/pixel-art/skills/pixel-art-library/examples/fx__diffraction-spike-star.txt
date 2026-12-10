@@ -1,0 +1,22 @@
+EXAMPLE 20x16 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: white core f (top left), a 1-px vertical spike (col 3) and a horizontal streak (row 2) fading into yellow-orange e, d, b; the 2:1 diagonal (rows 3-11) goes white f, then blues c, a, 6, 7, with gaps at its end
+legend: 1 L0 gray (background); 2 L6 dull blue; 3 L12 dull magenta; 4 L24 blue; 5 L27 blue; 6 L44 blue; 7 L47 blue; 8 L52 red; 9 L53 red; a L64 blue; b L67 orange; c L69 blue; d L84 orange; e L97 yellow; f L98 gray
+USE the pattern at your own size and palette, never these pixels.
+```
+fffff221111111111111
+fffffffeeeeededdddbd
+fffffc11111111111131
+1fff1ff6111111111111
+11f1111ff22121322111
+11f111111fc112341111
+11f11111112fc1921111
+11f1111111115f111111
+11f1111111ac11cc1211
+11f1111111111122fc12
+11f11211111111111cf7
+11f1112113111111121c
+13f21181111111111111
+31a11131111111111111
+11f21111111111111111
+11ca1111111111111111
+```

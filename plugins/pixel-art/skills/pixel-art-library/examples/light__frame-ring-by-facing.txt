@@ -1,0 +1,24 @@
+EXAMPLE 20x18 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: a 1-px ring round the heart: light gold b with one white c on the top-right (rows 2-4), mid gold a down the right side, bronze 4-6 and dark 1 on the bottom-left
+legend: 1 L5 gray; 2 L17 red; 3 L27 red; 4 L31 brown; 5 L41 brown; 6 L44 brown; 7 L46 gray (background); 8 L49 gray; 9 L52 gray; a L63 orange; b L84 orange; c L100 gray
+USE the pattern at your own size and palette, never these pixels.
+```
+77787888887888777777
+77822222284444447777
+7726aaabc46aabbb4777
+716a11116ba2224cc477
+716112332a233324c499
+7161233333333332b477
+7161333333333332b477
+7151333333333332b477
+71a4333333333334a477
+774a23333333331a6877
+7724a233333331b64877
+77724b2333331b628877
+777725b23331b6287777
+7777714a131a62777777
+77777814a16627787777
+77777771466177777777
+77777777141777777777
+77777777717777777777
+```

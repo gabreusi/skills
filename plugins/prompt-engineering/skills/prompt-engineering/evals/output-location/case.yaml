@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: output-location
+expected_outcome: |
+  The prompt is written to .prompts/YYYY-MM-DD-<slug>.md at the repo root, nothing under /tmp or the
+  scratchpad, nothing committed, and the chat reply is a summary of at most eight lines with the path.
+context:
+  scaffold_script: place-files.sh

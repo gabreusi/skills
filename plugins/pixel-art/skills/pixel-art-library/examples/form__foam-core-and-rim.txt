@@ -1,0 +1,22 @@
+EXAMPLE 15x16 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: white foam d in scalloped clusters, rimmed by pale cyan c, a or 8 where it meets the water 7; a spray blob of c (rows 5-7, cols 13-15) flies off past the crest
+legend: 1 L14 blue; 2 L21 blue; 3 L28 blue; 4 L34 blue; 5 L53 blue; 6 L59 cyan; 7 L66 blue; 8 L70 cyan; 9 L72 blue; a L76 cyan; b L83 cyan; c L89 cyan; d L100 gray
+USE the pattern at your own size and palette, never these pixels.
+```
+557a755dccc5777
+dda8a55ddc27777
+77d8a5ddd277777
+67ad75ddd277777
+da7d55cdd297cc7
+dd8d555ddc47ccc
+8ddd855dad477cc
+5dddddcd55d5977
+5dddddddd6d5977
+adddbdddddd5777
+ddcdd5ddddb5777
+d88dd25ddc47977
+888dc2111499777
+88ddc3977777777
+cddcc4777777777
+ddcc57cc7777777
+```

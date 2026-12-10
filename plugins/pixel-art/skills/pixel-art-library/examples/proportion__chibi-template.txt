@@ -1,0 +1,25 @@
+EXAMPLE 16x19 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: head and hair a fill rows 1-12, the body 3 rows 13-15, the legs are 1-px stubs 1 (rows 16-17); no mouth, nose or fingers
+legend: 1 L28 dull violet; 2 L43 dull crimson; 3 L46 gray; 4 L70 red; 5 L71 dull cyan (background); 6 L72 red; 7 L72 red; 8 L80 orange; 9 L85 orange; a L90 dull crimson
+USE the pattern at your own size and palette, never these pixels.
+```
+5555555555a55555
+5a55aaaaaaa55555
+5aaaaaaaaaa55555
+5aaaaaaaaaaa5555
+aaaaaaaaaaaaa555
+aaaaaaaaaaaaaaa5
+aaaaa8aaaaaaaa55
+aaaa88aa8aaaa555
+5a8288828aaaa555
+5a8249928a4a5555
+5a449997746a5555
+aaa799977aaa5555
+5aaa33333aaaa555
+5aaa333333aa5555
+55a3333133a55555
+5555111164555555
+5555515155555555
+5555555555555555
+5555555555555555
+```

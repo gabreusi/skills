@@ -1,0 +1,20 @@
+EXAMPLE 20x14 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: the sun's white 4 sits behind the cloud 3 and its darker base 2; white enters the cloud only on edges facing the sun, as lone pixels and short runs (rows 2-6, cols 4-8)
+legend: 1 L65 blue; 2 L73 blue; 3 L78 blue; 4 L100 gray
+USE the pattern at your own size and palette, never these pixels.
+```
+33333344444444444444
+33343444444444444444
+33344443333444444444
+23333433333344444444
+23333343333333444444
+23333334333333344444
+33323333333333334444
+43222333333333333444
+42222233333333334444
+32222233333444444444
+22222223334444444444
+22222222333344444444
+22222222233333444444
+22222222211333333333
+```

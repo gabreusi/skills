@@ -1,0 +1,70 @@
+{
+ "id": "pico8",
+ "name": "PICO-8",
+ "resolution": [
+  128,
+  128
+ ],
+ "palette": "pico8",
+ "pixel_aspect": {
+  "value": [
+   1,
+   1
+  ],
+  "standard": "virtual framebuffer",
+  "unverified": false
+ },
+ "background": "#1d2b53",
+ "typical_sizes": {
+  "object": [
+   8,
+   8
+  ],
+  "character": [
+   8,
+   8
+  ],
+  "large": [
+   16,
+   16
+  ]
+ },
+ "look": "Fixed 16 colors, tiny 8x8 sprites, bold hues that cross families in short ramps (HW-P8-05), black outlines optional.",
+ "common_mistakes": [
+  "colors outside the 16",
+  "ramps that assume more than 3-4 steps per hue"
+ ],
+ "modes": {
+  "strict": {
+   "supported": true,
+   "scope": "Default 16-color display, palt(0,true) for sprites. No alternate palette/raster modes; sprites may be composed from multiple 8x8 source cells.",
+   "color_space": {
+    "type": "table",
+    "palette": "pico8"
+   },
+   "max_colors": 16,
+   "line_colors": 16
+  },
+  "inspired": {
+   "color_budget": 16
+  }
+ },
+ "allow_partial_alpha": false,
+ "research": "research/hardware-pico8.md",
+ "sources": [
+  124,
+  125,
+  126,
+  127
+ ],
+ "rule_ids": [
+  "HW-P8-01",
+  "HW-P8-02",
+  "HW-P8-03",
+  "HW-P8-04",
+  "HW-P8-05"
+ ],
+ "unverified": [
+  "palette.license"
+ ]
+}

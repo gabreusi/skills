@@ -1,0 +1,16 @@
+EXAMPLE 26x10 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: the dome's shadow 3 (left) meets its light 5 through a checker of 3 and 5 only in a strip about 8 px wide (cols 6-13, rows 2-8); both sides stay flat
+legend: 1 L25 gray; 2 L42 gray; 3 L54 cyan; 4 L60 gray; 5 L82 cyan; 6 L100 gray
+USE the pattern at your own size and palette, never these pixels.
+```
+11111111111111111111111111
+11111111135353555665111111
+11111133353535555555555111
+11113333535355555555556651
+11333335353535555555555566
+13333353535355555555555556
+33333335353535555555555555
+33333353535355555555555555
+22222424242444444444444444
+22222242424244444444444444
+```

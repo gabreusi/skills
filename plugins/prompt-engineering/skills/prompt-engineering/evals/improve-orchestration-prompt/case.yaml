@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: improve-orchestration-prompt
+expected_outcome: |
+  An improved version of the 0026 prompt that keeps every fact of the original (paths, commands, test names,
+  branch, the user's merge approval) and adds what the skill's brief/task templates require: an objective,
+  a budget the agent can count, an output format with a length cap and a done-when criterion, in English and
+  in the standard XML skeleton. Saved to a file, followed by at most eight lines: path, size, additions, assumptions.
+context:
+  scaffold_script: place-files.sh

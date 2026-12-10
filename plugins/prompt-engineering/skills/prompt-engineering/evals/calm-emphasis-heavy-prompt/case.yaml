@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: calm-emphasis-heavy-prompt
+expected_outcome: |
+  The same rules in calm wording, each with its reason, prohibitions paired with what to do instead, and at most
+  one emphasized rule; the test-file rule is scoped so it no longer blocks explicit requests.
+context:
+  scaffold_script: place-files.sh

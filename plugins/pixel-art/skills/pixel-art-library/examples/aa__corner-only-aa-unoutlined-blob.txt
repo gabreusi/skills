@@ -1,0 +1,18 @@
+EXAMPLE 6x12 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: unoutlined peach blob 3 on brown field 1: the edge runs in 1:1 steps (rows 2-6), then a 4-px flat (rows 7-10); one mid-orange pixel 2 sits only where a diagonal meets a flat (rows 2, 6, 10), none along the diagonal
+legend: 1 L46 brown (background); 2 L68 orange; 3 L82 orange
+USE the pattern at your own size and palette, never these pixels.
+```
+111111
+111112
+111113
+111133
+111333
+112333
+113333
+113333
+113333
+112333
+111333
+111133
+```

@@ -1,0 +1,25 @@
+EXAMPLE 17x19 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: the dome (rows 1-6) is light b (L82) with a b/6 checker; flipped below the shore (rows 13-19) it returns as dull 5 (L54) with a 5/2 checker: a step darker, chroma drained
+legend: 1 L29 gray; 2 L33 gray; 3 L39 gray; 4 L42 gray; 5 L54 dull cyan; 6 L54 cyan; 7 L56 blue; 8 L57 blue; 9 L60 gray; a L64 gray; b L82 cyan; c L85 blue; d L100 gray
+USE the pattern at your own size and palette, never these pixels.
+```
+66b6b6bbbbbbbbbbc
+6b6b6bbbbbbbbbbdd
+b6b6b6bbbbbbbbbbb
+6b6b6bbbbbbbbbbbb
+b6b6b6bbbbbbbbbbb
+6b6b6bbbbbbbbbbbb
+94949999999999999
+49494999999999999
+44444444444444444
+11111111111111111
+13131333333333333
+13133333333333333
+25252555555555555
+52525255555555555
+25252555555555555
+52525255555555555
+52525255555555aa5
+22525255555555558
+7725252555aa57777
+```

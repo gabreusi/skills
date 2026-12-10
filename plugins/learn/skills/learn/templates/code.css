@@ -1,0 +1,18 @@
+/* Syntax colors for code blocks (highlight.js classes). Use with code.js. */
+:root{--c-kw:#a626a4;--c-ty:#b07400;--c-fn:#2a5fd0;--c-str:#2e7d4f;--c-num:#b5471b;--c-cm:#8a8a80;--c-meta:#0b7d8a}
+@media (prefers-color-scheme:dark){:root{--c-kw:#d79bef;--c-ty:#e8c26b;--c-fn:#7fb0ff;--c-str:#8fd4a3;--c-num:#f0a07c;--c-cm:#8d8b80;--c-meta:#6fd0dc}}
+.hljs-keyword,.hljs-selector-tag,.hljs-doctag{color:var(--c-kw)}
+.hljs-type,.hljs-built_in,.hljs-title.class_,.hljs-title.class_.inherited__{color:var(--c-ty)}
+.hljs-title,.hljs-title.function_,.hljs-section{color:var(--c-fn)}
+.hljs-string,.hljs-regexp,.hljs-char.escape_{color:var(--c-str)}
+.hljs-number,.hljs-literal,.hljs-symbol,.hljs-variable.constant_{color:var(--c-num)}
+.hljs-comment,.hljs-quote{color:var(--c-cm);font-style:italic}
+.hljs-meta,.hljs-attr,.hljs-attribute,.hljs-params,.hljs-variable.language_{color:var(--c-meta)}
+.hljs-addition{color:var(--c-str)}.hljs-deletion{color:var(--bad,#b3261e)}
+@media print{.hljs-comment{color:#555}}
+
+/* Code block box and a quiet scrollbar (follows the page theme) */
+pre{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--mute,#888) 45%,transparent) transparent}
+pre::-webkit-scrollbar{height:8px}
+pre::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--mute,#888) 45%,transparent);border-radius:4px}
+pre::-webkit-scrollbar-track{background:transparent}

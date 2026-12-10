@@ -1,0 +1,32 @@
+EXAMPLE 10x26 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: just before release: a 1-px green neck 3 inside its black outline 1 hangs 16 rows (rows 2-17), widening to 2 px, then 4, then 6 as the round body begins (rows 18-26)
+legend: 1 L0 gray; 2 L35 blue (background); 3 L82 green
+USE the pattern at your own size and palette, never these pixels.
+```
+2222212222
+2222131222
+2222131222
+2222212222
+2222131222
+2222131222
+2222131222
+2222131222
+2222131222
+2222131222
+2222131222
+2222131222
+2222131222
+2222131222
+2222131222
+2222131222
+2222131222
+2222133122
+2222133122
+2222133122
+2222133122
+2221333312
+2221333312
+2221333312
+2221333312
+2213333331
+```

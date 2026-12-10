@@ -1,0 +1,28 @@
+EXAMPLE 12x22 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: away from the key, on the helm's right side, a 2-3 px band of cool blue 5 and 6 (rows 1-13, cols 5-8) edges the grey metal 3; the rest stays dark grey
+legend: 1 L21 gray; 2 L26 gray; 3 L30 gray; 4 L33 gray; 5 L39 dull blue; 6 L52 dull blue
+USE the pattern at your own size and palette, never these pixels.
+```
+555566212225
+344566621225
+334456662124
+333445662212
+333345552421
+333345552554
+333345552445
+333335551444
+333335551444
+333334551444
+233335451244
+223334541244
+422334421244
+432234212244
+333222112224
+333221122222
+332211122422
+222111224442
+221112244444
+421122444422
+211124442244
+111244424444
+```

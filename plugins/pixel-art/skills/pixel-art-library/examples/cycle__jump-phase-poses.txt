@@ -1,0 +1,18 @@
+EXAMPLE 15x12 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: the contact squash: the whole figure is 12 rows high and 15 cols wide (idle is about 19 x 9), head pressed into the shoulders, arms (letter c) and boots (3) pushed out to both sides
+legend: 1 L0 gray; 2 L33 dull blue (background); 3 L36 dull crimson; 4 L43 dull cyan; 5 L48 magenta; 6 L50 crimson; 7 L53 teal; 8 L57 crimson; 9 L62 red; a L65 orange; b L67 green; c L86 orange
+USE the pattern at your own size and palette, never these pixels.
+```
+222222111122222
+222221588811222
+222215555555222
+2221155ccc31222
+2214413ccc14122
+214777433344412
+1c7747bbb741491
+1cc1147bbb11991
+2112214aaaa1112
+222221666333312
+222113631133312
+221333312133122
+```

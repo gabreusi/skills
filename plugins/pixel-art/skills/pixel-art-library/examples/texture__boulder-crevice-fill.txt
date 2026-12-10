@@ -1,0 +1,20 @@
+EXAMPLE 16x14 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: stones lit from the top: a light cap 7 (rows 4-8) over 6, ramping down to 4 and 3; the crevices between them (1 and 2, rows 1-2 and 12-14) stay connected and darkest
+legend: 1 L26 dull magenta; 2 L31 dull magenta; 3 L36 dull crimson; 4 L42 crimson; 5 L43 magenta; 6 L53 red; 7 L61 red
+USE the pattern at your own size and palette, never these pixels.
+```
+2221116642111442
+1111124444224666
+1146642442246667
+2666666211666776
+4476666621777773
+4447666761466443
+4444777772444433
+4444477732344335
+6444333321134355
+3663333214411332
+3333552144441111
+2355521324421221
+1122221332212666
+1124621133116664
+```

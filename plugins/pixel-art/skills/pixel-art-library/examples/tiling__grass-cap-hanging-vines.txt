@@ -1,0 +1,19 @@
+EXAMPLE 24x13 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: a solid grass band (8, a, c) on rows 1-3 with an irregular lower edge, darkest green 3 under the lip, and 1-px vines of a and c hanging over the stones to row 12 near col 14
+legend: 1 L26 dull magenta; 2 L31 dull magenta; 3 L33 dull teal; 4 L36 dull crimson; 5 L42 crimson; 6 L43 magenta; 7 L45 green; 8 L53 red; 9 L55 green; a L61 red; b L72 green
+USE the pattern at your own size and palette, never these pixels.
+```
+79bb97bb9bb777bb7bb7bbbb
+77999bb9993973bb779bb9bb
+2219199b73993bb7bb7997bb
+112211bb174bb77bb37bb319
+11222231423bb938219bb389
+152882112391338852993583
+21558821111192555533588a
+21455882115395255225888a
+424455212882b88211888aa8
+4244441155a82b8821aaaaa4
+42446414555a829331588551
+424662155555aaaaa35588a1
+4122411455555aaa4345588a
+```

@@ -1,0 +1,22 @@
+EXAMPLE 16x16 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: top-left quarter of a 31-px disc: outline 1 runs 4 (half of the 7-px top flat), 3, 2, then single steps down the diagonal and back out to 2, 3, 4 down the side, never rising again
+legend: 1 L8 gray; 2 L16 gray; 3 L64 dull blue; 4 L76 gray
+USE the pattern at your own size and palette, never these pixels.
+```
+3333333333331111
+3333333331114444
+3333333214444444
+3333331444444444
+3333314444444444
+3333144444444444
+3331444444444444
+3314444444444444
+3324444444444444
+3144444444444444
+3144444444444444
+3144444444444444
+1444444444444444
+1444444444444444
+1444444444444444
+1444444444444444
+```

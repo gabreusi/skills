@@ -1,0 +1,22 @@
+EXAMPLE 20x16 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: the tights are a 1-px checker of two near steps, 9 and b (L44, L51; rows 1-9), and a, 9 on the far leg (rows 10-16), clipped to the leg outline 6
+legend: 1 L17 violet; 2 L20 violet; 3 L24 violet; 4 L25 violet; 5 L29 violet; 6 L30 dull crimson; 7 L31 crimson; 8 L36 violet; 9 L44 crimson; a L48 crimson; b L51 crimson; c L93 dull orange
+USE the pattern at your own size and palette, never these pixels.
+```
+8849b9b9b9b9b9b62222
+44ab9bbb9bbb9bbb1111
+a9b9b9b9b9b9b9b96433
+bb9bbb9bbb9bbb9bb622
+b9b9b9b9b9b9b9b9b655
+9bbb9bbb9bbb9bbb9b6c
+b9b9b9b9b9b9b9b9b9b6
+bb9bbb9bbb9bbb9bbb9b
+b9b9b9a9a9b9b9b9b9b9
+9bba976666ab9bbb9bbb
+a9a669a9a969b9b9b9b9
+aa6aaa9aaa96ab9bbb9b
+a6a9a9a9a9a969b9b9b9
+6aaa9aaa9aaa96ab9bbb
+69a9a9a9a9a9a6a9b9b9
+aa9aaa9aaa9aaa6abb9b
+```

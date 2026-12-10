@@ -1,0 +1,20 @@
+EXAMPLE 14x14 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: the raised foot o (rows 2-8, cols 4-9) lies on the white belly q with no contour; the dark contour (5, 6, a) stays on the outer silhouette below (rows 8-13)
+legend: 1 L26 gray; 2 L28 dull crimson; 3 L28 violet; 4 L28 violet; 5 L29 gray; 6 L29 dull violet; 7 L30 dull magenta; 8 L30 crimson; 9 L31 dull red; a L32 dull violet; b L58 red; c L59 red; d L59 brown; e L60 dull violet; f L61 red; g L62 red; h L62 dull orange; i L63 orange; j L71 green; k L76 orange; m L77 yellow; n L77 orange; o L78 orange; p L80 orange; q L100 gray
+USE the pattern at your own size and palette, never these pixels.
+```
+qqqqqqqqqqqqqq
+qqqqqoooqqqqqq
+qqqqkoookqqqqq
+qqqkooooomqqqq
+qqqpooooonqqqq
+qqqnooooomqqqq
+qqqqoooooqqqqq
+eeeehoooc66666
+666a79bcf56665
+a4468ccccg66jj
+jjj68ccccg43jj
+jjj62ccccc46jj
+jjj6a7ddi761jj
+jjjjjjjjjjjjjj
+```

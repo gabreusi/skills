@@ -1,0 +1,20 @@
+EXAMPLE 16x14 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: under the snow (white 7, rows 1-4 at right) a 1-px icicle hangs at col 14: white 7 on rows 4-10, then a step darker, 6, on rows 11-12 over the ice
+legend: 1 L31 blue; 2 L43 blue; 3 L53 blue; 4 L62 cyan; 5 L67 dull violet; 6 L84 gray; 7 L100 gray
+USE the pattern at your own size and palette, never these pixels.
+```
+6444446677777777
+4444444446646666
+6444333344647766
+4443443344447774
+3334433144442774
+3334331114442772
+4333311114443773
+4333111112425763
+4333111122425745
+3331111221435745
+3111111225255625
+3111112215255635
+1111122255555455
+1111122255555455
+```

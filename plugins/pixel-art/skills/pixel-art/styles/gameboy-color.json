@@ -1,0 +1,91 @@
+{
+ "id": "gameboy-color",
+ "name": "Game Boy Color",
+ "resolution": [
+  160,
+  144
+ ],
+ "palette": "snes-db32",
+ "pixel_aspect": {
+  "value": [
+   1,
+   1
+  ],
+  "standard": "native logical LCD grid",
+  "unverified": false
+ },
+ "background": "#202830",
+ "typical_sizes": {
+  "object": [
+   16,
+   16
+  ],
+  "character": [
+   16,
+   16
+  ]
+ },
+ "look": "GB grid with RGB555 color, 3 colors + transparent per OBJ, 8 OBJ palettes, bright handheld hues.",
+ "common_mistakes": [
+  "more than 3 opaque colors per OBJ",
+  "more than 8 palettes"
+ ],
+ "modes": {
+  "strict": {
+   "supported": true,
+   "scope": "Native CGB mode, not DMG compatibility; eight background and eight separate OBJ palettes.",
+   "color_space": {
+    "type": "bits",
+    "bits": 5
+   },
+   "sprite": {
+    "sizes": [
+     [
+      8,
+      8
+     ],
+     [
+      8,
+      16
+     ]
+    ],
+    "size_global": true,
+    "colors": 3,
+    "banks": 8,
+    "per_scanline": 10,
+    "total": 40
+   },
+   "tile": {
+    "size": [
+     8,
+     8
+    ],
+    "colors": 4
+   },
+   "attribute": {
+    "size": [
+     8,
+     8
+    ],
+    "colors": 4
+   }
+  },
+  "inspired": {
+   "color_budget": 12
+  }
+ },
+ "allow_partial_alpha": false,
+ "research": "research/hardware-gameboy.md",
+ "sources": [
+  110,
+  111,
+  112
+ ],
+ "rule_ids": [
+  "HW-GB-02",
+  "HW-GB-03",
+  "HW-GB-04",
+  "HW-GB-05"
+ ],
+ "unverified": []
+}

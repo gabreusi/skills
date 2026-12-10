@@ -1,0 +1,18 @@
+EXAMPLE 24x12 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: grey low-chroma spikes 6, 7, 9 over a dark plate, and one saturated orange row a and 8 (row 11) that stays lit while the trap is idle
+legend: 1 L0 gray; 2 L20 dull red; 3 L30 dull blue; 4 L31 dull crimson; 5 L37 red; 6 L39 dull blue; 7 L52 dull blue; 8 L56 red; 9 L69 dull blue; a L71 orange
+USE the pattern at your own size and palette, never these pixels.
+```
+979714441979914441797914
+779761441779961441777961
+779771416779771416777971
+777771416779771416777971
+777771416777771416777771
+677761416677761416677761
+666661416666661416666661
+677761416677761416677761
+666661416666661416666661
+133111111133111111133111
+aaaa88188aaaa88188aaaa88
+555552225555552225555552
+```

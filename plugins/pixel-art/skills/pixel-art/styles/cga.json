@@ -1,0 +1,58 @@
+{
+ "id": "cga",
+ "name": "IBM CGA (palette 1 high)",
+ "resolution": [
+  320,
+  200
+ ],
+ "palette": "cga1-high",
+ "pixel_aspect": {
+  "value": [
+   5,
+   6
+  ],
+  "unverified": true,
+  "reason": "Geometric inference from 320x200 filling 4:3, not measured active timing."
+ },
+ "background": "#000000",
+ "typical_sizes": {
+  "object": [
+   16,
+   16
+  ]
+ },
+ "look": "Black, cyan, magenta, white; heavy dithering for extra tones.",
+ "common_mistakes": [
+  "any fifth color"
+ ],
+ "modes": {
+  "strict": {
+   "supported": true,
+   "scope": "Fixed 4-color RGBI preset. Excludes arbitrary 4/16 subsets, alternate backdrop, low intensity, composite artifact colors, Tandy/PCjr and raster changes.",
+   "color_space": {
+    "type": "table",
+    "palette": "cga1-high"
+   },
+   "max_colors": 4
+  },
+  "inspired": {
+   "color_budget": 4
+  }
+ },
+ "allow_partial_alpha": false,
+ "research": "research/hardware-cga-ega.md",
+ "sources": [
+  214,
+  215
+ ],
+ "rule_ids": [
+  "HW-CGA-01",
+  "HW-CGA-02",
+  "HW-CGA-03"
+ ],
+ "unverified": [
+  "physical pixel aspect",
+  "physical RGB transfer",
+  "second independent non-IBM confirmation for CGA subtopic"
+ ]
+}

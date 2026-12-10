@@ -1,0 +1,93 @@
+{
+ "id": "zx-spectrum",
+ "name": "ZX Spectrum",
+ "resolution": [
+  256,
+  192
+ ],
+ "palette": "zx-spectrum",
+ "pixel_aspect": {
+  "value": null,
+  "unverified": true,
+  "reason": "PAL active area and monitor framing not calibrated."
+ },
+ "background": "#000000",
+ "typical_sizes": {
+  "object": [
+   16,
+   16
+  ],
+  "character": [
+   16,
+   16
+  ]
+ },
+ "look": "Two colors per 8x8 attribute cell, BRIGHT shared per cell, mostly monochrome sprites, attribute clash managed by design.",
+ "common_mistakes": [
+  "three colors in an 8x8 cell",
+  "mixing bright and normal inks in one cell"
+ ],
+ "modes": {
+  "strict": {
+   "supported": true,
+   "scope": "256x192 standard 8x8 attribute bitmap, shared brightness and binary ink/paper; no ULAplus, Timex or raster multicolor. No invented sprite scanline constraint.",
+   "color_space": {
+    "type": "table",
+    "palette": "zx-spectrum"
+   },
+   "attribute": {
+    "size": [
+     8,
+     8
+    ],
+    "colors": 2,
+    "count_transparent": false,
+    "applies_to_all_kinds": true,
+    "groups": [
+     [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+     ]
+    ],
+    "group_free": [
+     0
+    ]
+   }
+  },
+  "inspired": {
+   "color_budget": 4
+  }
+ },
+ "allow_partial_alpha": false,
+ "research": "research/hardware-zx-spectrum.md",
+ "sources": [
+  209,
+  210
+ ],
+ "rule_ids": [
+  "HW-ZX-01",
+  "HW-ZX-02",
+  "HW-ZX-03",
+  "HW-ZX-04",
+  "HW-ZX-05"
+ ],
+ "unverified": [
+  "representative normal RGB level 205",
+  "physical pixel aspect",
+  "physical RGB transfer"
+ ]
+}

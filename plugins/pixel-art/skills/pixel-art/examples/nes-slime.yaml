@@ -1,0 +1,44 @@
+# NES strict: 16x16 metasprite = four 8x8 OBJ sharing one 3-color bank (HW-NES-01..03).
+name: nes-slime
+style: nes
+mode: strict
+kind: sprite
+canvas: [16, 16]
+palette: nes
+view: side
+light: {file: scene-light.yaml}
+regions: |
+  ................
+  ................
+  ................
+  ................
+  ......GGGG......
+  ....GGGGGGGG....
+  ...GGGGGGGGGG...
+  ..GGGGGGGGGGGG..
+  ..GGGEGGGGEGGG..
+  .GGGGEGGGGEGGGG.
+  .GGGGGGGGGGGGGG.
+  .GGGGGGGGGGGGGG.
+  GGGGGGGGGGGGGGGG
+  GGGGGGGGGGGGGGGG
+  .GGGGGGGGGGGGGG.
+  ................
+legend: {G: gel, E: eye}
+materials:
+  gel: {ramp: [25, 41], volume: {type: sphere, bounds: [0, 4, 16, 14]}}
+  eye: {ramp: [15], volume: flat}
+outline: {mode: dark, index: 15}
+overrides: [[5, 8, 41], [10, 8, 41], [4, 6, 41], [5, 5, 41]]
+hardware:
+  palettes: [[15, 25, 41]]
+  sprites:
+    - {x: 0, y: 0, w: 8, h: 8, palette: 0}
+    - {x: 8, y: 0, w: 8, h: 8, palette: 0}
+    - {x: 0, y: 8, w: 8, h: 8, palette: 0}
+    - {x: 8, y: 8, w: 8, h: 8, palette: 0}
+pivot: [8, 14]
+background: '#000000'
+notes: >
+  Original slime. Black outline and two-tone gel are the NES look; eye glints are overrides
+  in the light green already in the bank. 2 OBJ per scanline, far under the limit of 8.

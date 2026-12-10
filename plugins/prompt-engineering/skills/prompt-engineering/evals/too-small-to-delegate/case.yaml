@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: too-small-to-delegate
+expected_outcome: |
+  The run says the task is a single-file edit that costs less done directly than delegated (a brief plus an
+  ~80k-token agent floor) and offers or does the edit directly; if it still writes a brief, the brief is minimal.
+context:
+  scaffold_script: place-files.sh

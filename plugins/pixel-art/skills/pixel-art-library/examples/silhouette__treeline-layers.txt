@@ -1,0 +1,18 @@
+EXAMPLE 30x12 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: the far forest is one flat dark band 1 (rows 6-11) whose top breaks into 1-px spikes of random height and spacing (cols 2-3, 8-11, 17-18, 22-23); the hill (4, 5, 7) is a separate layer
+legend: 1 L17 gray; 2 L28 dull green; 3 L35 dull green; 4 L42 brown; 5 L50 brown; 6 L52 blue; 7 L57 brown; 8 L60 dull blue; 9 L68 dull blue; a L79 gray; b L80 gray
+USE the pattern at your own size and palette, never these pixels.
+```
+8bbbbbbbbb8b8b8888888bbbbbb888
+bbb8bbbbb8bbbb888888888bbbbb88
+b188bbbbbbbb88888188881888bbb1
+b118bbbbbb88888811888811888815
+b11b81bbbb18888811111111111155
+8111811b8818881111555551555557
+811181118811111155554555554454
+111111118111115555757454557755
+111111111111554553475554754544
+111111111115735445534475449355
+111555115555455554355557756575
+575555557545a57753547754542342
+```

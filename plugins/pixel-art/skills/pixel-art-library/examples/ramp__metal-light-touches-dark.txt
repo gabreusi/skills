@@ -1,0 +1,14 @@
+EXAMPLE 12x8 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: the blade's light edge 5 (L84) touches the dark 3 (L39) with no step between: cols 4-5 in rows 1-3, cols 9-10 in rows 1 and 5-8
+legend: 1 L0 gray; 2 L33 dull cyan; 3 L39 dull blue; 4 L52 dull blue; 5 L84 gray
+USE the pattern at your own size and palette, never these pixels.
+```
+215534443541
+215534443441
+215534443441
+215434443441
+214434443451
+214434443551
+214434443551
+214534443551
+```

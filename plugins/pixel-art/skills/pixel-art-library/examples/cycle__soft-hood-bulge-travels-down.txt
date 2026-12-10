@@ -1,0 +1,48 @@
+EXAMPLE 10x13 px, 3 panels, one legend; letters rise with L (OKLab 0-100); rows, cols from 1; after panel 1, - = unchanged, rows end at their last change
+SHOWS: the front edge (outline 5) stands 1 px out at col 9 on rows 5-10, then each frame pulls its top back and pushes it out lower: the bulge runs down
+legend: 1 L23 gray; 2 L24 dull blue; 3 L27 dull magenta; 4 L29 gray; 5 L37 blue; 6 L54 blue; 7 L56 brown; 8 L67 blue; 9 L70 magenta; a L76 dull orange
+USE the pattern at your own size and palette, never these pixels.
+```
+FRAME 6 (67 ms)
+6688881111
+6668436111
+6667333511
+6667733511
+6667733251
+667a732251
+67aaaa2251
+77aaa72251
+7aaaa72511
+7aaaa12511
+6222222511
+6652255111
+5555551111
+FRAME 7 (133 ms)
+--6
+-
+-
+--7
+--7----51
+-------51
+-6
+66
+67-----25
+-----3-25
+-
+-------5
+-
+FRAME 8 (100 ms)
+-
+-
+-
+-
+-
+-7a
+-7-----51
+-7-----51
+-
+69
+-6------5
+--6
+-
+```

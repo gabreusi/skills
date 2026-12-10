@@ -1,0 +1,24 @@
+EXAMPLE 20x18 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: the lamp: pale core d ringed by 1 px of saturated c (rows 2-5, cols 3-8); down the facing pole a short column of 9 and c fades over 15 rows (cols 13-17)
+legend: 1 L21 gray; 2 L34 gray; 3 L41 gray; 4 L43 gray; 5 L45 dull yellow; 6 L47 gray; 7 L49 crimson; 8 L55 red; 9 L58 dull brown; a L58 dull yellow; b L67 dull yellow; c L76 red; d L90 yellow
+USE the pattern at your own size and palette, never these pixels.
+```
+66611111111116122222
+66cddddc166b1612c922
+66cddddc616b161292c2
+666cddc666111612c292
+6666cc66666b161292c2
+66666666666b11122222
+77666666666a16122222
+77777777777b17129c92
+7777777777791712c222
+77777777777517129222
+7777778888891812c9c2
+88888888888918122222
+88888888888418129222
+8888888888811812c222
+88888888888411129c92
+8877777777731712c2c2
+78887777777117129c92
+77777777777117122222
+```

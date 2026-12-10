@@ -1,0 +1,21 @@
+EXAMPLE 18x15 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: the near hand: a 2x2 block of the lightest skin (d, L86) at rows 6-7, cols 3-4, ringed by black on L22 ground; the far hand (col 14) is the shaded skin a
+legend: 1 L0 gray; 2 L22 dull blue (background); 3 L33 dull blue; 4 L36 dull crimson; 5 L43 dull cyan; 6 L48 magenta; 7 L50 crimson; 8 L53 teal; 9 L57 crimson; a L62 red; b L65 orange; c L67 green; d L86 orange
+USE the pattern at your own size and palette, never these pixels.
+```
+222222211112222222
+222222169991122222
+222221666666612222
+22222166ddd4122222
+2222216dddd4122222
+22111114ddd1222222
+21dd58154441113333
+31dd888ccc815a1222
+21588858ccc55a1222
+221111588881112222
+222221b88881222222
+2222217bbbb1222222
+222214777441222222
+222214774441222222
+222217741444122222
+```

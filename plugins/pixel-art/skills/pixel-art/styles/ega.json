@@ -1,0 +1,57 @@
+{
+ "id": "ega",
+ "name": "IBM EGA 16 colors",
+ "resolution": [
+  640,
+  350
+ ],
+ "palette": "ega16",
+ "pixel_aspect": {
+  "value": [
+   35,
+   48
+  ],
+  "unverified": true,
+  "reason": "Geometric inference from 640x350 filling 4:3, not measured active timing."
+ },
+ "background": "#000000",
+ "typical_sizes": {
+  "object": [
+   16,
+   16
+  ]
+ },
+ "look": "16 colors from RGB222, adventure-game backgrounds, dithered skies.",
+ "common_mistakes": [
+  "more than 16 colors"
+ ],
+ "modes": {
+  "strict": {
+   "supported": true,
+   "scope": "640x350 Enhanced Color mode with >64KiB; 16 simultaneous choices from 64. Excludes 64KiB-only behavior, different monitors, CGA-compatible 200-line modes and raster effects.",
+   "color_space": {
+    "type": "bits",
+    "bits": 2
+   },
+   "max_colors": 16
+  },
+  "inspired": {
+   "color_budget": 16
+  }
+ },
+ "allow_partial_alpha": false,
+ "research": "research/hardware-cga-ega.md",
+ "sources": [
+  215,
+  216
+ ],
+ "rule_ids": [
+  "HW-EGA-01",
+  "HW-EGA-02",
+  "HW-CGA-03"
+ ],
+ "unverified": [
+  "physical pixel aspect",
+  "physical RGB transfer"
+ ]
+}

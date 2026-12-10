@@ -1,0 +1,15 @@
+EXAMPLE 30x9 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: the soft lower lid is not a closed line: two dashes of 1 (row 6, cols 12-14 and 16-19) with a skin gap between, and no line at all where the white b meets the cheek
+legend: 1 L43 crimson; 2 L47 crimson; 3 L58 red; 4 L62 red; 5 L73 orange; 6 L78 red; 7 L83 violet; 8 L83 red; 9 L86 dull orange; a L97 yellow; b L100 gray
+USE the pattern at your own size and palette, never these pixels.
+```
+99bbbbbb2577777752bbbbb6699999
+699bbbbaa35777753bbbbb46689999
+6699bbbaaaa3333aaabbb166689999
+66699bbbaaaaaaaaaabb1666689999
+66699844baaaaaaaab466666889999
+666998888111611116666668889999
+999998888886666666bb6688899999
+999998888888866666668888899999
+999999888888888888888888999999
+```

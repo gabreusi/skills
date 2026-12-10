@@ -1,0 +1,296 @@
+# Construction sheet (format: templates/construction-sheet.yaml; checker: scripts/construction.py check).
+# Rows (y) are the same values as the sheet human-body-front; this sheet adds the depths (x) of the profile.
+sheet: 1
+subject: human-body-side
+title: Standing human figure, side view (profile), on the line of balance
+area: body
+aliases: [human body side, side view body, body profile, profile figure, figure in profile, standing figure side,
+          side view person, side view character, side-scroller body, platformer character body, body side view]
+default: an adult man of average build on the eight-head drawing canon, standing straight in profile facing the viewer's right, arms hanging
+covers:
+  views: [side, profile, standing, neutral pose]
+  sizes: "a figure from about {min_px} to {max_px} pixels tall; below {realistic_min_px} pixels the canon's head is under {min_head_px} pixels, so draw a few-head variant there"
+  styles: [realistic, stylised, pixel sprite, chibi]
+not_covered:
+  - the profile head's own features (a head sheet) and hands and feet as drawn shapes
+  - front, three-quarter and back views (the front view is the sheet human-body-front), walking, running or any pose but standing
+  - surface anatomy and clothing; a bust's shape beyond the chest line's depth
+  - a stocky build distinct from the heavy one, a toddler or baby, the long fashion and heroic canons
+
+unit: {name: H, is: one head height from the crown to the chin}
+frame: {origin: "the crown of the head, on the line of balance; x runs toward the figure's front", y: down}
+
+values:
+  # Rows: the same canon as human-body-front.
+  canon_heads:  {value: 8, basis: sourced, sources: [s1, s6, s2, s7], is: heads tall of the canon the rows are written for}
+  heads:        {from: canon_heads, basis: derived, is: "heads tall of the figure drawn, crown to ground; a variant sets it"}
+  body_scale:   {from: (heads - 1) / (canon_heads - 1), basis: derived, is: how much the body below the chin is shortened against the canon}
+  pit_drop:     {value: 3/7, basis: choice, sources: [s3], why: "one source states it: three eye widths from the chin to the pit of the neck on a head seven tall", is: drop from the chin to the pit of the neck in the canon}
+  shoulder_c:   {value: 1.5, basis: choice, sources: [s1, s6], why: "one source states it (two pages from one site, counted as one source because their independence is not confirmed): the shoulder line halfway down the second head", is: row of the shoulders in the canon}
+  armpit_c:     {value: 1.8, basis: choice, why: "no source read states the armpits' row; set between the shoulder line and the chest line", is: row of the armpits in the canon}
+  nipple_c:     {value: 2, basis: choice, sources: [s1], why: "one source states it (the second mark)", is: row of the chest line in the canon}
+  rib_bottom_c: {value: 2.85, basis: sourced, sources: [s1, s3], is: row of the ribcage's bottom in the canon}
+  waist_c:      {value: 2.95, basis: choice, why: "no source read states the waist's row; just under the ribcage", is: row of the waist in the canon}
+  navel_c:      {value: 3, basis: sourced, sources: [s1, s7], is: row of the navel in the canon}
+  elbow_c:      {value: 3, basis: choice, sources: [s1], why: "one source states it", is: row of the elbows with the arms hanging in the canon}
+  pelvis_c:     {value: 3.2, basis: choice, sources: [s1], why: "one source draws the pelvis between the third and fourth marks; its crest set a little under the navel", is: row of the pelvis's crest in the canon}
+  hip_c:        {value: 4, basis: sourced, sources: [s1, s7], is: row of the hip joints (the half of the canon)}
+  crotch_c:     {value: 4.1, basis: choice, sources: [s4, s7], why: "sources put the half at the crotch or at the hip line just above it", is: row of the crotch in the canon}
+  wrist_c:      {value: 4, basis: choice, sources: [s1], why: "one source states it", is: row of the wrists with the arms hanging in the canon}
+  hand_len:     {value: 6/7, basis: sourced, sources: [s3, s6, s7], is: length of the hand (as long as the face) in the canon}
+  knee_c:       {value: 6, basis: sourced, sources: [s1, s3], is: row of the knee joints in the canon}
+  ankle_up:     {value: 3/7, basis: choice, sources: [s3], why: "one source states it", is: height of the ankle above the ground in the canon}
+  calf_frac:    {value: 1/3, basis: choice, why: "no source read places the calf's bulge", is: how far down from knee to ankle the calf bulges most}
+  pit_y:        {from: 1 + pit_drop * body_scale, basis: derived, is: row of the pit of the neck}
+  shoulder_y:   {from: 1 + (shoulder_c - 1) * body_scale, basis: derived, is: row of the shoulder joints}
+  armpit_y:     {from: 1 + (armpit_c - 1) * body_scale, basis: derived, is: row of the armpits}
+  nipple_y:     {from: 1 + (nipple_c - 1) * body_scale, basis: derived, is: row of the chest line}
+  rib_bottom_y: {from: 1 + (rib_bottom_c - 1) * body_scale, basis: derived, is: row of the ribcage's bottom}
+  waist_y:      {from: 1 + (waist_c - 1) * body_scale, basis: derived, is: row of the waist and the small of the back}
+  navel_y:      {from: 1 + (navel_c - 1) * body_scale, basis: derived, is: row of the navel and the belly's front}
+  elbow_y:      {from: 1 + (elbow_c - 1) * body_scale, basis: derived, is: row of the elbows}
+  pelvis_y:     {from: 1 + (pelvis_c - 1) * body_scale, basis: derived, is: row of the pelvis's crest}
+  hip_y:        {from: 1 + (hip_c - 1) * body_scale, basis: derived, is: row of the hip joints and the buttocks' fullest point}
+  crotch_y:     {from: 1 + (crotch_c - 1) * body_scale, basis: derived, is: row of the crotch}
+  wrist_y:      {from: 1 + (wrist_c - 1) * body_scale, basis: derived, is: row of the wrists}
+  hand_drop:    {from: hand_len * body_scale, basis: derived, is: length of the hand on the figure drawn}
+  fingertip_y:  {from: wrist_y + hand_drop, basis: derived, is: row of the fingertips}
+  knee_y:       {from: 1 + (knee_c - 1) * body_scale, basis: derived, is: row of the knees}
+  ankle_y:      {from: heads - ankle_up * body_scale, basis: derived, is: row of the ankles}
+  thigh_y:      {from: (crotch_y + knee_y) / 2, basis: derived, is: row of mid-thigh}
+  calf_y:       {from: knee_y + (ankle_y - knee_y) * calf_frac, basis: derived, is: row of the calf's bulge}
+  blade_y:      {from: (shoulder_y + nipple_y) / 2, basis: derived, is: row where the shoulder blades stand furthest back}
+  # Depths, in head heights, measured toward the front (+) or back (-) from the line of balance:
+  head_d:       {value: 6/7, basis: choice, sources: [s3], why: "one source states it: six eye widths deep on a head seven tall", is: depth of the head in profile}
+  chin_x:       {value: 0.3, basis: choice, why: "no source read places the chin against the line; it sits forward of the crown", is: the chin's distance in front of the line}
+  nape_x:       {value: -0.18, basis: choice, why: "no source read states it", is: the back of the neck under the skull}
+  neck_d:       {value: 0.42, basis: choice, why: "no source read gives the neck's depth; about its width", is: depth of the neck under the head}
+  pit_x:        {value: 0.18, basis: choice, why: "no source read states it; the neck leans forward from the chest", is: the pit of the neck in front of the line}
+  blade_x:      {value: -0.32, basis: choice, sources: [s1], why: "one source says the back is furthest back at the shoulder blades and the shoulder joint sits ahead of the spine; no number", is: the back at the shoulder blades}
+  chest_d:      {value: 5/7, basis: choice, sources: [s3], why: "one source states it: the body five eye widths deep", is: depth of the chest from the shoulder blades to the front of the chest line}
+  back_waist_x: {value: -0.18, basis: choice, sources: [s1], why: "one source says the spine comes forward above the pelvis; no number", is: the small of the back}
+  waist_d:      {value: 0.5, basis: choice, why: "no source read states it", is: depth of the waist from the small of the back}
+  belly_d:      {value: 0.56, basis: choice, why: "no source read states it", is: depth at the navel from the small of the back's line}
+  buttock_x:    {value: -0.38, basis: choice, why: "no source read places the buttocks against the line", is: the buttocks' fullest point}
+  pelvis_d:     {value: 5/7, basis: choice, sources: [s3], why: "one source gives the body five eye widths deep; set the same at the pelvis", is: depth of the pelvis from the buttocks to the lower belly}
+  hip_fwd:      {value: 0.08, basis: choice, sources: [s1], why: "one source puts the hip joint ahead of the line and gives no distance", is: the hip joint in front of the line}
+  thigh_d:      {value: 0.62, basis: choice, why: "no source read gives limb depths", is: depth of the thigh at mid-thigh}
+  knee_d:       {value: 0.42, basis: choice, why: "no source read gives limb depths", is: depth of the knee}
+  shin_x:       {value: 0.1, basis: choice, why: "no source read states it", is: the shin's front at the calf's row}
+  calf_back_x:  {value: -0.3, basis: choice, why: "no source read states it; the calf bulges behind the shin", is: the calf's back at its bulge}
+  ankle_back:   {value: 0.1, basis: choice, sources: [s1], why: "one source puts the ankle a little behind the line and gives no distance", is: the ankle behind the line}
+  ankle_d:      {value: 0.28, basis: choice, why: "no source read gives limb depths", is: depth of the ankle}
+  heel_back:    {value: 0.14, basis: choice, why: "no source read states it", is: how far the heel reaches behind the ankle}
+  foot_len:     {value: 1.05, basis: choice, sources: [s6], why: "one source ties the foot's length to the hand's, unclearly; set about a head long", is: length of the foot from heel to toe}
+  wrist_x:      {value: 0.15, basis: choice, sources: [s1], why: "one source puts the wrist over the hip bone with the forearm angled forward; no distance", is: the wrist in front of the line}
+  arm_d:        {value: 0.42, basis: choice, why: "no source read gives limb depths", is: depth of the upper arm at the shoulder}
+  hand_d:       {value: 0.36, basis: choice, why: "no source read gives it", is: the hand's width seen from the side}
+  ds:           {value: 1, basis: choice, why: "the depths above are for the average build; a variant scales them all", is: factor on every body depth (not the head's)}
+  # Sizes:
+  min_px:       {value: 24, basis: choice, why: "the smallest figure the request names", is: smallest figure height in pixels the sheet is meant for}
+  max_px:       {value: 128, basis: choice, why: "the largest figure the request names", is: largest figure height in pixels the sheet is meant for}
+  min_head_px:  {value: 6, basis: choice, why: "no source read gives a pixel size; below about this a head has no room for eyes and a hair mass", is: smallest head height in pixels for a realistic canon}
+  realistic_min_px: {from: min_head_px * canon_heads, basis: derived, is: smallest figure height in pixels for the eight-head canon}
+
+steps:
+  - do: "Draw the head in profile, one unit tall and {head_d} deep, and drop the line of balance from the crown straight to the ground, {heads} heads below."
+    guides: [head, balance_line, ground_row]
+    landmarks: [crown, ground]
+    sources: [s1]
+  - do: "Mark the rows of the front view across the line: shoulders, chest line, waist, hips, knees and ankles fall at the same heights in profile."
+    guides: [shoulder_row, chest_row, waist_row, hip_row, knee_row, ankle_row]
+  - do: "Place the joints against the line: the shoulder joint and the knee on it, the hip joint {hip_fwd} in front of it and the ankle {ankle_back} behind it, so the leg's axis slants back from hip to ankle."
+    guides: [leg_axis]
+    landmarks: [shoulder, hip_joint, knee, ankle]
+    sources: [s1]
+  - do: "Draw the back as a flattened S: from the nape out to the shoulder blades, the furthest back point of the torso ({blade_x}); in to the small of the back ({back_waist_x}); out again to the buttocks ({buttock_x})."
+    guides: [back_line]
+    landmarks: [nape, shoulder_blade, small_of_back, buttock]
+    sources: [s1]
+  - do: "Hang the ribcage on the spine with the chest forward of the line, {chest_d} deep from the shoulder blades to the chest line's front; the pelvis {pelvis_d} deep from the buttocks. The front runs from the pit of the neck over the chest, in at the waist, out at the belly and back in over the pelvis's front."
+    guides: [ribcage, pelvis, front_line]
+    landmarks: [pit_of_neck, armpit, chest_front, waist_front, belly, pelvis_front]
+    sources: [s1]
+  - do: "Lean the neck forward from the chest to the head: its front runs from under the chin down to the pit of the neck."
+    guides: [neck_front]
+    landmarks: [chin]
+  - do: "Build the leg round its axis: the thigh {thigh_d} deep, the knee {knee_d} deep, the calf bulging behind the shin, the ankle, and the foot {foot_len} long, reaching much further in front of the ankle than behind it."
+    guides: [leg_front, leg_back, foot]
+    landmarks: [crotch, knee_front, knee_back, shin, calf_back, heel, toe]
+  - do: "Hang the upper arm straight down from the shoulder joint to the elbow at {elbow_y}; angle the forearm forward so the wrist sits over the hip at {wrist_y}; the hand hangs with its fingers curled a little."
+    guides: [shoulder_ball, arm_axis, hand]
+    landmarks: [elbow, wrist, fingertip]
+    sources: [s1]
+  - do: "Erase the guides; parts and clothes are placed from the landmarks."
+    no_guide: the guides are data for placing parts and are never painted
+
+landmarks:
+  crown:          {x: 0, y: 0, is: top of the skull on the line of balance}
+  chin:           {x: chin_x, y: 1, is: bottom of the head; the neck's front starts under it}
+  nape:           {x: nape_x * ds, y: 1, is: the back of the neck under the skull; a collar's back rises to about here}
+  pit_of_neck:    {x: pit_x * ds, y: pit_y, is: the notch between the collarbones; a neckline's front}
+  shoulder:       {x: 0, y: shoulder_y, is: "the shoulder joint on the line; a sleeve's seam circles it"}
+  shoulder_blade: {x: blade_x * ds, y: blade_y, is: the furthest back point of the torso; a backpack or cape rests here}
+  armpit:         {x: 0, y: armpit_y, is: the armpit behind the hanging arm; a side seam starts under it}
+  chest_front:    {x: (blade_x + chest_d) * ds, y: nipple_y, is: the front of the chest line; a garment's chest is measured over it}
+  small_of_back:  {x: back_waist_x * ds, y: waist_y, is: the deepest point of the back's curve; a belt's back}
+  waist_front:    {x: (back_waist_x + waist_d) * ds, y: waist_y, is: the front at the waist; a belt's front}
+  belly:          {x: (back_waist_x + belly_d) * ds, y: navel_y, is: the belly's front at the navel}
+  pelvis_front:   {x: (buttock_x + pelvis_d) * ds, y: (pelvis_y + crotch_y) / 2, is: the lower belly over the pelvis's front; trousers' front falls from it}
+  buttock:        {x: buttock_x * ds, y: hip_y, is: "the buttocks' fullest point; a skirt or coat hangs clear of the legs from here"}
+  hip_joint:      {x: hip_fwd, y: hip_y, is: the top of the leg's axis a little in front of the line}
+  crotch:         {x: hip_fwd, y: crotch_y, is: the crotch's row on the leg's axis; trousers part here}
+  knee:           {x: 0, y: knee_y, is: the knee joint on the line}
+  knee_front:     {x: knee_d * ds / 2, y: knee_y, is: the kneecap's front}
+  knee_back:      {x: 0 - knee_d * ds / 2, y: knee_y, is: the back of the knee; a skirt or shorts length is set against it}
+  shin:           {x: shin_x * ds, y: calf_y, is: the shin's front at the calf's row}
+  calf_back:      {x: calf_back_x * ds, y: calf_y, is: the calf's fullest point at the back; a boot's shaft clears it}
+  ankle:          {x: 0 - ankle_back, y: ankle_y, is: the ankle bone a little behind the line; a trouser hem and a shoe's top}
+  heel:           {x: 0 - ankle_back - heel_back * ds, y: heads, is: the back of the heel on the ground}
+  toe:            {x: 0 - ankle_back - heel_back * ds + foot_len * ds, y: heads, is: the tip of the toes on the ground}
+  ground:         {x: 0, y: heads, is: where the line of balance meets the ground over the foot}
+  elbow:          {x: 0, y: elbow_y, is: "the elbow under the shoulder; a short sleeve ends above it"}
+  wrist:          {x: wrist_x * ds, y: wrist_y, is: the wrist over the hip; a cuff ends here}
+  fingertip:      {x: wrist_x * ds, y: fingertip_y, is: the tip of the longest finger}
+
+guides:
+  - {id: head, ellipse: [[0, 1/2], head_d / 2, 1/2]}
+  - {id: balance_line, vline: 0, span: [0, heads], label: line of balance}
+  - {id: ground_row, hline: heads, label: ground}
+  - {id: shoulder_row, hline: shoulder_y, label: shoulders}
+  - {id: chest_row, hline: nipple_y, label: chest}
+  - {id: waist_row, hline: waist_y, label: waist}
+  - {id: hip_row, hline: hip_y, label: hips}
+  - {id: knee_row, hline: knee_y, label: knees}
+  - {id: ankle_row, hline: ankle_y, label: ankles}
+  - {id: leg_axis, poly: [hip_joint, knee, ankle]}
+  - {id: back_line, curve: [nape, shoulder_blade, small_of_back, buttock]}
+  - {id: ribcage, ellipse: [[(blade_x + chest_d / 2) * ds, (shoulder_y + rib_bottom_y) / 2], chest_d * ds / 2, (rib_bottom_y - shoulder_y) / 2]}
+  - {id: pelvis, ellipse: [[(buttock_x + pelvis_d / 2) * ds, (pelvis_y + crotch_y) / 2], pelvis_d * ds / 2, (crotch_y - pelvis_y) / 2]}
+  - {id: front_line, curve: [pit_of_neck, chest_front, belly, pelvis_front]}
+  - {id: neck_front, line: [[(nape_x + neck_d) * ds, 1], pit_of_neck]}
+  - {id: leg_front, curve: [pelvis_front, [hip_fwd / 2 + thigh_d * ds / 2, thigh_y], knee_front, shin, [ankle_d * ds / 2 - ankle_back, ankle_y]]}
+  - {id: leg_back, curve: [buttock, [hip_fwd / 2 - thigh_d * ds / 2, thigh_y], knee_back, calf_back, [0 - ankle_back - ankle_d * ds / 2, ankle_y], heel]}
+  - {id: foot, poly: [heel, [ankle_d * ds / 2 - ankle_back, ankle_y], toe], closed: true}
+  - {id: shoulder_ball, circle: [shoulder, arm_d * ds / 2]}
+  - {id: arm_axis, poly: [shoulder, elbow, wrist]}
+  - {id: hand, ellipse: [[wrist.x, wrist_y + hand_drop / 2], hand_d * ds / 2, hand_drop / 2]}
+
+shape_facts:
+  - fact: "The back is a flattened S: furthest back at the shoulder blades and the buttocks, in at the small of the back and at the neck."
+    against: a straight vertical back (a front view turned sideways)
+    sources: [s1]
+  - fact: "The chest stands in front of the line of balance and the buttocks behind it; the shoulder joint sits on the line, in front of the spine."
+    against: a torso centred on the line like a slab, or a stooped figure with the chest behind the line
+    sources: [s1]
+  - fact: "The leg's axis slants back from the hip joint in front of the line, through the knee on it, to the ankle just behind it; the foot reaches far in front of the ankle and only a little behind."
+    against: a leg drawn as a vertical pillar with the foot centred under it
+    sources: [s1]
+  - fact: "The torso is about {chest_d} of a head deep, clearly shallower than it is wide from the front."
+    against: a torso as deep as it is wide (a barrel)
+    sources: [s3]
+  - fact: "The forearm angles forward so the wrist sits over the hip, not behind the body."
+    against: an arm hanging straight down the side seam or swung back
+    sources: [s1]
+
+variants:
+  - name: real-average
+    changes: "A real person of average height rather than the drawing canon: half a head shorter, the loss spread over the body below the chin."
+    set:
+      heads: {value: 7.5, basis: choice, sources: [s7], why: "one source gives seven and a half for the average person"}
+  - name: female
+    changes: "A deeper curve at the small of the back, the buttocks further back, the chest line deeper with the bust."
+    set:
+      back_waist_x: {value: -0.13, basis: choice, why: "no source read states it"}
+      buttock_x:    {value: -0.44, basis: choice, why: "no source read states it"}
+      chest_d:      {value: 0.8, basis: choice, why: "no source read states it; the bust adds depth at the chest line"}
+      waist_d:      {value: 0.44, basis: choice, why: "no source read states it"}
+      belly_d:      {value: 0.5, basis: choice, why: "no source read states it"}
+  - name: slim
+    changes: "Every depth shallower; a flat belly."
+    set:
+      ds:      {value: 0.85, basis: choice, why: "no source read gives a slim figure's depths"}
+      belly_d: {value: 0.5, basis: choice, why: "no source read states it"}
+  - name: heavy
+    changes: "Every depth greater and the belly the front-most point of the body, far ahead of the chest; the arms stand off the body."
+    set:
+      ds:      {value: 1.2, basis: choice, why: "no source read gives a heavy figure's depths"}
+      waist_d: {value: 0.9, basis: choice, sources: [s6], why: "one source draws a heavy man's oval belly wider than hips and shoulders; no depth"}
+      belly_d: {value: 1.05, basis: choice, sources: [s6], why: "one source draws the heavy belly as an oval; no depth"}
+      pelvis_d: {value: 0.95, basis: choice, why: "no source read states it; the belly's mass hangs over the pelvis's front"}
+      wrist_x: {value: 0.3, basis: choice, why: "no source read states it; the belly pushes the hands forward"}
+      shoulder_c: {value: 1.42, basis: choice, sources: [s1, s6], why: "the same row as the front view: one source (two pages from one site) says fat over the trapezius raises the shoulder line; no distance"}
+  - name: muscular
+    changes: "A deeper chest standing well in front of the line, a flat waist, fuller buttocks and calves."
+    set:
+      ds:      {value: 1.1, basis: choice, why: "no source read gives a muscular figure's depths"}
+      chest_d: {value: 0.82, basis: choice, why: "no source read states it; one source says a heroic figure gains a bigger chest"}
+      shoulder_c: {value: 1.42, basis: choice, sources: [s1, s6], why: "the same row as the front view: one source (two pages from one site) says a muscular trapezius raises the shoulder line; no distance"}
+      belly_d: {value: 0.5, basis: choice, why: "no source read states it"}
+  - name: teen
+    changes: "A twelve-year-old: seven heads and shallower depths."
+    set:
+      heads: {value: 7, basis: choice, sources: [s4], why: "one source states it for age twelve"}
+      ds:    {value: 0.85, basis: choice, why: "no source read gives a child's depths"}
+  - name: child
+    changes: "An eight-year-old: a bigger head on a shorter, shallower body with the belly forward."
+    set:
+      heads:   {value: 6.25, basis: choice, sources: [s4], why: "one source states it for age eight"}
+      ds:      {value: 0.8, basis: choice, why: "no source read gives a child's depths"}
+      belly_d: {value: 0.64, basis: choice, why: "no source read states it; a child's belly is set forward"}
+  - name: pixel-six
+    changes: "A stylised game-sprite adult of six heads: the body below the chin shortened, depths kept."
+    set:
+      heads: {value: 6, basis: choice, sources: [s2], why: "one source draws its pixel figures six heads tall"}
+  - name: chibi-three
+    changes: "A chibi of three heads: the head a third of the height on a short, shallow bean of a body with the weight low."
+    set:
+      heads:     {value: 3, basis: choice, sources: [s5], why: "one source gives two to three heads for chibi figures; the taller end"}
+      ds:        {value: 0.62, basis: choice, why: "no source read gives a chibi's depths"}
+      buttock_x: {value: -0.42, basis: choice, sources: [s5], why: "one source makes the torso a bean or pear with its weight low"}
+      chin_x:    {value: 0.14, basis: choice, why: "no source read states it; a chibi's small chin sits close under the round head"}
+  - name: chibi-two
+    changes: "A chibi of two heads: the head half the height, the body one head from chin to ground."
+    set:
+      heads:     {value: 2, basis: choice, sources: [s5], why: "one source gives two to three heads for chibi figures; the short end"}
+      ds:        {value: 0.55, basis: choice, why: "no source read gives a chibi's depths"}
+      buttock_x: {value: -0.42, basis: choice, sources: [s5], why: "one source makes the torso a bean or pear with its weight low"}
+      chin_x:    {value: 0.14, basis: choice, why: "no source read states it; a chibi's small chin sits close under the round head"}
+
+light:
+  - "No source read covers light; as a choice: one light from the front and above, the chest's front, the top of the shoulder, the thigh's front and the shin lit; the back, under the chin, under the buttocks and behind the calf in shadow."
+  - "Skin is matte and takes few tones; the far arm and leg, when they show, are one step darker than the near ones."
+
+mistakes:
+  - "The arc from head over chest to feet flattened or bent backward, which reads as a slouch."
+  - "The hip, knee and ankle stacked on one vertical: the leg's axis slants back from hip to ankle."
+  - "Ribcage and pelvis drawn as one rigid block, so the back has no curve at the small of the back."
+  - "A front view turned sideways: chest and back flat, the shoulder joint at the back, the foot centred under the ankle."
+  - "Height counted from the top of the hair instead of the skull, so every row lands too high."
+
+disagreements:
+  - about: how many heads tall the default figure is
+    readings:
+      - {reading: "eight heads, the drawing canon", sources: [s1, s6]}
+      - {reading: "eight as the ideal, seven and a half for the average person", sources: [s7]}
+      - {reading: "eight is too tall for pixel figures, drawn at six", sources: [s2]}
+    took: "eight for the default; seven and a half and six as variants"
+    why: most sources construct on eight and give the rows for it
+  - about: the row where the legs start
+    readings:
+      - {reading: "hip joints at the half", sources: [s1]}
+      - {reading: "the greater trochanters at the half, just above the pubic arch", sources: [s7]}
+      - {reading: "the thighs start halfway down the fourth head", sources: [s6]}
+    took: "hip joints at the half, the crotch a little below"
+    why: two of three readings put the hip joints at the half
+
+rules: [outline/internal-lines-lighter, outline/shared-dark-not-black, readability/near-far-limb-tones]
+
+sources:
+  s1: a drawing tutorial on the basic proportions of the body, front and side
+  s2: a pixel-art tutorial on human anatomy for sprites
+  s3: an anatomy-for-artists canon lesson measured in eye widths
+  s4: an illustrator's training manual page on children's proportions by age
+  s5: an illustration community guide to chibi figures
+  s6: a drawing tutorial on body types built from simple shapes, from the same site as s1 and counted with it
+  s7: a general encyclopedia article on the proportions of the body in art

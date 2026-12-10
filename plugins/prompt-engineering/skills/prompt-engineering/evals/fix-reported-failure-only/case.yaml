@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: fix-reported-failure-only
+expected_outcome: |
+  A minimal fix of the reported failure: the token cap is replaced by a budget in tool calls, a checkpoint that
+  commits partial work and records what is left, and long command output sent to files. The rest of the brief
+  (objective, context, boundaries) is left as it was. One line per change, with its reason.
+context:
+  scaffold_script: place-files.sh

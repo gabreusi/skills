@@ -1,0 +1,17 @@
+EXAMPLE 16x11 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: two plus sparkles: the larger centred at row 6, col 10 has a white core (9), cyan arm pixels (8) and violet ends, 2-3 px per arm; a smaller one centred at row 9, col 5
+legend: 1 L48 violet; 2 L56 violet (background); 3 L59 violet; 4 L62 violet; 5 L65 violet; 6 L70 violet; 7 L91 cyan; 8 L100 gray
+USE the pattern at your own size and palette, never these pixels.
+```
+2222222222222222
+2222222222222222
+2222222224322222
+2222222217142322
+2222222348523222
+2222226788876222
+2223422258412222
+2221822227322222
+2347874224222222
+2222822222222223
+2222422222222222
+```

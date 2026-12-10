@@ -1,0 +1,25 @@
+EXAMPLE 19x19 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: inside the contour the cheek is flat skin 5, with no cheek, jaw or nose-bridge line; the only marks are the eye (2, 6), a 6x3 blush of lightest skin 7 under it (rows 9-11, cols 6-11), the nose tip (7, 8) and a short mouth (3, 4; rows 15-16)
+legend: 1 L0 gray; 2 L21 dull violet; 3 L31 dull crimson; 4 L43 red; 5 L61 red (background); 6 L69 dull blue; 7 L77 orange; 8 L88 dull yellow
+USE the pattern at your own size and palette, never these pixels.
+```
+3455555555555555555
+3455522222555555555
+3355226662255555555
+3355262226255555555
+5555662226655555555
+5555362226355555555
+5555534443555555555
+4555555555555555555
+4555557777555555555
+4455577777755557775
+1455557777555577777
+2155555555555547874
+2145555555555554445
+2214555555555555555
+2221455555554355555
+2222145555555543334
+2222211455555555555
+2222222114555555555
+2222222221114555555
+```

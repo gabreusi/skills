@@ -1,0 +1,9 @@
+{
+  "name": "prompt-engineering",
+  "version": "0.1.0",
+  "description": "Turns rough requests into complete, robust prompts for Claude Code and Claude models.",
+  "author": {
+    "name": "gabreusi"
+  },
+  "license": "MIT"
+}

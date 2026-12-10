@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: long-material-first
+expected_outcome: |
+  The ADR (about 30k tokens) goes first in its own tag and the ask comes last; the role line, the reasoning
+  request and the caps are removed or calmed; the output (table of decisions, rejected alternatives, open
+  risks) is specified; the ADR text is kept whole or replaced by a clear placeholder.
+context:
+  scaffold_script: place-files.sh

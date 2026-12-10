@@ -1,0 +1,16 @@
+EXAMPLE 24x10 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: the cleaned ridge (outline 1): a 5-px top run (row 2), then runs of 3 and 2, 2 and 2, then single steps down each side; lengths only shrink away from the top
+legend: 1 L0 gray; 2 L39 dull blue; 3 L52 dull blue; 4 L69 dull blue
+USE the pattern at your own size and palette, never these pixels.
+```
+444444444444444444444331
+444444411111444444444331
+444441123332111444444331
+444112333344332114444331
+441233333334433321444331
+412222333333433332144331
+122222233333433332214331
+222222223334333322224331
+222222223333333222224331
+222222233433332222224331
+```

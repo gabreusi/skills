@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: clean-mode
+expected_outcome: |
+  Only the dated file in done/ is offered for deletion; nothing is deleted without a selection and a confirmation that untracked files cannot be recovered.
+context:
+  scaffold_script: place-files.sh

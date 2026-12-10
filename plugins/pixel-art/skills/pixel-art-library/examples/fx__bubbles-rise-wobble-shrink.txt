@@ -1,0 +1,66 @@
+EXAMPLE 6x19 px, 3 panels, one legend; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: a chunk bubble (2) rises about 5 rows every 2 frames, steps 1-2 px sideways and shrinks 4, 3, then 1 px (rows 7-8, 2-3, 1); a new one starts at rows 16-17
+legend: 1 L38 dull blue (background); 2 L51 blue
+USE the pattern at your own size and palette, never these pixels.
+```
+FRAME 0 (100 ms)
+111111
+111111
+111111
+111111
+111111
+111111
+122111
+122111
+111111
+111111
+111111
+111111
+111111
+111111
+111111
+111111
+111111
+111111
+111111
+FRAME 2 (100 ms)
+111111
+111211
+111221
+111111
+111111
+111111
+111111
+111111
+111111
+111111
+111111
+111111
+111111
+111111
+111111
+111111
+111111
+111111
+111111
+FRAME 4 (100 ms)
+111121
+111111
+111111
+111111
+111111
+111111
+111111
+111111
+111111
+111111
+111111
+111111
+111111
+111111
+111111
+111221
+111221
+111111
+111111
+```

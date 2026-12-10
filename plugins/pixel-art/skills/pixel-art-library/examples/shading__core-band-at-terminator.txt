@@ -1,0 +1,38 @@
+EXAMPLE 16x15 px, 2 panels, one legend; letters rise with L (OKLab 0-100); rows, cols from 1; after panel 1, - = unchanged, rows end at their last change
+SHOWS: STEP 4 lays the deepest tone 4 (L50) as a band along the edge between shadow 5 and light 8 (rows 1-13); the rim 7 by the outline stays
+legend: 1 L9 gray; 2 L9 gray; 3 L16 gray; 4 L50 gray; 5 L57 gray; 6 L61 blue; 7 L65 gray; 8 L76 gray
+USE the pattern at your own size and palette, never these pixels.
+```
+STEP 3
+6277555588888888
+6275555588888888
+2775555558888888
+2775555558888888
+2775555555888888
+2775555555888888
+2775555555588888
+2775555555558888
+2777555555555888
+6277555555555558
+6277755555555555
+6277775555555555
+6627777555555555
+6627777755555555
+6662777777555555
+STEP 4
+------44
+-----444
+3----444
+1----4444
+1----44444
+1----44444
+1-----44444
+1-----444444
+-------444444
+--------4444444
+-1-------4444444
+----------444444
+--3---------4444
+-
+-
+```

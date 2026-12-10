@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: size-and-split-delegation
+expected_outcome: |
+  The run measures docs/ (40 files, ~20k chars each, ~800k chars), estimates the context (floor + reads/2.3 +
+  calls) far above a ~150k ceiling, and splits the work: several parallel briefs over file subsets that each fit,
+  plus a final step that compares their findings across subsets. Budgets are in tool calls and files.
+context:
+  scaffold_script: place-files.sh

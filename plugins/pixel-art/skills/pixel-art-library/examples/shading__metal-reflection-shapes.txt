@@ -1,0 +1,34 @@
+EXAMPLE 14x13 px, 2 panels, one legend; letters rise with L (OKLab 0-100); rows, cols from 1; after panel 1, - = unchanged, rows end at their last change
+SHOWS: STEP 5 adds one flat shape of 1, a step darker than the face 2, on the top face (rows 2-12, cols 4-12): no gradient, placed without regard to the light
+legend: 1 L40 brown; 2 L52 brown; 3 L59 brown; 4 L66 yellow; 5 L78 orange; 6 L87 orange
+USE the pattern at your own size and palette, never these pixels.
+```
+STEP 4
+44555244555555
+45222245225555
+52224455225555
+22244522445555
+22222234255225
+22222222452255
+24222222252255
+25222222242255
+25522222222255
+22554222222455
+22244442224455
+42222222444456
+55422224444366
+STEP 5
+-
+--------11
+--------1
+------11
+-----14-1--11
+----1111--11
+----11111-11
+----11111-11
+----11111111
+-----111111
+-------111
+---11111
+---1111-33-4
+```

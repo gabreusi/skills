@@ -1,0 +1,209 @@
+# Construction sheet (format: templates/construction-sheet.yaml; checker: scripts/construction.py check).
+sheet: 1
+subject: trousers
+title: Long trousers on the standing figure, front view, straight cut
+area: clothing
+aliases: [trousers, pants, slacks, jeans, chinos, long trousers, straight trousers, straight-leg pants, tight trousers, skinny jeans, wide trousers, wide-leg pants, baggy trousers, shorts, high-waisted trousers, low-rise jeans]
+default: straight-cut long trousers with a waistband, a fly and two front pockets on the default man of the body sheet, the hem breaking once on the shoe
+base: human-body-front
+
+covers:
+  views: [front, standing]
+  sizes: a figure from about {fig_min_px} to {max_px} pixels tall; below about {detail_min_px} pixels the fly, the pockets and the folds are dropped and only the waistband, the two legs and the gap between them are drawn
+  styles: [realistic, stylised, pixel sprite]
+not_covered:
+  - side, back and three-quarter views; walking, sitting or any pose that bends the knees (the folds behind the knees show only then)
+  - a pressed centre crease, cuffs turned up at the hem, cargo pockets, a belt and its buckle
+  - skirts, dresses and leggings without ease (leggings are the variant tight taken to the skin)
+  - chibi bodies of the base sheet draw, but the ease and folds are not checked at those proportions
+
+values:
+  fig_min_px:     {value: 32, basis: choice, why: the smallest figure the request names, is: smallest figure height in pixels the sheet is meant for}
+  detail_min_px:  {value: 48, basis: choice, why: "below this a head-tall unit is under six pixels; the fly, pockets and folds would be single stray pixels", is: "smallest figure in pixels on which the fly, pockets and folds are drawn"}
+  wb_below:       {value: 0.1, basis: choice, why: "one source puts the basic waistline a little below the navel; another draws it on a waist guide with no row", is: how far below the navel the waistband's top lies (canon heads)}
+  wb_top_y:       {from: navel_y + wb_below * body_scale, basis: derived, is: row of the waistband's top}
+  wb_h:           {value: 0.15, basis: choice, why: two sources draw a waistband and give no height, is: height of the waistband (canon heads)}
+  wb_bot_y:       {from: wb_top_y + wb_h * body_scale, basis: derived, is: row of the waistband's bottom}
+  wb_ease:        {value: 0.03, basis: choice, why: no source read gives it; a waistband is snug, is: how far the waistband's side stands outside the pelvis's crest (scaled by the limb factor)}
+  hip_ease:       {value: 0.05, basis: choice, why: "one source lets the artist choose how close the outer leg sits to the body and gives no amount", is: how far the trousers' side stands outside the widest hips (scaled by the limb factor)}
+  crotch_drop:    {value: 0.08, basis: choice, why: "two sources end the centre-front line just past or at the crotch and give no distance", is: how far below the body's crotch the trousers' crotch point lies (canon heads)}
+  thigh_ease:     {value: 0.04, basis: choice, why: no source read gives it, is: how far the outer leg line stands outside the thigh at mid-thigh (scaled by the limb factor)}
+  thigh_in_ease:  {value: 0.01, basis: choice, why: "no source read gives it; the cloth lies close along the inner thigh so the two legs part visibly below the crotch", is: how far the inseam stands off the thigh's inner edge toward the centre line at mid-thigh (scaled by the limb factor)}
+  hem_ease:       {value: 0.14, basis: choice, why: "one source says loose legs fall away from the body and tight ones follow the leg, with no amount; a straight hem is a little narrower than the thigh", is: how far the hem stands outside the ankle on each side (scaled by the limb factor)}
+  hem_hw:         {from: ankle_hw + hem_ease * limb_scale, basis: derived, is: half-width of one trouser leg at the hem}
+  hem_drop:       {value: 0.15, basis: choice, why: "two sources bring the hem to the foot (just above it; touching the shoe) and give no distance; it covers the ankle and rests on the shoe", is: how far below the ankle the hem lies (canon heads)}
+  hem_y:          {from: ankle_y + hem_drop * body_scale, basis: derived, is: row of the hem}
+  break_up:       {value: 0.3, basis: choice, why: "two sources fold the cloth where the hem meets the shoe and give no height", is: how far above the hem the break's fold lies (canon heads)}
+  break_dip:      {value: 0.1, basis: choice, why: "one source draws the folds at the shoe as angled tiers; the fold dips to a point in the middle of the leg", is: how far the break's fold dips at the middle of the leg (canon heads)}
+  shadow_len:     {value: 0.12, basis: choice, why: "one source puts a triangular shadow on the shoe under the hem and gives no size", is: how far the shadow under the hem reaches down the shoe (canon heads)}
+  fly_x:          {value: 0.1, basis: choice, why: "one source draws the fly as a J of stitching and gives no width", is: distance of the fly's stitching from the centre line}
+  fly_up:         {value: 0.35, basis: choice, why: "no source read gives the fly's length; it stops short of the crotch point", is: how far above the crotch point the fly's stitching ends (canon heads)}
+  fly_end_y:      {from: crotch_y + (crotch_drop - fly_up) * body_scale, basis: derived, is: row where the fly's J meets the centre line}
+  pocket_frac:    {value: 0.6, basis: choice, why: "two sources draw the front pockets' openings on the hips and give no size", is: "where the pocket's opening leaves the waistband, as a share of the half-width at the pelvis's crest"}
+  crotch_fold_dx: {value: 0.22, basis: choice, why: "one source puts short folds near the crotch and gives no length", is: how far out from the centre line the folds at the crotch reach}
+  crotch_fold_up: {value: 0.2, basis: choice, why: "one source puts short folds near the crotch; the cloth pulls from the crotch up toward each hip", is: how far above the crotch point the folds at the crotch end (canon heads)}
+  knee_fold_rise: {value: 0.1, basis: choice, why: "one source puts short folds near the knees and gives no place", is: how much higher the knee's fold is at its outer end than at its inner end (canon heads)}
+  shorts_up:      {value: 0.45, basis: choice, why: "one source ends shorts anywhere below the buttocks, another moves the ankle guide up; a short above the knee", is: "how far above the knee the shorts' hem lies (canon heads), used by the variant shorts"}
+  shorts_ease:    {value: 0.15, basis: choice, why: no source read gives it, is: "how far the shorts' hem stands outside the knee's width (scaled by the limb factor), used by the variant shorts"}
+
+steps:
+  - do: "Draw the waistband: a band {wb_h} tall from a little below the navel, its sides just outside the pelvis's crest."
+    guides: [waistband]
+    landmarks: [wb_top, wb_bot, wb_c]
+    sources: [s6, s7]
+  - do: "Draw the centre-front line from the waistband's bottom down to the crotch point, a little below the body's crotch."
+    guides: [centre_front]
+    landmarks: [crotch_point]
+    sources: [s6, s7]
+  - do: "Draw each outer leg line from the waistband's corner over the widest hips, then straight down past the thigh to the hem."
+    guides: [leg_outer]
+    landmarks: [hip_side, thigh_out, hem_out]
+    sources: [s6, s7]
+  - do: "Draw each inseam from the crotch point down past the inner thigh to the hem, so the two legs part as a narrow inverted V below the crotch."
+    guides: [inseam]
+    landmarks: [thigh_in, hem_in]
+    sources: [s6, s7]
+  - do: "Close each leg at the hem across the top of the shoe, covering the ankle; just above it draw the break, the fold where the hem rests on the shoe."
+    guides: [hem, break]
+    landmarks: [break_out, break_mid, break_in]
+    sources: [s5, s6]
+  - do: "Add the fly as a J of stitching from the waistband down to the centre line above the crotch, the front pockets as slanted openings from the waistband to the outer leg line, and a belt loop over each pocket's top."
+    guides: [fly, pocket_opening, belt_loop]
+    landmarks: [fly_top, fly_turn, fly_end, pocket_top, pocket_side, loop_top]
+    sources: [s6, s7]
+  - do: "Add the folds a standing figure shows: short folds pulling from the crotch toward each hip and a short fold across each knee."
+    guides: [crotch_fold, knee_fold]
+    landmarks: [crotch_fold_end, knee_fold_out, knee_fold_in]
+    sources: [s7]
+  - do: "Shade the triangle the hem casts on each shoe."
+    guides: [shoe_shadow]
+    landmarks: [shadow_tip]
+    sources: [s5]
+  - do: "Erase the guides; paint the trousers over the legs from these landmarks."
+    no_guide: nothing new is drawn
+
+landmarks:
+  wb_top:          {x: crest_hw + wb_ease * limb_scale, y: wb_top_y, mirror: true, is: top corner of the waistband}
+  wb_bot:          {x: crest_hw + wb_ease * limb_scale, y: wb_bot_y, mirror: true, is: lower corner of the waistband; the outer leg line starts here}
+  wb_c:            {x: 0, y: wb_bot_y, is: the waistband's bottom on the centre line; the centre-front line starts here}
+  crotch_point:    {x: 0, y: crotch_y + crotch_drop * body_scale, is: where the centre-front line ends and both inseams start}
+  hip_side:        {x: hips_hw + hip_ease * limb_scale, y: hip_y, mirror: true, is: the trousers' side at the widest hips}
+  thigh_out:       {x: leg_x + thigh_hw + thigh_ease * limb_scale, y: thigh_y, mirror: true, is: the outer leg line at mid-thigh; below it the line runs straight to the hem}
+  thigh_in:        {x: leg_x - thigh_hw - thigh_in_ease * limb_scale, y: thigh_y, mirror: true, is: the inseam at mid-thigh}
+  hem_out:         {x: leg_x + hem_hw, y: hem_y, mirror: true, is: outer corner of the hem}
+  hem_in:          {x: leg_x - hem_hw, y: hem_y, mirror: true, is: inner corner of the hem}
+  break_out:       {only: [default, wide, high-waisted, low-rise], x: leg_x + hem_hw, y: hem_y - break_up * body_scale, mirror: true, is: outer end of the break's fold}
+  break_in:        {only: [default, wide, high-waisted, low-rise], x: leg_x - hem_hw, y: hem_y - break_up * body_scale, mirror: true, is: inner end of the break's fold}
+  break_mid:       {only: [default, wide, high-waisted, low-rise], x: leg_x, y: hem_y - (break_up - break_dip) * body_scale, mirror: true, is: "the break's fold at the middle of the leg, its lowest point"}
+  shadow_tip:      {only: [default, wide, high-waisted, low-rise], x: leg_x, y: hem_y + shadow_len * body_scale, mirror: true, is: lowest point of the shadow the hem casts on the shoe}
+  fly_top:         {x: fly_x, y: wb_bot_y, is: top of the fly's stitching under the waistband}
+  fly_turn:        {x: fly_x, y: fly_end_y - fly_x, is: where the fly's stitching turns toward the centre line}
+  fly_end:         {x: 0, y: fly_end_y, is: where the fly's stitching meets the centre-front line}
+  pocket_top:      {x: crest_hw * pocket_frac, y: wb_bot_y, mirror: true, is: where the pocket's opening leaves the waistband}
+  pocket_side:     {x: (wb_bot.x + hip_side.x) / 2, y: (wb_bot_y + hip_y) / 2, mirror: true, is: where the pocket's opening meets the outer leg line}
+  loop_top:        {x: crest_hw * pocket_frac, y: wb_top_y, mirror: true, is: top of a belt loop}
+  crotch_fold_end: {x: crotch_fold_dx, y: crotch_y + (crotch_drop - crotch_fold_up) * body_scale, mirror: true, is: outer end of a fold pulling from the crotch toward the hip}
+  knee_fold_out:   {only: [default, tight, wide, high-waisted, low-rise], x: leg_x + knee_hw, y: knee_y - knee_fold_rise * body_scale, mirror: true, is: outer end of the knee's fold}
+  knee_fold_in:    {only: [default, tight, wide, high-waisted, low-rise], x: leg_x - knee_hw, y: knee_y, mirror: true, is: inner end of the knee's fold}
+
+guides:
+  - {id: waistband, poly: [wb_top_l, wb_top_r, wb_bot_r, wb_bot_l], closed: true, fill: mid}
+  - {id: centre_front, line: [wb_c, crotch_point]}
+  - {id: leg_outer, curve: [wb_bot, hip_side, thigh_out, hem_out], mirror: true}
+  - {id: inseam, curve: [crotch_point, thigh_in, hem_in], mirror: true}
+  - {id: hem, line: [hem_out, hem_in], mirror: true}
+  - {id: break, curve: [break_out, break_mid, break_in], mirror: true, only: [default, wide, high-waisted, low-rise]}
+  - {id: fly, curve: [fly_top, fly_turn, fly_end]}
+  - {id: pocket_opening, line: [pocket_top, pocket_side], mirror: true}
+  - {id: belt_loop, line: [loop_top, pocket_top], mirror: true}
+  - {id: crotch_fold, line: [crotch_point, crotch_fold_end], mirror: true}
+  - {id: knee_fold, line: [knee_fold_out, knee_fold_in], mirror: true, only: [default, tight, wide, high-waisted, low-rise]}
+  - {id: shoe_shadow, poly: [hem_out, hem_in, shadow_tip], closed: true, fill: cast, mirror: true, only: [default, wide, high-waisted, low-rise]}
+
+shape_facts:
+  - fact: "Two separate legs hang from one crotch point a little below the body's crotch; the inseams part from that point as a narrow inverted V."
+    against: a skirt, one tube with no crotch and no inseams
+    sources: [s6, s7]
+  - fact: "A line runs down the centre from the waistband to the crotch point, with the fly's J beside it."
+    against: leggings or tights, which have no fly and no centre-front line
+    sources: [s6]
+  - fact: "The outer leg line stands off the leg and runs straight from mid-thigh to the hem, wider than the knee and the ankle; it does not narrow in at the knee."
+    against: bare legs or leggings, whose outline tapers in at the knee and swells at the calf
+    sources: [s6, s7]
+  - fact: "The hem covers the ankle and rests on the shoe, with a fold just above it."
+    against: cropped trousers or a hem lifted clear of the foot (shown only when sitting)
+    sources: [s5, s6]
+  - fact: "The waistband is a straight band a little below the navel, its sides just outside the pelvis's crest."
+    against: a belted tunic or a dress gathered at the true waist above the navel
+    sources: [s6, s7]
+
+variants:
+  - name: tight
+    changes: "Skinny trousers: the cloth follows the leg closely, so the outline narrows to the ankle; the hem stops at the ankle with no break and no shadow on the shoe; the crotch sits close to the body's."
+    set:
+      hip_ease:      {value: 0.015, basis: choice, why: "one source says tight trousers follow the leg lines; no amount is given"}
+      thigh_ease:    {value: 0.01, basis: choice, why: "one source says tight trousers follow the leg lines; no amount is given"}
+      thigh_in_ease: {value: 0.01, basis: choice, why: "one source says tight trousers follow the leg lines; no amount is given"}
+      hem_ease:      {value: 0.03, basis: choice, why: "one source says a tapered hem curves up round the ankle"}
+      hem_drop:      {value: 0, basis: choice, why: "one source stops a tight hem at the ankle"}
+      crotch_drop:   {value: 0.02, basis: choice, why: no source read gives it; a tight crotch sits close to the body's}
+  - name: wide
+    changes: "Wide or baggy trousers: the legs fall straight from the hips, almost touching at the hem; the crotch hangs lower and the long hem piles up on the foot in a deeper break."
+    set:
+      hip_ease:      {value: 0.08, basis: choice, why: "one source says loose trousers fall away from the body; no amount is given"}
+      thigh_ease:    {value: 0.14, basis: choice, why: "one source says loose trousers fall away from the body; no amount is given"}
+      thigh_in_ease: {value: 0.04, basis: choice, why: the inner line falls almost straight down from the crotch point and must not cross the centre line}
+      hem_ease:      {value: 0.22, basis: choice, why: "no source read gives it; the hems come close to each other but keep a gap, so the two legs still read apart from a skirt"}
+      hem_drop:      {value: 0.3, basis: choice, why: "one source says a long loose leg piles up round the foot"}
+      break_up:      {value: 0.45, basis: choice, why: "one source says a long loose leg piles up round the foot"}
+      crotch_drop:   {value: 0.15, basis: choice, why: no source read gives it; a loose cut hangs lower at the crotch}
+  - name: shorts
+    changes: "Shorts: the same two-legged form cut off above the knee; each leg is a short tube wider than the thigh's lower end; no break, no knee fold and no shadow on the shoe."
+    set:
+      hem_y:  {from: knee_y - shorts_up * body_scale, basis: derived}
+      hem_hw: {from: knee_hw + shorts_ease * limb_scale, basis: derived}
+  - name: high-waisted
+    changes: "The waistband sits above the navel; the rise from waistband to crotch is longer."
+    set:
+      wb_below: {value: -0.2, basis: choice, why: "one source puts a high waist above the navel and gives no distance"}
+  - name: low-rise
+    changes: "The waistband sits low, below the pelvis's crest; the rise is shorter and the fly shorter."
+    set:
+      wb_below: {value: 0.3, basis: choice, why: "one source puts a low-rise waist below the natural waist, as low as wanted"}
+      fly_up:   {value: 0.3, basis: choice, why: "no source read gives it; the fly keeps a length that fits the shorter rise"}
+
+light:
+  - "No source read places the light; as a choice: one light from an upper side, each leg lit as a cylinder, the inner side of each leg and the gap under the crotch the darkest."
+  - "The hem casts a small triangle of shadow on the shoe; the waistband's lower edge casts a thin line on the cloth under it."
+  - "Woven cloth is matte: few tones, and few folds when it is wide or stretched tight; denim and thin cloth fold more."
+
+mistakes:
+  - Too many wrinkles and shadows, so the trousers look rumpled.
+  - Folds drawn as a mirror image on both legs.
+  - The centre-front line left out, so the trousers read as leggings or a skirt.
+  - The two legs drawn at different lengths.
+  - Pocket openings drawn wide on dress trousers, which makes them read as casual trousers.
+  - The trousers' outline drawn in at the knee and out at the calf like a bare leg.
+
+disagreements:
+  - about: the outer leg line
+    readings:
+      - {reading: "straight lines down from the hip", sources: [s6]}
+      - {reading: "slightly curved vertical lines from waist to ankle", sources: [s7]}
+    took: "curved over the hip, straight from mid-thigh to the hem"
+    why: both readings fit a line that curves over the hips and then hangs straight; the straight part is what makes the cut straight
+  - about: where the hem ends
+    readings:
+      - {reading: "just above each foot", sources: [s6]}
+      - {reading: "touching the shoe, with folds where they meet", sources: [s5]}
+      - {reading: "on an ankle guide", sources: [s7]}
+    took: "covering the ankle and resting on the shoe, with one break"
+    why: "two readings put the hem at the foot; the break is what s5 and the long loose legs of s6 describe; just above the foot is kept for the variant tight"
+
+rules: [form/cloth-fold-strokes, palette/matte-cloth-three-tones]
+
+sources:
+  s4: an illustration community tutorial on clothes and their folds
+  s5: a drawing app's tutorial on men's dress trousers
+  s6: a fashion-drawing reference chapter on a basic pair of trousers
+  s7: a children's step-by-step lesson on drawing trousers

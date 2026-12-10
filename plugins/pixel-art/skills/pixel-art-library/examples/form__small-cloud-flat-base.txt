@@ -1,0 +1,15 @@
+EXAMPLE 30x9 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: two clouds 3-4 px tall, unlined: bumps stacked on one straight base row (row 5, cols 3-16; row 8, cols 11-30), the lightest tones 4, 5 only on the bump tops
+legend: 1 L60 dull blue (background); 2 L71 dull blue; 3 L86 dull cyan; 4 L92 gray; 5 L99 dull yellow
+USE the pattern at your own size and palette, never these pixels.
+```
+111111111111111111111111111111
+111111554111111111111111111111
+111115533144421111111111111111
+111144333443342111111111111111
+112444333333333311115541111111
+111111111111111111155444115411
+111111111111124411444333153341
+111111111124444433333333333333
+111111111111111111111111111111
+```

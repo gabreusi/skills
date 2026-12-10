@@ -1,0 +1,55 @@
+{
+ "id": "modern",
+ "name": "Modern deliberate pixel art",
+ "resolution": [
+  320,
+  180
+ ],
+ "palette": "db32",
+ "pixel_aspect": {
+  "value": [
+   1,
+   1
+  ],
+  "unverified": false
+ },
+ "background": "#202830",
+ "typical_sizes": {
+  "object": [
+   16,
+   16
+  ],
+  "character": [
+   32,
+   32
+  ],
+  "tile": [
+   16,
+   16
+  ]
+ },
+ "look": "Free palette choice, clean clusters, selout, readable silhouettes; no hardware memory limits.",
+ "common_mistakes": [
+  "mixing pixel scales",
+  "automatic antialias/blur",
+  "too many near-identical colors"
+ ],
+ "modes": {
+  "strict": {
+   "supported": true,
+   "scope": "closed palette + binary alpha + 1x grid only; no hardware emulation"
+  },
+  "inspired": {
+   "color_budget": 24
+  }
+ },
+ "allow_partial_alpha": false,
+ "research": "research/hardware-modern-1bit.md",
+ "sources": [
+  1,
+  4,
+  7
+ ],
+ "rule_ids": [],
+ "unverified": []
+}

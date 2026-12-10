@@ -1,0 +1,18 @@
+EXAMPLE 18x5 px, 2 panels, one legend; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: the rope: WRONG scatters single 6 and 7 pixels among 1s and 2s (rows 2-4); RIGHT gathers them into continuous runs of 6 and 7
+legend: 1 L26 dull violet; 2 L32 dull magenta; 3 L35 gray; 4 L40 dull brown; 5 L51 brown; 6 L67 orange; 7 L94 yellow
+USE the pattern at your own size and palette, never these pixels.
+```
+WRONG
+312222222441422613
+162222222212227133
+127662267127622413
+312677271722224441
+144222217624445444
+RIGHT
+312222222444422613
+162222222222277133
+127762267667762413
+312677677762224441
+144222267624444444
+```

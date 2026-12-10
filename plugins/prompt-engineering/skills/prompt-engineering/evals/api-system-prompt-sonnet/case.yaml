@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: api-system-prompt-sonnet
+expected_outcome: |
+  An API system prompt that delimits the ticket as untrusted data, gives 3 to 5 varied tagged examples, states
+  the JSON format exactly, avoids prefill and reasoning requests, and follows the Sonnet 5.5 notes (structured
+  outputs, or the closing line for JSON without them).

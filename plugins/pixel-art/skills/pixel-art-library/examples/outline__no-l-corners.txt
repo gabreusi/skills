@@ -1,0 +1,28 @@
+EXAMPLE 24x10 px, 2 panels, one legend; letters rise with L (OKLab 0-100); rows, cols from 1; after panel 1, - = unchanged, rows end at their last change
+SHOWS: the clean line deletes every doubled corner pixel of the dirty one (the changed letters, rows 1-7), so each step meets the next only at a corner
+legend: 1 L0 gray; 2 L39 dull blue; 3 L52 dull blue; 4 L69 dull blue
+USE the pattern at your own size and palette, never these pixels.
+```
+DIRTY (FRAME 0)
+444444444444444444444331
+444444111111444444444331
+444441123331111144444331
+444112333344332114444331
+441133333334433311444331
+411222333333433331144331
+112222233333433332114331
+222222223334333322214331
+222222223333333222224331
+222222233433332222224331
+CLEAN (FRAME 27)
+-
+------4
+-----------2---4
+-
+---2------------2
+--2--------------2
+-2----------------2
+-------------------2
+-
+-
+```

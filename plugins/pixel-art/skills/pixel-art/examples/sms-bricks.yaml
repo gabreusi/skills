@@ -1,0 +1,60 @@
+# Repeatable tile (repeat x and y) with a hand-written heightmap volume. The validator renders a
+# 3x3 periodic copy and proves the tile is identical in every position (VAL-11).
+name: sms-bricks
+style: master-system
+mode: inspired
+kind: tile
+canvas: [16, 16]
+palette: sms-db32
+view: side
+light: {file: scene-light.yaml}
+repeat: [x, y]
+outline: none
+regions: |
+  BBBBBBBBBBBBBBBB
+  BBBBBBBBBBBBBBBB
+  BBBBBBBBBBBBBBBB
+  BBBBBBBBBBBBBBBB
+  BBBBBBBBBBBBBBBB
+  BBBBBBBBBBBBBBBB
+  BBBBBBBBBBBBBBBB
+  MMMMMMMMMMMMMMMM
+  BBBBBBBBBBBBBBBB
+  BBBBBBBBBBBBBBBB
+  BBBBBBBBBBBBBBBB
+  BBBBBBBBBBBBBBBB
+  BBBBBBBBBBBBBBBB
+  BBBBBBBBBBBBBBBB
+  BBBBBBBBBBBBBBBB
+  MMMMMMMMMMMMMMMM
+legend: {B: brick, M: mortar}
+materials:
+  brick:
+    ramp: [2, 4, 19, 7]
+    volume:
+      type: heightmap
+      heightmap: |
+        2333333023333330
+        3444444034444440
+        3444444034444440
+        3444444034444440
+        3444444034444440
+        3444444034444440
+        2333333023333330
+        0000000000000000
+        3330233333302333
+        4440344444403444
+        4440344444403444
+        4440344444403444
+        4440344444403444
+        4440344444403444
+        3330233333302333
+        0000000000000000
+  mortar: {ramp: [1, 2], volume: flat}
+overrides: [[7, 0, 2], [7, 1, 2], [7, 2, 2], [7, 3, 2], [7, 4, 2], [7, 5, 2], [7, 6, 2],
+            [15, 0, 2], [15, 1, 2], [15, 2, 2], [15, 3, 2], [15, 4, 2], [15, 5, 2], [15, 6, 2],
+            [3, 8, 2], [3, 9, 2], [3, 10, 2], [3, 11, 2], [3, 12, 2], [3, 13, 2], [3, 14, 2],
+            [11, 8, 2], [11, 9, 2], [11, 10, 2], [11, 11, 2], [11, 12, 2], [11, 13, 2], [11, 14, 2]]
+notes: >
+  Original running-bond bricks. Vertical joints are overrides in the mortar shadow tone; the
+  heightmap bevels give lit top-left and shadowed bottom-right edges from the scene light.

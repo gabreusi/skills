@@ -1,0 +1,20 @@
+EXAMPLE 28x14 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: under the shore strip (rows 2-6) calm water is flat bands; a row of short lighter dashes, 2-3 px about 4 px apart (row 11), breaks the dark band
+legend: 1 L46 blue; 2 L49 cyan; 3 L53 dull crimson; 4 L55 dull teal; 5 L61 cyan; 6 L64 green; 7 L64 teal; 8 L66 cyan; 9 L70 teal; a L74 dull orange; b L75 dull green; c L87 cyan
+USE the pattern at your own size and palette, never these pixels.
+```
+cccccccccccccccccccccccccccc
+99999999cccccccccccccccccccc
+9999999999999999999ccccccccc
+9999999999996996996969669999
+9999999999999999999999999999
+49949b3a33499999999996969966
+8888888888888888558888888888
+5555555555555555555555555555
+5511111111111111111111111111
+1111111111111111111111111111
+6211111111111555155115511151
+6671111111111111111111111111
+1111111111111111111111111111
+1111111111111111111111111111
+```

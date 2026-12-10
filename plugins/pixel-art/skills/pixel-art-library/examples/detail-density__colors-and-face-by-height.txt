@@ -1,0 +1,20 @@
+EXAMPLE 27x14 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: two hooded figures 13 and 11 px tall: each face is a dark void 2 with two red pixels 6 for eyes (rows 5-6); the hood shape a, 7 and the blade stay, nothing else
+legend: 1 L0 gray; 2 L26 dull violet; 3 L35 gray; 4 L39 violet; 5 L45 gray (background); 6 L50 red; 7 L58 blue; 8 L60 gray; 9 L67 orange; a L70 blue; b L89 dull blue; c L94 yellow
+USE the pattern at your own size and palette, never these pixels.
+```
+555511111555555551111555555
+55512aaa7155555517aa7155555
+55147a22a7155551aaaaaa15555
+5517a2222a155517aa222a15555
+5517a2626415551aa2222715115
+5512a4222415551472626411b15
+55512aa4a15555514a22271b815
+5517422227155555144241c8155
+55177a424a1555517aa2aa9c155
+5514a29c9271555177727711555
+555147282741551777424771555
+555144282415555555555555555
+5514442b2415555555555555555
+512777424771555555555555333
+```

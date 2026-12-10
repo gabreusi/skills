@@ -1,0 +1,16 @@
+EXAMPLE 14x10 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: a white glyph 9 of 1-px strokes (rows 3-8, cols 2-11) on the blue plate 4; the paler 8 only at stroke ends and inner corners
+legend: 1 L22 dull brown; 2 L34 dull violet; 3 L43 violet; 4 L53 blue (background); 5 L61 blue; 6 L71 cyan; 7 L83 cyan; 8 L84 dull blue; 9 L100 gray
+USE the pattern at your own size and palette, never these pixels.
+```
+44444444446725
+44444444444725
+44844444844725
+44944444944625
+44944944944625
+44948984943624
+43989398933624
+43893339833424
+43333333333414
+44333333333414
+```

@@ -1,0 +1,22 @@
+EXAMPLE 18x16 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: a tiny bird in an all-green scene: an outside hue (cyan g, orange beak e) and the lightest pixel i (L98, top) beside dark greens 1-4 (L27-32)
+legend: 1 L27 dull green; 2 L28 dull green; 3 L30 dull green; 4 L32 dull green; 5 L34 dull green; 6 L36 dull green; 7 L37 dull green; 8 L41 green; 9 L43 green; a L51 teal; b L55 green; c L57 brown; d L62 teal; e L71 orange; f L73 teal; g L81 cyan; h L88 dull teal; i L98 dull green
+USE the pattern at your own size and palette, never these pixels.
+```
+47ihhhhiaaa9555555
+47hgggghia99555555
+4aeegi1gi779555555
+4aeeg11gh774555554
+48ffggggh771555544
+52gggggggh71155544
+42gggggggghgfaa444
+42fgggfggfaa77a443
+42afffaffaa77aa131
+424afff88777aa1113
+4244aaaaaaaa668888
+423333c66c88888888
+313368e86e66668888
+16db8ee6ee66688886
+ddddbbbb8888888668
+dddddddddb8886688b
+```

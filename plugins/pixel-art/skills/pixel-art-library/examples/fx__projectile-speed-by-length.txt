@@ -1,0 +1,13 @@
+EXAMPLE 32x7 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: a fast shot drawn as a streak 5 rows tall and over 30 long, moving right: red 2 tail, orange 3 and 4 body, yellow 5 head (cols 29-32), bands in travel order
+legend: 1 L30 dull blue (background); 2 L61 red; 3 L71 orange; 4 L81 orange; 5 L92 yellow
+USE the pattern at your own size and palette, never these pixels.
+```
+11111111111111111111111111111111
+11111222222222222222333333334455
+22222222222222233333333334444555
+22222222222333333333333344445555
+22222222222222333333333334444555
+12222222222222223333333333334455
+11111111111111111111111111111111
+```

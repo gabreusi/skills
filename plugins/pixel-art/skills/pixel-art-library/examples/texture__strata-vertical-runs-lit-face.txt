@@ -1,0 +1,25 @@
+EXAMPLE 22x19 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: the lit face (cols 6-13) carries vertical runs of adjacent reds 6, 8, a, 1-3 px wide, 3-8 px long; the shadow face (cols 14-17) stays two tones 3, 4
+legend: 1 L22 gray; 2 L24 dull red; 3 L26 dull crimson; 4 L30 crimson; 5 L46 red; 6 L58 red; 7 L66 gray; 8 L68 red; 9 L69 gray; a L74 orange; b L74 violet; c L76 gray; d L100 gray
+USE the pattern at your own size and palette, never these pixels.
+```
+dddd779777776565566655
+dddd779777775565566655
+ddd7997655544565566655
+dd99996655544423566656
+ddd9988888834433356655
+bbbbb88688884422355655
+bbbbb8666868444321568a
+bbbbb86668668442236655
+bbbbb666686aa343335556
+999996666aa8a643335666
+9999966aaa88a644435555
+99999aa86888a644432556
+9999986868868864443455
+99999668688aa884443455
+99999668aaa86684443445
+999996aa88866644443444
+99999a6868866644443444
+9999966868555544443444
+ccccc66555555544434444
+```

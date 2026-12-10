@@ -1,0 +1,18 @@
+EXAMPLE 12x12 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: the white sclera h meets the lid (dark 1-4) through two cool tones, a (L59) then c (L73), 1-2 px at its top (rows 3-7, cols 5-8), not a darker grey
+legend: 1 L10 dull blue; 2 L20 blue; 3 L28 blue; 4 L32 violet; 5 L42 violet; 6 L43 crimson; 7 L47 crimson; 8 L49 blue; 9 L58 red; a L59 blue; b L72 yellow; c L73 blue; d L73 orange; e L78 red; f L86 dull orange; g L87 yellow; h L100 gray
+USE the pattern at your own size and palette, never these pixels.
+```
+fff138832111
+ff2353321147
+f231132a1499
+e22e12bb4997
+62e11bba4977
+6ee1cbaa47dd
+fe6fcahh4dgg
+ffffahhh4ddd
+ffffhhhh4dgg
+ffffhhhhh7gg
+ffffhhhhh7gg
+fefffhhhhh7d
+```

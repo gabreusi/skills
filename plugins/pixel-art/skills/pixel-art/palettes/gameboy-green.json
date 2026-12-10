@@ -1,0 +1,16 @@
+{
+ "name": "Game Boy green (skill original)",
+ "author": "pixel-art skill (generated in OKLCH for this project)",
+ "source": "palettes/gameboy-green.json",
+ "license": "CC0-1.0 (original to this skill)",
+ "license_unverified": false,
+ "accessed": "2026-11-18",
+ "notes": "Four greenish levels in the spirit of a DMG LCD. Not a measurement of real hardware; same 4-level contract as gameboy.",
+ "colors": [
+  "#1b2a1f",
+  "#3f6a3a",
+  "#8db158",
+  "#d6e6a4"
+ ],
+ "research": "research/hardware-gameboy.md"
+}

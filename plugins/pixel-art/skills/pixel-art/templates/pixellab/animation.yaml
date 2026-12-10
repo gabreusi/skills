@@ -1,0 +1,48 @@
+# PixelLab prompt template: animations of a character or object made earlier.
+# The text is motion only: no appearance, no location, no objects (O5). The character's look comes
+# from its character_id, which keeps every direction and clip consistent (O10).
+family: animation
+version: 1
+status: untested
+
+fields:
+  action:  {max_words: 14, help: "the movement only: 'slow heavy walk, shoulders slumped, sword dragging'"}
+  subject: {max_words: 10, help: "pixminimax only: one noun phrase for what moves: 'old knight in dented plate'"}
+  initial_pose: {max_words: 14, help: "pixminimax only: the first frame's pose"}
+description_order: [action]
+
+tools:
+  animate_character:
+    texts: {action_description: [action], subject_description: [subject], initial_pose: [initial_pose]}
+    params:
+      character_id: {from: character_id, type: str, required: true}
+      template_action: {from: template_action, enum: [walking, running, full sprinting, idle breathing, punch, left punch, high kick, swoop kick, two punch combo, uppercut]}
+      template_animation_id: {from: template_animation_id, type: str}
+      mode: {from: anim_mode, enum: [template, skeleton-v3, v3, pixminimax]}
+      frame_count: {from: frame_count, type: int, min: 3, max: 40}
+      directions: {from: directions, type: list, items: [south, south-east, east, north-east, north, north-west, west, south-west]}
+      animation_name: {from: animation_name, type: str}
+      animation_group_id: {from: animation_group_id, type: str}
+      keep_first_frame: {from: keep_first_frame, type: bool}
+      ai_freedom: {from: ai_freedom, type: int, min: 0, max: 900}
+  animate_object:
+    texts: {animation_description: [action]}
+    params:
+      object_id: {from: object_id, type: str, required: true}
+      mode: {from: anim_mode, enum: [v3, pixminimax], default: v3}   # pro needs confirm_cost: never from a template
+      frame_count: {from: frame_count, type: int, min: 4, max: 40}
+      directions: {from: directions, type: list, items: [south, south-east, east, north-east, north, north-west, west, south-west]}
+      display_name: {from: animation_name, type: str}
+      animation_group_id: {from: animation_group_id, type: str}
+      keep_first_frame: {from: keep_first_frame, type: bool}
+rules:
+  - {tool: animate_character, exclusive: [template_action, action_description], why: "template_action writes the motion itself (spec)"}
+  - {tool: animate_character, exclusive: [template_action, frame_count], why: "a template keeps its own frame count"}
+  - {tool: animate_character, exclusive: [template_action, template_animation_id]}
+  - {tool: animate_character, one_of: [template_action, template_animation_id, action_description]}
+  - {tool: animate_character, only_with: {subject_description: {anim_mode: pixminimax}, initial_pose: {anim_mode: pixminimax}}}
+  - {tool: animate_object, one_of: [animation_description, animation_group_id]}
+# Motion text heuristics (warnings): a location or an object, or appearance words, in the action.
+warn_patterns:
+  action_description: ['\b(in|on|at|through|across|into) (a|an|the)\b', '\b(red|blue|green|yellow|white|black|silver|gold|golden|brown|grey|gray)\b']
+  animation_description: ['\b(in|on|at|through|across|into) (a|an|the)\b']

@@ -1,0 +1,20 @@
+EXAMPLE 16x14 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: a near-white streak (letter 9) follows the lit curve of the glass without a break, from row 3, cols 9-14 down to rows 10-13, cols 4-7, inside the dark outline (1)
+legend: 1 L39 dull magenta; 2 L48 magenta; 3 L61 crimson; 4 L74 teal; 5 L75 cyan; 6 L77 red; 7 L85 yellow; 8 L89 dull orange; 9 L94 dull yellow
+USE the pattern at your own size and palette, never these pixels.
+```
+4494444447777777
+4494444771111111
+4474477119999995
+4444711995555559
+4447159555559955
+4471555599959955
+4715559999955555
+7155599999555555
+7155999998888888
+1559999933322232
+1889999668863333
+8639999688686663
+8369996688663666
+8666666666336688
+```

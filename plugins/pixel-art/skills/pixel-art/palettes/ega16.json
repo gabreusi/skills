@@ -1,0 +1,28 @@
+{
+ "name": "EGA default 16 (from 64)",
+ "author": "hardware fact (IBM EGA default registers)",
+ "source": "research/hardware-cga-ega.md",
+ "license": "factual codes; generated table",
+ "license_unverified": false,
+ "accessed": "2026-11-18",
+ "notes": "Representative RGB222 expansion (0/85/170/255).",
+ "colors": [
+  "#000000",
+  "#0000aa",
+  "#00aa00",
+  "#00aaaa",
+  "#aa0000",
+  "#aa00aa",
+  "#aa5500",
+  "#aaaaaa",
+  "#555555",
+  "#5555ff",
+  "#55ff55",
+  "#55ffff",
+  "#ff5555",
+  "#ff55ff",
+  "#ffff55",
+  "#ffffff"
+ ],
+ "research": "research/hardware-cga-ega.md"
+}

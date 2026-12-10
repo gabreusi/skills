@@ -1,0 +1,17 @@
+EXAMPLE 8x11 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: on the bevel ridge, near-white only as one 2x3 cluster of 7, 8 and 9 (rows 2-4, cols 5-7) where it faces the light most; the rest of the bevel is yellow 6
+legend: 1 L53 brown; 2 L59 brown; 3 L66 yellow; 4 L71 orange; 5 L78 orange; 6 L87 yellow; 7 L97 gray; 8 L97 yellow; 9 L99 gray
+USE the pattern at your own size and palette, never these pixels.
+```
+23333488
+32233976
+22239966
+12369966
+13668866
+36548866
+65448866
+54448866
+44448886
+44448888
+44458886
+```

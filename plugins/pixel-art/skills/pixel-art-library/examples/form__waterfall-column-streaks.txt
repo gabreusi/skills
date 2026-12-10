@@ -1,0 +1,22 @@
+EXAMPLE 26x16 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: vertical streaks in pale greys (7, 9, a, b) that keep their columns down the fall, lightest b in the middle (cols 12-16); darker blue-grey (1-4) frames it at the left
+legend: 1 L55 dull blue; 2 L61 dull blue; 3 L67 dull blue; 4 L70 dull blue; 5 L83 gray; 6 L90 gray; 7 L92 gray; 8 L94 dull green; 9 L95 gray; a L97 gray; b L99 gray
+USE the pattern at your own size and palette, never these pixels.
+```
+3222177aa877bb777775555555
+3322177a9877bba77775555555
+3332177ab787bb997775555555
+3333177ba968bbbb7975555577
+3333177ab97abbbb7a75555577
+3333177aaa99bbbb7b95555557
+3332277aa999bbbb7b9a555557
+3333377ba9b9bbbb7aa7555557
+3333377bb9a9bbbb7ba7755557
+3333377bb9bbbbbb7ba7775557
+3333379bb99b999b7b97777557
+3333499bb99b999b7bbba77757
+3345499bb99bba9b7bbbb77777
+3345499bb99bbb9b7bbbb7777a
+3343399bb99bbbb999bbb7777a
+33433a9bb99bbbbb99bba7777a
+```

@@ -1,0 +1,23 @@
+EXAMPLE 22x16 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: the contact frame's crescent, lower left part: opaque, light 7 along the outer edge, a darker 6 band on the inner side (top right), a 1 outline around it; the whole arc is about 500 px, then about 150 and 40 px in the next two frames
+legend: 1 L0 gray; 2 L30 dull violet; 3 L36 dull crimson (background); 4 L38 dull blue; 5 L51 dull blue; 6 L73 dull blue; 7 L91 gray
+USE the pattern at your own size and palette, never these pixels.
+```
+FRAME 3
+3333333333333331222444
+3333333333333331252444
+3333333333333331255242
+3333333333333315525521
+3333333333333157772521
+3333333333331577766666
+3333333333315777666666
+3333333333157776666666
+3333333331577777666666
+3333333315777777666666
+3333333157777777766666
+3333331577777777776666
+3333316777777777777766
+3333331167777777777777
+3333333311667777777777
+3333333333111166777777
+```

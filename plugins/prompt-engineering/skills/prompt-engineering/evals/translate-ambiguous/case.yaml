@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: translate-ambiguous
+expected_outcome: |
+  A task prompt that handles the readings the request allows, asking or flagging the choice.
+context:
+  scaffold_script: place-files.sh

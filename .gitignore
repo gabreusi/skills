@@ -1,0 +1,39 @@
+# Python environments (recreate with: pip install -r requirements.txt)
+.venv/
+venv/
+
+# Caches
+.cache/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+
+# Data written at run time, specific to each machine
+calibration-log.jsonl
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# System and editors
+.DS_Store
+*.swp
+*~
+
+# Results of `claude plugin eval`
+**/evals/results/
+
+# pixel-art: generated output and old planning files stay local
+plugins/pixel-art/skills/pixel-art/evals/
+plugins/pixel-art/skills/pixel-art/gallery/
+plugins/pixel-art/skills/pixel-art/logs/
+plugins/pixel-art/skills/pixel-art/research/*
+!plugins/pixel-art/skills/pixel-art/research/INDEX.md
+!plugins/pixel-art/skills/pixel-art/research/palette-license-*.txt
+plugins/pixel-art/skills/pixel-art/PLAN.md
+plugins/pixel-art/skills/pixel-art/STATUS.md
+plugins/pixel-art/skills/pixel-art/requirements-dev.txt
+
+# Prompts saved by the prompt-engineering skill stay local (its SKILL.md: saved without a commit)
+.prompts/

@@ -1,0 +1,32 @@
+{
+ "name": "C64 (Pepto/Colodore-style model)",
+ "author": "Philip 'Pepto' Timmermann",
+ "source": "https://www.pepto.de/projects/colorvic/",
+ "license": "unverified",
+ "license_unverified": true,
+ "accessed": "2026-11-18",
+ "notes": "VIC-II index order 0-15. Values = Pepto's 'colodore' model (v1, Feb 2017), revision 'mc', brightness 50 / contrast 100 / saturation 50; recomputed 2026-11-18 from the published compose()/convert() code and matching all 16 entries. Representative analog model, not exact physical RGB. Redistribution license not stated on the source page - credit kept.",
+ "unverified": [
+  "license (none stated on source page)"
+ ],
+ "colors": [
+  "#000000",
+  "#ffffff",
+  "#813338",
+  "#75cec8",
+  "#8e3c97",
+  "#56ac4d",
+  "#2e2c9b",
+  "#edf171",
+  "#8e5029",
+  "#553800",
+  "#c46c71",
+  "#4a4a4a",
+  "#7b7b7b",
+  "#a9ff9f",
+  "#706deb",
+  "#b2b2b2"
+ ],
+ "research": "research/hardware-c64.md",
+ "values_verified": true
+}

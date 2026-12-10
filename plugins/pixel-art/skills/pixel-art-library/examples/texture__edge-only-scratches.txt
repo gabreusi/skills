@@ -1,0 +1,24 @@
+EXAMPLE 12x18 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: the bright edge lines (5, cols 3-4 and 10-11) are broken by short runs of the mid step 4 (rows 4-7 and 13-15 at left); the dark centre, cols 5-9, stays plain
+legend: 1 L0 gray; 2 L33 dull cyan; 3 L39 dull blue; 4 L52 dull blue; 5 L84 gray
+USE the pattern at your own size and palette, never these pixels.
+```
+215534443541
+215534443441
+215534443441
+215434443441
+214434443451
+214434443551
+214434443551
+214534443551
+215534443541
+215534443441
+215534443451
+215534443551
+215434443551
+214434443551
+214434443541
+214534443441
+215534443441
+215534443441
+```

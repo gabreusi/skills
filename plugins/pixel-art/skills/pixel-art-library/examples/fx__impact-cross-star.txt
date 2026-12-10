@@ -1,0 +1,23 @@
+EXAMPLE 22x17 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: contact frame: 1-px red cross 4 on the hit (col 10, row 11), small yellow core (a, b, 9) at the crossing, yellow shards a up-right and right
+legend: 1 L47 brown; 2 L51 yellow; 3 L53 red; 4 L56 red; 5 L59 red; 6 L73 blue (background); 7 L78 orange; 8 L79 yellow; 9 L81 orange; a L81 orange; b L82 yellow; c L82 orange; d L82 orange; e L88 dull red
+USE the pattern at your own size and palette, never these pixels.
+```
+66666666646666666aa766
+6666666664666666aaa666
+666666666466666aaaa666
+66666666646666aaaa6aa7
+666666664a466767aaaa86
+666666664a467666aaa766
+6666666d4a4ddd667a7666
+666666d44a45dddd686666
+66666dd3aaa4dcccd66666
+222aaa43aaa44ddddc6666
+2334444aaab9544444c666
+222aaa44aaa44ddddec66a
+222aaaa49a94ddeeeee6aa
+222aaaa53a44ddeeeee6aa
+662aa2214a4eddeeeee6aa
+666667aa4a4dcdeeeee6aa
+6666666c393eeeeedc66aa
+```

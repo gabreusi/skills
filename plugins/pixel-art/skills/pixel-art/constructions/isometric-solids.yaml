@@ -1,0 +1,198 @@
+# Construction sheet (format: templates/construction-sheet.yaml; checker: scripts/construction.py check).
+sheet: 1
+subject: isometric-solids
+title: Box and cylinder in isometric pixel art, and props stacked from them
+area: object
+aliases: [isometric box, isometric cube, isometric block, isometric crate, isometric cylinder, isometric barrel,
+          isometric table, isometric prop, isometric building block, iso box, iso cube, iso crate, iso barrel,
+          isometric solid, isometric object, isometric furniture, dimetric box, pixel isometric box]
+default: a box on a square footprint, lower than it is wide (a crate), outlined, lit from the upper left
+covers:
+  views: [isometric (the pixel-art line of two across for one down), seen from above with the near vertical edge in the middle]
+  sizes: a sprite from about {min_px} to {max_px} pixels wide (the width plus the depth)
+  styles: [pixel art, game props and tiles]
+not_covered:
+  - side-facing circles (a wheel or a porthole on a wall); its ellipse is not the top ellipse rotated
+  - roofs, doors, windows and slopes beyond placing them on the band lines
+  - a cylinder on a footprint that is not square, or lying on its side
+  - a barrel's bulge and a cone's taper (no source read gives either)
+  - textures, cast shadows and anti-aliasing of the edges
+  - true thirty-degree isometric, oblique and top-down views
+
+unit: {name: px, is: one screen pixel}
+frame: {origin: the centre pixel of the base's near (bottom) corner, y: down}
+
+values:
+  slope:      {value: 1/2, basis: sourced, sources: [s1, s2, s3, s4, s6], is: "rows climbed per pixel across along every ground-parallel edge: runs of two pixels, each one row above the last"}
+  run:        {value: 2, basis: sourced, sources: [s1, s2, s4], is: pixels in one horizontal run of a ground-parallel edge}
+  tip_px:     {value: 3, basis: sourced, sources: [s1, s4], is: "width of the flat run at the near bottom corner and at the far top corner; its centre pixel belongs to both edges"}
+  tip_half:   {from: (tip_px - 1) / 2, basis: derived, is: pixels either side of the corner's centre pixel}
+  w:          {value: 16, basis: choice, why: "no source read sets a default size; a multiple of the run (s1 and s4 count edges in whole runs) that puts the sprite at the small end of the range", is: "the right-going edge: horizontal pixels of the base edge from the near corner to the right corner"}
+  d:          {from: w, basis: derived, is: "the left-going edge: horizontal pixels from the near corner to the left corner; a round solid needs it equal to w"}
+  h_share:    {value: 3/4, basis: choice, why: "no source read gives a crate's height; a box lower than wide reads as a crate rather than a cube", is: height as a share of w for the default box}
+  h:          {from: w * h_share, basis: derived, is: pixels of every vertical edge}
+  slab_share: {value: 1/4, basis: choice, why: "one source flattens a box into a table top and gives no number; low enough that the walls are thin bands", is: height as a share of w for a low slab}
+  tall_share: {value: 2, basis: choice, why: "two sources make tall blocks by lengthening the verticals or stacking boxes and give no number", is: height as a share of w for a tall block}
+  band_share: {value: 1/4, basis: choice, why: "one source spaces wall lines in fixed courses for a building; no source read gives a lid's, rim's or table top's thickness", is: depth of a band below the top edges and above the base edges as a share of h}
+  band:       {from: h * band_share, basis: derived, is: pixels from a top edge down to its band line (and from a base edge up to its band line)}
+  inscribe:   {value: 0.7071, basis: choice, why: "no source read gives the number; two sources draw the circle inside the skewed square touching it at the four ends of its cross (the midpoints of the sides), and this is the arithmetic of that construction", is: the ellipse's half-width as a share of the square's half-width}
+  rx:         {from: inscribe * w, basis: derived, is: half-width of the top and base ellipses}
+  ry:         {from: rx * slope, basis: derived, is: "half-height of the top and base ellipses: half the half-width, the same proportion as the square they sit in"}
+  min_px:     {value: 16, basis: choice, why: "the range the request names; below it the tip and the runs leave no room for a band", is: smallest sprite width the sheet is meant for}
+  max_px:     {value: 96, basis: choice, why: the range the request names, is: largest sprite width the sheet is meant for}
+
+steps:
+  - do: "Draw the base: from the near corner's flat run of {tip_px} pixels, two edges in runs of {run} pixels, each run one row above the last; the right edge runs {w} pixels across to the right corner, the left edge {d} pixels across to the left corner; mirror the pair to close the base at the far corner."
+    guides: [tip_base, base_front, base_back]
+    landmarks: [tip_l, tip_r, base_near, base_right, base_left, base_far]
+    sources: [s1, s2, s4]
+  - do: "Raise the verticals: from the left corner, the near corner's centre pixel and the right corner, three straight vertical lines {h} pixels tall, counting the first pixel."
+    guides: [v_left, v_near, v_right]
+    landmarks: [top_near, top_left, top_right]
+    sources: [s1, s2, s4]
+  - do: "Close the top: a copy of the base moved straight up {h} pixels; its far corner is a flat run of {tip_px} pixels where the two back edges meet. The box's outline is the hexagon of the two side verticals, the two front base edges and the two back top edges."
+    guides: [top_face, tip_top]
+    landmarks: [top_far]
+    sources: [s1, s2, s4]
+  - do: "Find the centres: the top face's centre where its diagonals cross, the base's centre straight below it, and the axis between them."
+    guides: [top_diag_a, top_diag_b, axis]
+    landmarks: [top_c, base_c]
+    sources: [s2]
+  - do: "Split the walls into bands for the parts a prop is stacked from: a line parallel to each front base edge, {band} pixels below the top edges and {band} pixels above the base edges. A table keeps the upper band as its top and the three verticals as legs, the walls between them erased; a crate's rim boards and a barrel's hoops lie on these lines; a part set on another starts its base on the lower part's top face."
+    guides: [band_top, band_foot]
+    landmarks: [band_top_near, band_foot_near]
+    sources: [s1, s3, s6]
+  - do: "Draw the cross on the top face: two lines joining the midpoints of opposite sides (where a middle board or a handle goes). For a round solid on a square footprint, draw an ellipse in the top face touching it at the four ends of the cross ({inscribe} of the square's half-width, half as tall as wide), the same ellipse in the base, and the two walls as verticals from the top ellipse's left and right ends to the base ellipse's; the base ellipse's front half is the bottom edge, its back half is hidden. Hoops are the same ellipse on the band lines."
+    guides: [cross_a, cross_b, ell_top, ell_base, wall_l, wall_r, hoop_top, hoop_foot]
+    landmarks: [mid_nl, mid_nr, mid_fl, mid_fr, cyl_top_l, cyl_top_r, cyl_base_l, cyl_base_r]
+    sources: [s2, s3, s5]
+  - do: "Erase the hidden back edges of the base and the guides; light each face as one flat tone, as the light lines say: the top face lightest, the left wall the middle tone, the right wall the darkest; on a round solid the top ellipse lightest, the wall's left half middle and its right half darkest."
+    guides: [face_top, face_left, face_right, cyl_face_top, cyl_wall_left, cyl_wall_right]
+    sources: [s1, s2]
+
+landmarks:
+  base_near:  {x: 0, y: 0, is: "the near bottom corner, centre pixel of its flat run"}
+  tip_l:      {x: 0 - tip_half, y: 0, is: left end of the near corner's flat run; the left base edge starts here}
+  tip_r:      {x: tip_half, y: 0, is: right end of the near corner's flat run; the right base edge starts here}
+  base_right: {x: w, y: 0 - w * slope, is: the right corner of the base; the right vertical rises from it}
+  base_left:  {x: 0 - d, y: 0 - d * slope, is: the left corner of the base; the left vertical rises from it}
+  base_far:   {x: w - d, y: 0 - (w + d) * slope, is: the hidden far corner of the base}
+  top_near:   {x: 0, y: 0 - h, is: "the near corner of the top face, where the two walls and the top meet"}
+  top_right:  {x: w, y: 0 - w * slope - h, is: right corner of the top face}
+  top_left:   {x: 0 - d, y: 0 - d * slope - h, is: left corner of the top face}
+  top_far:    {x: w - d, y: 0 - (w + d) * slope - h, is: "the far corner of the top face, the box's highest point"}
+  top_c:      {x: (w - d) / 2, y: 0 - (w + d) * slope / 2 - h, is: "centre of the top face: a lid's knob, a roof's peak, the top ellipse's centre"}
+  base_c:     {x: (w - d) / 2, y: 0 - (w + d) * slope / 2, is: centre of the base on the ground}
+  band_top_near:  {x: 0, y: 0 - h + band, is: near end of the upper band line (underside of a table top or a lid)}
+  band_foot_near: {x: 0, y: 0 - band, is: near end of the lower band line (top of a crate's foot rim or a barrel's low hoop)}
+  mid_nl:     {x: (top_left.x + top_near.x) / 2, y: (top_left.y + top_near.y) / 2, is: midpoint of the top face's front left edge; the ellipse touches it}
+  mid_nr:     {x: (top_right.x + top_near.x) / 2, y: (top_right.y + top_near.y) / 2, is: midpoint of the top face's front right edge}
+  mid_fl:     {x: (top_left.x + top_far.x) / 2, y: (top_left.y + top_far.y) / 2, is: midpoint of the top face's back left edge}
+  mid_fr:     {x: (top_right.x + top_far.x) / 2, y: (top_right.y + top_far.y) / 2, is: midpoint of the top face's back right edge}
+  cyl_top_l:  {x: top_c.x - rx, y: top_c.y, is: left end of the top ellipse; the left wall starts here}
+  cyl_top_r:  {x: top_c.x + rx, y: top_c.y, is: right end of the top ellipse; the right wall starts here}
+  cyl_base_l: {x: base_c.x - rx, y: base_c.y, is: left end of the base ellipse}
+  cyl_base_r: {x: base_c.x + rx, y: base_c.y, is: right end of the base ellipse}
+
+guides:
+  - {id: tip_base, line: [tip_l, tip_r], only: [default, cube, low-slab, tall-block]}
+  - {id: base_front, poly: [base_left, base_near, base_right], label: base}
+  - {id: base_back, poly: [base_left, base_far, base_right]}
+  - {id: v_left, line: [base_left, top_left]}
+  - {id: v_near, line: [base_near, top_near]}
+  - {id: v_right, line: [base_right, top_right]}
+  - {id: top_face, poly: [top_near, top_right, top_far, top_left], closed: true, label: top}
+  - {id: tip_top, line: [[top_far.x - tip_half, top_far.y], [top_far.x + tip_half, top_far.y]], only: [default, cube, low-slab, tall-block]}
+  - {id: top_diag_a, line: [top_near, top_far]}
+  - {id: top_diag_b, line: [top_left, top_right]}
+  - {id: axis, line: [top_c, base_c], label: axis}
+  - {id: band_top, poly: [[base_left.x, top_left.y + band], band_top_near, [base_right.x, top_right.y + band]], label: band}
+  - {id: band_foot, poly: [[base_left.x, base_left.y - band], band_foot_near, [base_right.x, base_right.y - band]]}
+  - {id: cross_a, line: [mid_nl, mid_fr], label: cross}
+  - {id: cross_b, line: [mid_nr, mid_fl]}
+  - {id: ell_top, ellipse: [top_c, rx, ry], only: [cylinder]}
+  - {id: ell_base, ellipse: [base_c, rx, ry], only: [cylinder]}
+  - {id: wall_l, line: [cyl_top_l, cyl_base_l], only: [cylinder]}
+  - {id: wall_r, line: [cyl_top_r, cyl_base_r], only: [cylinder]}
+  - {id: hoop_top, ellipse: [[top_c.x, top_c.y + band], rx, ry], only: [cylinder]}
+  - {id: hoop_foot, ellipse: [[base_c.x, base_c.y - band], rx, ry], only: [cylinder]}
+  - {id: face_top, poly: [top_near, top_right, top_far, top_left], closed: true, fill: lit, only: [default, cube, low-slab, tall-block]}
+  - {id: face_left, poly: [base_left, base_near, top_near, top_left], closed: true, fill: mid, only: [default, cube, low-slab, tall-block]}
+  - {id: face_right, poly: [base_near, base_right, top_right, top_near], closed: true, fill: dark, only: [default, cube, low-slab, tall-block]}
+  - {id: cyl_face_top, ellipse: [top_c, rx, ry], fill: lit, only: [cylinder]}
+  - {id: cyl_wall_left, poly: [cyl_top_l, [top_c.x, top_c.y + ry], [base_c.x, base_c.y + ry], cyl_base_l], closed: true, fill: mid, only: [cylinder]}
+  - {id: cyl_wall_right, poly: [[top_c.x, top_c.y + ry], cyl_top_r, cyl_base_r, [base_c.x, base_c.y + ry]], closed: true, fill: dark, only: [cylinder]}
+
+shape_facts:
+  - fact: "Every edge parallel to the ground is a staircase of equal runs of {run} pixels, each one row up from the last; no run is longer or shorter anywhere along it."
+    against: "true thirty-degree isometric, whose lines mix runs of different lengths and look ragged"
+  - fact: "The near vertical edge stands in the middle of the sprite with one wall either side; the outline is a hexagon whose left and right sides are vertical and {h} pixels long."
+    against: "an oblique or front view, where one face is a rectangle square to the viewer"
+  - fact: "Parallel edges stay parallel and equal: the top face is the base moved straight up, the same size."
+    against: a box in perspective, which narrows away from the viewer
+  - fact: "A round solid's top is an ellipse twice as wide as tall, inside the top face; its walls are vertical; its bottom edge is the front half of the same ellipse."
+    against: "a cylinder drawn with a circular top, or with a straight bottom edge as in a front view"
+  - fact: "On a cube the three visible edges at the near corner are the same count of pixels: {w} across on each ground edge and {h} up."
+    against: "a cuboid, whose height differs from its edges"
+
+variants:
+  - name: cube
+    changes: "Height equal to the width and depth."
+    set:
+      h: {from: w, basis: derived}
+  - name: low-slab
+    changes: "A flat box, a table top or a step: the walls are thin bands."
+    set:
+      h_share: {value: 1/4, basis: choice, why: "one source flattens a box for a table top and gives no number"}
+  - name: tall-block
+    changes: "A pillar, a tower or a stacked building block: the verticals are twice the width."
+    set:
+      h_share: {value: 2, basis: choice, why: "two sources lengthen the verticals or stack boxes for a tall block and give no number"}
+  - name: cylinder
+    changes: "A drum or a barrel without bulge: the box becomes the guide of a round solid; the top and base are ellipses and the walls stand at their ends."
+    set:
+      h_share:  {value: 1, basis: choice, why: "no source read gives a barrel's height; as tall as wide"}
+
+light:
+  - "One light from the upper left: the top face is the lightest, the left wall (turned partly to the light) the middle tone, the right wall (turned away) the darkest; each face one flat tone, a fourth tone only for detail on the dark wall."
+  - "The silhouette takes a dark outline; edges inside it (the near vertical, the top's front edges, the line where two parts touch) are drawn as a tone step between the faces, not in black. A round solid's walls darken towards the side away from the light."
+
+mistakes:
+  - "An edge whose runs differ in length, or a line drawn freehand instead of counted pixel by pixel."
+  - "A cube whose vertical edges are shorter or longer than its ground edges, so it reads as a cuboid."
+  - "A near corner of two pixels on a prop that should sit centred: the near vertical falls off the middle and the box looks askew."
+  - "A side-facing circle made by rotating the top ellipse; its shape is different."
+  - "Black lines left between parts that touch, or black in the inner corners; they read as gaps."
+  - "Construction lines left visible, or edges anti-aliased by the drawing program."
+
+disagreements:
+  - about: the width of the near and far corners
+    readings:
+      - {reading: "a flat run of three pixels, its centre pixel shared by both edges, so the near vertical is centred", sources: [s1, s4]}
+      - {reading: "a sharp corner of two pixels, which tiles and stacks without overlap", sources: [s3, s4]}
+    took: "the three-pixel corner for props"
+    why: "the sheet is for single props, where a centred near edge matters; tiles and stacking blocks that must butt edge to edge take the two-pixel corner, which this sheet does not draw"
+  - about: how tall a cube is in pixels
+    readings:
+      - {reading: "height equal to each ground edge's count of pixels across", sources: [s2, s4]}
+      - {reading: "the axes have different scales and the cube is judged by eye", sources: [s1]}
+      - {reading: "a cube must not have edges longer than tall; posters disagree on the exact ratio and settle on none", sources: [s5]}
+    took: "equal counts"
+    why: "two sources state it, one with counted pixels; the others give no number"
+  - about: the colour of the outline
+    readings:
+      - {reading: "edges black", sources: [s1]}
+      - {reading: "outline black on the outside, removed where parts touch, inner corners a darker tone instead of black", sources: [s6]}
+      - {reading: "the outline shaded to the light; a dark outline marks a solid object, a light one an object flush with the ground", sources: [s2]}
+    took: "a dark silhouette outline and tone steps inside it"
+    why: "it is the reading the last two share; the first is a beginner's simplification"
+
+rules: [perspective/iso-2to1-runs-flat-tips, shading/flat-tone-per-face, light/bevel-line-on-top-edges, texture/texture-last-on-large-faces, texture/plank-grooves-staggered, palette/wood-ramp-low-chroma]
+
+sources:
+  s1: a collaborative beginner's book on isometric pixel art (box, shading, other shapes)
+  s2: an article on isometric pixel-art fundamentals by a game artist, with a prop built from solids
+  s3: a pixel-art blog's chapter on isometric cubes, tiles and round forms
+  s4: a personal blog's counted step-by-step cube tutorial on a pixel grid
+  s5: a pixel-art forum thread on isometric ellipses and cube proportions
+  s6: a step-by-step tutorial for an isometric pixel-art house built from wall lines and a roof

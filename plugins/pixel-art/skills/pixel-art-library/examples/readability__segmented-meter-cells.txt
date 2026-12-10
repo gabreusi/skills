@@ -1,0 +1,18 @@
+EXAMPLE 30x12 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: the fill is cut by a 1-px dark divider 3 every 3 columns (from col 5), each lit cell with one white dot h on its top row (row 4)
+legend: 1 L5 gray; 2 L17 red; 3 L27 red; 4 L31 brown; 5 L41 red; 6 L44 brown; 7 L44 brown; 8 L46 gray; 9 L59 red; a L62 red; b L63 orange; c L74 red; d L84 orange; e L100 gray
+USE the pattern at your own size and palette, never these pixels.
+```
+81477777bbbbbbdddddddddeeeeeed
+817422222222222222222222222222
+817155355455355355355355355a33
+8171ce5ce5ce5ce5ce5ce5ce5ace55
+8171aa5aa5aa5aa5aa5aa5aa5a9c55
+817155355455355355355355355a33
+817155355355355355355355355a33
+817155355355355355355355355a33
+817155355355355355355355355a33
+816133233233233233233233233522
+814133233233233233233233233522
+814211111111111111111111111111
+```

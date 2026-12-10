@@ -1,0 +1,16 @@
+{
+ "name": "CGA palette 1 high intensity",
+ "author": "hardware fact (IBM CGA RGBI)",
+ "source": "research/hardware-cga-ega.md",
+ "license": "hardware factual codes; new numeric RGBI preview expansion",
+ "license_unverified": false,
+ "accessed": "2026-11-18",
+ "notes": "This deliberately fixes one legal palette set; RGB8 preview convention is not calibrated monitor output.",
+ "colors": [
+  "#000000",
+  "#55ffff",
+  "#ff55ff",
+  "#ffffff"
+ ],
+ "research": "research/hardware-cga-ega.md"
+}

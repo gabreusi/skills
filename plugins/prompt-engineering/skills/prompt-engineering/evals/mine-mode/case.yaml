@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: mine-mode
+expected_outcome: |
+  The run writes a mining report, proposes lessons split into project and general, and changes nothing without approval.
+context:
+  scaffold_script: place-files.sh

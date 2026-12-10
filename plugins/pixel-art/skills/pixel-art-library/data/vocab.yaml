@@ -1,0 +1,87 @@
+# Facet vocabulary. Values come from index.jsonl fields (purpose, projection, light, techniques,
+# generation_fit) and the sheets' tags; materials come from tags and section 11.
+# `aliases` map words an agent may type to a canonical value.
+# `near` lists the values a gap line points to when a value has little evidence.
+
+kind:
+  values: [character, creature, item, icon, tile, prop, vehicle, scene, effect, ui]
+  aliases: {portrait: character, figure: character, person: character, hero: character, sprite: character,
+            animal: creature, monster: creature, enemy: creature, food: item, pickup: item, weapon: item,
+            tileset: tile, terrain: tile, background: scene, landscape: scene, environment: scene,
+            interior: scene, car: vehicle, ship: vehicle, spaceship: vehicle, boat: vehicle, vfx: effect, fx: effect, particle: effect, hud: ui, button: ui}
+  near: {character: [creature], creature: [character], item: [prop, icon], icon: [item, ui], prop: [item, tile, vehicle], vehicle: [prop],
+         tile: [prop, scene], scene: [tile], effect: [], ui: [icon]}
+
+view:
+  values: [front, side, three-quarter, top-down, isometric, oblique, perspective]
+  aliases: {flat-graphic: front, "3/4": three-quarter, three-quarters: three-quarter, iso: isometric,
+            topdown: top-down, profile: side, side-view: side}
+  near: {isometric: [oblique, three-quarter, top-down], oblique: [isometric, three-quarter],
+         three-quarter: [front, side], top-down: [oblique, isometric], side: [three-quarter],
+         front: [three-quarter], perspective: [side, three-quarter]}
+
+material:
+  values: [skin, hair, fur, cloth, leather, metal, wood, bark, stone, ground, sand, glass, gem, liquid,
+           water, rain, ice, snow, foliage, grass, flower, fruit, bone, slime, clay, plastic, building, fire, smoke, fog, emissive, energy, sky, cloud]
+  aliases: {steel: metal, iron: metal, gold: metal, armor: metal, armour: metal, plank: wood, timber: wood,
+            rock: stone, brick: stone, dirt: ground, mud: ground, soil: ground, crystal: gem, leaves: foliage,
+            leaf: foliage, tree: foliage, canopy: foliage, flame: fire, ember: fire, light: emissive,
+            glow: emissive, neon: emissive, lamp: emissive, potion: liquid, fabric: cloth, cape: cloth, flowers: flower,
+            blossom: flower, matte: clay, rubber: plastic, house: building, city: building, skyline: building,
+            mist: fog, haze: fog, raindrop: rain, drizzle: rain, precipitation: rain, shield: energy,
+            force-field: energy, aura: energy, plasma: energy, magic: energy}
+  near: {wood: [bark, metal], bark: [wood, foliage], metal: [gem, glass], cloth: [leather, skin],
+         foliage: [grass, bark], grass: [foliage], stone: [ground], ground: [stone, sand, grass],
+         fire: [emissive, smoke], smoke: [cloud, fire], emissive: [fire, energy], cloud: [sky, smoke],
+         sky: [cloud], flower: [foliage, grass], building: [stone, wood], fog: [cloud, smoke], clay: [stone, plastic],
+         plastic: [glass, clay], water: [ice, liquid, rain], rain: [water, snow], energy: [emissive, glass], ice: [water, glass, snow], glass: [gem, liquid],
+         skin: [cloth], hair: [fur], fur: [hair]}
+
+motion:
+  values: [still, idle, walk, run, jump, attack, hit, loop, impact, secondary, sub-pixel, scroll, flicker, spin, emote]
+  aliases: {walk-cycle: walk, run-cycle: run, ambient: loop, cycle: loop, smear: attack, knockback: hit,
+            parallax: scroll, subpixel: sub-pixel, shimmer: flicker, twinkle: flicker, blink-light: flicker,
+            tumble: spin, rotate: spin, rotation: spin, roll: spin, twirl: spin, gesture: emote, reaction: emote,
+            expression: emote}
+  near: {walk: [run], run: [walk], idle: [sub-pixel, secondary, emote], attack: [impact], hit: [impact],
+         impact: [hit, attack], loop: [idle, flicker], secondary: [idle], jump: [run],
+         flicker: [loop, sub-pixel], spin: [loop, attack], emote: [idle, loop]}
+
+style:
+  values: [modern, 16-bit, 8-bit, gameboy, 1-bit, low-color, painterly, lo-fi, anime, cute, chibi, realistic]
+  aliases: {snes: 16-bit, genesis: 16-bit, nes: 8-bit, pico-8: low-color, hd: modern, contemporary: modern,
+            manga: anime, cel-anime: anime, kawaii: cute, super-deformed: chibi, sd: chibi,
+            semi-realistic: realistic, naturalistic: realistic}
+  implicit: [modern]   # the default style: no GAP line when no entry names it
+  # cute and chibi are their own canons (eyes low on the face, big heads), not kinds of anime: an anime
+  # query does not load them. A cute anime figure is queried with --style anime,cute. realistic marks
+  # rules measured on naturalistic anatomy (a face on quarter lines), which anime faces do not follow.
+  near: {modern: [16-bit, painterly], 16-bit: [modern], 8-bit: [low-color, gameboy], gameboy: [low-color],
+         1-bit: [low-color], low-color: [8-bit], painterly: [modern], lo-fi: [modern], anime: [modern],
+         cute: [chibi], chibi: [cute], realistic: [painterly, modern]}
+
+# A part of a figure that some rules are measured on (scope.element): their scope.size is the part's
+# size (an eye 8-24 px wide), not the figure's. Query such a part alone with --element and its size.
+element:
+  values: [eye, mouth, nose, ear, hair, face, hand]
+  aliases: {eyes: eye, lips: mouth, head: face, hands: hand}
+  near: {}
+
+# Non-gating tags used for ranking and for the decision checklists.
+topic:
+  values: [palette, ramp, shading, light, outline, line, aa, cluster, dither, texture, silhouette, proportion,
+           form, composition, framing, depth, detail-density, readability, perspective, timing, spacing,
+           cycle, fx, tiling, process, presentation]
+
+light:
+  values: [key-top-left, key-top, key-top-right, key-side, backlight, rim, uplight, emissive, low-light,
+           diffuse, dusk, night]
+
+method:
+  values: [hand-grid, index-buffer, parametric-spec, vector-raster, paint-downscale, 3d-prerender,
+           procedural, stroke-organic, stamp-cluster, simulation, palette-animation, subpixel-recolor,
+           frame-by-frame, modular-cutout, tile-assembly, heightmap-light, reference-trace]
+
+# Metric keys whose definitions make copied targets unreachable.
+# A number taken from one of them must carry a `caveat` naming the cutoff or denominator.
+caveat_keys: [cool_share, warm_share, checker_dither.pixel_share_of_fg, pixel_share_of_fg, grid.score]

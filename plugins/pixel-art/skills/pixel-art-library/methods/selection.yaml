@@ -1,0 +1,69 @@
+# Method selection matrix: kind x size (long side, px) x style -> primary method + hybrids.
+# The first matching row wins; overlays then add methods by motion or material.
+# Built from the analysis sheets' generation-fit votes and the generation tests.
+# Rule from the tests (entry process/hand-draw-the-main-figure): the main figure is drawn by hand on
+# the grid; settings can be procedural. Every scene row therefore lists hand-grid as a hybrid.
+rows:
+  - when: {kind: [item, icon, ui], size: [1, 48]}
+    primary: hand-grid
+    hybrids: [parametric-spec, index-buffer]
+    why: "every pixel is a decision at this size; parametric fits round or faceted items with one light"
+  - when: {kind: [prop], size: [1, 64]}
+    primary: hand-grid
+    hybrids: [parametric-spec, index-buffer]
+    why: "small props are drawn like items; parametric construction for cubes and cylinders"
+  - when: {kind: [character, creature], size: [1, 24]}
+    primary: hand-grid
+    hybrids: [frame-by-frame]
+    why: "micro sprites: silhouette and 1-px features by hand"
+  - when: {kind: [character, creature], size: [25, 39]}
+    primary: hand-grid
+    hybrids: [vector-raster, frame-by-frame]
+    why: "hand-drawn sprite; vector-raster only for clean graphic styles, then hand-cleaned"
+  - when: {kind: [character, creature], size: [40, 96]}
+    primary: hand-grid
+    hybrids: [reference-trace, vector-raster, frame-by-frame]
+    why: "from about 40 px anatomy shows: take proportion and pose from a reference (the code mannequin first), then draw and clean by hand"
+  - when: {kind: [character, creature], size: [97, 1024]}
+    primary: vector-raster
+    hybrids: [reference-trace, hand-grid, paint-downscale]
+    why: "large figures: pose and proportion from a reference, shapes rasterized, then faces and hands by hand"
+  - when: {kind: [tile]}
+    primary: tile-assembly
+    hybrids: [hand-grid, stamp-cluster, procedural]
+    why: "seamless base tile plus edge sets; stamps for grass and debris"
+  - when: {kind: [effect]}
+    primary: frame-by-frame
+    hybrids: [simulation, palette-animation]
+    why: "hero effects are keyed shapes; particles for sparks and debris"
+  - when: {kind: [scene], style: [painterly]}
+    primary: paint-downscale
+    hybrids: [hand-grid, index-buffer]
+    why: "painterly landscapes; figures and crisp silhouettes redrawn by hand"
+  - when: {kind: [scene]}
+    primary: index-buffer
+    hybrids: [hand-grid, stamp-cluster, stroke-organic, procedural]
+    why: "numpy canvas for the setting; main figure by hand (process/hand-draw-the-main-figure); stamps and strokes for vegetation"
+  - when: {}
+    primary: hand-grid
+    hybrids: [index-buffer]
+    why: "default when the kind is not given"
+overlays:
+  - when: {kind: [character, creature], motion: [walk, run, jump, attack, hit]}
+    add: [reference-trace]
+    why: "poses that change the body: a mannequin pose per key keeps proportions consistent across frames"
+  - when: {motion: [walk, run, jump, attack, hit, impact, idle]}
+    add: [frame-by-frame]
+    why: "pose-changing motion is keyed by hand (40 high votes)"
+  - when: {motion: [idle, secondary, sub-pixel]}
+    add: [subpixel-recolor]
+    why: "slow motion and lag by recoloring edges"
+  - when: {material: [fire, smoke]}
+    add: [frame-by-frame, simulation]
+    why: "keyed flame shapes; particles for embers and smoke wisps"
+  - when: {material: [water, emissive], motion: [loop]}
+    add: [palette-animation]
+    why: "shimmer and glow cycles without redrawing"
+  - when: {motion: [scroll]}
+    add: [tile-assembly, procedural]
+    why: "parallax layers as repeating strips"

@@ -1,0 +1,19 @@
+EXAMPLE 28x13 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: near star: white core, 1-px blue spikes, spectral streak (left); mid star: white core in grey glow (right); far: single dim blue specks
+legend: 1 L0 gray (background); 2 L6 dull blue; 3 L11 blue; 4 L41 blue; 5 L47 blue; 6 L57 gray; 7 L63 blue; 8 L69 violet; 9 L69 blue; a L71 magenta; b L72 red; c L84 orange; d L85 gray; e L97 yellow; f L98 gray
+USE the pattern at your own size and palette, never these pixels.
+```
+1111511111111511111111111111
+2111911112911211111111111111
+9211912299211111111111111111
+2992919921111111111111111111
+1219f92111122111111111111111
+ccefffeccba87431111111111111
+1229f91211112221121111111111
+3992929921111151111111111116
+922191129912112111111111116d
+21119111119521111111111116df
+1221511112225112111111116dff
+11129111111121151111111116df
+111192111111111211111111116d
+```

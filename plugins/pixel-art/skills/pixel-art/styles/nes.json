@@ -1,0 +1,103 @@
+{
+ "id": "nes",
+ "name": "NES / Famicom",
+ "resolution": [
+  256,
+  240
+ ],
+ "palette": "nes",
+ "pixel_aspect": {
+  "value": [
+   8,
+   7
+  ],
+  "standard": "NTSC",
+  "unverified": false
+ },
+ "background": "#000000",
+ "typical_sizes": {
+  "object": [
+   16,
+   16
+  ],
+  "character": [
+   16,
+   24
+  ],
+  "tile": [
+   16,
+   16
+  ]
+ },
+ "look": "Chunky 8x8 grid, 3 colors + transparent per OBJ, black outlines common, flat 2-3 step shading, bold saturated hues.",
+ "common_mistakes": [
+  "4+ colors inside one 8x8 OBJ",
+  "more than 8 OBJ on one line",
+  "smooth multi-step gradients",
+  "colors outside the 2C02 table"
+ ],
+ "modes": {
+  "strict": {
+   "supported": true,
+   "scope": "Conventional PPU without mapper-expanded attributes, emphasis or mid-frame palette changes; counts apply per hardware OBJ, not per metasprite.",
+   "color_space": {
+    "type": "table",
+    "palette": "nes"
+   },
+   "sprite": {
+    "sizes": [
+     [
+      8,
+      8
+     ],
+     [
+      8,
+      16
+     ]
+    ],
+    "size_global": true,
+    "colors": 3,
+    "banks": 4,
+    "per_scanline": 8,
+    "total": 64
+   },
+   "tile": {
+    "size": [
+     8,
+     8
+    ],
+    "colors": 4
+   },
+   "attribute": {
+    "size": [
+     16,
+     16
+    ],
+    "colors": 4
+   }
+  },
+  "inspired": {
+   "color_budget": 12,
+   "palette": "nes"
+  }
+ },
+ "allow_partial_alpha": false,
+ "research": "research/hardware-nes.md",
+ "sources": [
+  104,
+  105,
+  106,
+  107,
+  108,
+  109,
+  128
+ ],
+ "rule_ids": [
+  "HW-NES-01",
+  "HW-NES-02",
+  "HW-NES-03",
+  "HW-NES-04",
+  "HW-NES-05"
+ ],
+ "unverified": []
+}

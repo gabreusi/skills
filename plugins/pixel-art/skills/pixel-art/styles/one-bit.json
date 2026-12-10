@@ -1,0 +1,51 @@
+{
+ "id": "one-bit",
+ "name": "1-bit",
+ "resolution": [
+  256,
+  192
+ ],
+ "palette": "one-bit",
+ "pixel_aspect": {
+  "value": [
+   1,
+   1
+  ],
+  "unverified": false
+ },
+ "background": "#f4f4e8",
+ "typical_sizes": {
+  "object": [
+   16,
+   16
+  ],
+  "character": [
+   16,
+   24
+  ]
+ },
+ "look": "Two inks only; form through silhouette, line weight, hatching and dither patterns.",
+ "common_mistakes": [
+  "third tone via antialias",
+  "noisy dither on small sprites"
+ ],
+ "modes": {
+  "strict": {
+   "supported": true,
+   "scope": "two opaque colors + binary alpha (HW-1BIT-01)",
+   "max_colors": 2
+  },
+  "inspired": {
+   "color_budget": 2
+  }
+ },
+ "allow_partial_alpha": false,
+ "research": "research/hardware-modern-1bit.md",
+ "sources": [
+  1,
+  4,
+  7
+ ],
+ "rule_ids": [],
+ "unverified": []
+}

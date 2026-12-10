@@ -1,0 +1,236 @@
+# Construction sheet (format: templates/construction-sheet.yaml; checker: scripts/construction.py check).
+sheet: 1
+subject: hooded-top
+title: Hooded sweatshirt on the standing figure, front view, hood down
+area: clothing
+aliases: [hoodie, hooded top, hooded sweatshirt, hoody, pullover hoodie, zip hoodie, zip-up hoodie, sweatshirt with hood, hooded jumper, kangaroo pocket top]
+default: a pullover hoodie of thick fleece on the default man of the body sheet, hood lowered, set-in sleeves, ribbed cuffs and hem band, one front pocket, two drawstrings
+base: human-body-front
+
+covers:
+  views: [front, standing, arms hanging]
+  sizes: a figure from about {fig_min_px} to {max_px} pixels tall; below about {hood_min_px} pixels the hood's band and the ribbed bands are one pixel and the drawstrings are dropped
+  styles: [realistic, stylised, pixel sprite]
+not_covered:
+  - side, back and three-quarter views; any pose but standing with the arms hanging (hands in the pocket, arms raised)
+  - raglan sleeves, which no source read describes; a hood with a lining in a second colour drawn as its own shape
+  - the hood seen from behind (its back seam and the triangle it shows when lowered)
+  - prints, logos and the knit's texture beyond the ribbing's short lines
+  - chibi bodies of the base sheet draw, but the hood and bands are not checked at those proportions
+
+values:
+  hood_rise_frac: {value: 0.35, basis: choice, why: "no source read states how much neck the lowered hood hides; one says the shoulders' round pushes it up; a third of the neck at the sides keeps the neck readable in front", is: share of the neck's height (chin to pit of the neck) that the hood's roll hides at the neck's sides}
+  hood_rise:      {from: (pit_y - 1) * hood_rise_frac, basis: derived, is: how far above the pit of the neck the hood's roll reaches beside the neck}
+  hood_band:      {value: 0.09, basis: choice, why: "no source read gives the edge's thickness; a doubled fleece edge with the drawstring's tunnel is about a finger wide", is: thickness of the hood's front edge (the band the drawstring runs in)}
+  hood_spread:    {value: 0.45, basis: choice, why: "one source bends the lowered hood along the shoulder and gives no width; just under half the way to the shoulder top leaves the shoulder seam free", is: "how far the lowered hood lies out on the shoulder, as a share of the way from the neck's side to the shoulder top"}
+  hood_hw:        {from: neck_hw + hood_spread * (shoulder_hw - neck_hw), basis: derived, is: half-width of the lowered hood's mass on the shoulders}
+  hood_sag:       {value: 0.04, basis: choice, why: "one source bends the lowered hood along the shoulder's curve and gives no number; its edge lies just over the front of the shoulder's slope", is: how far below the trapezius line the lowered hood's outer edge ends on the shoulder (canon heads)}
+  hood_hump:      {value: 0.5, basis: choice, why: "no source read gives it; the hump behind the neck is highest at the neck's side and falls in a convex line to the rim", is: "how far the hump's outline bulges above the straight line from the neck's side to the rim, as a share of the band's thickness"}
+  v_drop:         {value: 0.22, basis: choice, why: "two sources draw the opening's edges meeting at a point (a shallow V; a teardrop's point down) and give no depth; about a hand's width below the pit of the neck", is: "how far below the pit of the neck the hood's two edges meet (canon heads)"}
+  hood_v_y:       {from: pit_y + v_drop * body_scale, basis: derived, is: row where the hood's two edges meet in front}
+  eyelet_dx:      {value: 0.07, basis: choice, why: "one source puts the two eyelets just under the opening's point and gives no spacing", is: distance of each drawstring eyelet from the centre line}
+  string_frac:    {value: 0.5, basis: choice, why: one source draws the strings hanging and gives no length; halfway from the chest line to the navel, is: "where the drawstrings' tips hang, as a share of the way from the chest line down to the navel"}
+  string_tip_y:   {from: nipple_y + string_frac * (navel_y - nipple_y), basis: derived, is: row of the drawstrings' tips}
+  body_ease:      {value: 0.08, basis: choice, why: "sources call a sweatshirt fitted or very loose and give no amount; a regular fit stands a little off the torso", is: how far the hoodie's side stands outside the body's side (scaled by the body's limb factor)}
+  seam_drop:      {value: 0.08, basis: choice, why: no source read gives it; a sleeve's underarm seam sits a little below the body's armpit, is: how far below the body's armpit the sleeve's underarm seam lies (canon heads)}
+  shoulder_ease:  {value: 0.04, basis: choice, why: "one source runs the armhole seam from the shoulder top; the seam sits just outside it", is: how far outside the shoulder top the shoulder seam lies}
+  shoulder_drop:  {value: 0.04, basis: choice, why: one source starts the armhole seam at the shoulder top; just under it on the shoulder's round, is: how far below the shoulder row the shoulder seam lies (canon heads)}
+  hem_low:        {value: 0.1, basis: choice, why: "one source draws the hoodie to the waistline and its sweater a little below the navel; a hoodie's ribbed hem is set on the top of the thighs so it covers the trousers' waistband", is: how far below the hip row the hem's lower edge lies (canon heads)}
+  hem_y:          {from: hip_y + hem_low * body_scale, basis: derived, is: row of the hem's lower edge}
+  hem_band:       {value: 0.28, basis: choice, why: "two sources draw a hem band and give no height; a ribbed waistband is about a quarter of a head", is: height of the ribbed hem band (canon heads)}
+  band_top_y:     {from: hem_y - hem_band * body_scale, basis: derived, is: row of the hem band's top}
+  band_ease:      {value: 0.03, basis: choice, why: no source read gives it; ribbing hugs the hips more closely than the body above it, is: how far the hem band's side stands outside the hips (scaled by the limb factor)}
+  sleeve_ease:    {value: 0.08, basis: choice, why: no source read gives a sleeve's width, is: how far the sleeve stands outside the arm at the elbow (scaled by the limb factor)}
+  cuff_cover:     {value: 0.2, basis: choice, why: "one source draws the sleeves to the hand, another hides half the palm on a loose fit; the default cuff covers the wrist and the top of the hand", is: share of the hand's length the cuff reaches below the wrist}
+  cuff_end_y:     {from: wrist_y + cuff_cover * hand_drop, basis: derived, is: row of the cuff's lower edge}
+  cuff_band:      {value: 0.25, basis: choice, why: two sources draw a cuff band and give no height, is: height of the ribbed cuff as a share of the forearm (elbow to wrist)}
+  cuff_top_y:     {from: cuff_end_y - cuff_band * (wrist_y - elbow_y), basis: derived, is: row of the cuff's top}
+  cuff_ease:      {value: 0.05, basis: choice, why: no source read gives it; a ribbed cuff is snug on the wrist, is: how far the cuff stands outside the wrist (scaled by the limb factor)}
+  cuff_hw:        {from: wrist_hw + cuff_ease * limb_scale, basis: derived, is: half-width of the cuff}
+  blouse:         {value: 0.05, basis: choice, why: "no source read gives it; the sleeve gathers into the cuff and stands out over it", is: how far the sleeve stands outside the cuff just above it (scaled by the limb factor)}
+  pocket_off:     {value: 0.05, basis: choice, why: "two sources put the pocket in the middle or lower front and give no row; its top just under the navel", is: how far below the navel the pocket's top lies (canon heads)}
+  pocket_top_y:   {from: navel_y + pocket_off * body_scale, basis: derived, is: row of the pocket's top}
+  pocket_top_frac: {value: 0.45, basis: choice, why: "one source draws the pocket wider at the bottom than the top and gives no widths", is: half-width of the pocket's top as a share of the waist's half-width}
+  pocket_bot_frac: {value: 0.75, basis: choice, why: "one source draws the pocket wider at the bottom than the top and gives no widths", is: half-width of the pocket's bottom as a share of the hips' half-width}
+  fold_len:       {value: 0.14, basis: choice, why: "one source puts deep folds at the elbows; on a hanging arm the fold is short", is: length of the fold inside the elbow (canon heads)}
+  drape_in:       {value: 0.22, basis: choice, why: no source read places folds under the arm; they run in from the underarm toward the chest, is: how far in from the underarm seam the fold under the arm ends}
+  drape_down:     {value: 0.3, basis: choice, why: no source read places folds under the arm, is: how far below the underarm seam the fold under the arm ends (canon heads)}
+  hood_up_off:    {value: 0.12, basis: choice, why: "two sources draw the raised hood standing off the head and give no distance", is: how far the raised hood stands outside the skull at its top and sides}
+  open_frac:      {value: 0.9, basis: choice, why: "one source keeps the hood's inner edge off the face and gives no width", is: "half-width of the raised hood's opening at the head's middle, as a share of the head's half-width"}
+  open_top:       {value: 0.2, basis: choice, why: no source read gives it; the opening's top crosses the forehead above the brow, is: row of the raised hood opening's top below the crown}
+  fig_min_px:     {value: 32, basis: choice, why: the smallest figure the request names, is: smallest figure height in pixels the sheet is meant for}
+  hood_min_px:    {value: 40, basis: choice, why: "below this a head-tall unit is five pixels or less and the hood's band, the cuffs and the hem band fall to a pixel each", is: smallest figure in pixels on which the hood's parts are drawn as separate shapes}
+
+steps:
+  - do: "Mark where the hood's two edges meet in front, on the centre line just below the pit of the neck; run each edge up beside the neck to where it passes behind the neck's side, hiding the lower part of the neck there."
+    guides: [hood_edge]
+    landmarks: [hood_v, hood_neck]
+    sources: [s2, s3]
+  - do: "Draw the lowered hood as a thick roll lying on the shoulders: from the neck's side, where it stands highest, down over the hump behind the neck to its rim on the shoulder, then in along the band's outer edge to just under the meeting point; it is widest on the shoulders and narrows to the point in front."
+    guides: [hood_roll]
+    landmarks: [hood_crest, hood_rim, hood_low]
+    sources: [s1, s3]
+  - do: "Run the shoulder line from the hood's rim to the shoulder seam just outside the shoulder top; drop the armhole seam from there to the underarm seam just below the body's armpit (a set-in sleeve)."
+    guides: [shoulder_line, armhole]
+    landmarks: [shoulder_seam, underarm]
+    sources: [s2]
+  - do: "Hang the sleeve outside the arm: the outer line from the shoulder seam past the elbow to above the cuff, the inner line from the underarm seam to the same row, both standing out over the cuff where it gathers."
+    guides: [sleeve_out, sleeve_in, sleeve_gather]
+    landmarks: [sleeve_end_out, sleeve_end_in]
+    sources: [s2, s3]
+  - do: "Draw each cuff as a band from the cuff's top to its lower edge, covering the wrist and the top of the hand, narrower than the sleeve above it."
+    guides: [cuff]
+    landmarks: [cuff_top_out, cuff_top_in, cuff_end_out, cuff_end_in]
+    sources: [s2, s3]
+  - do: "Drop the body's sides straight from the underarm seams to the hem band's top, standing off the torso and the hips."
+    guides: [body_side, side_gather]
+    landmarks: [side_low, band_top]
+    sources: [s2, s3]
+  - do: "Draw the ribbed hem band across the top of the thighs, from one band corner to the other, a little narrower than the body above it; mark the ribbing on it and on the cuffs as short vertical lines."
+    guides: [hem_band_box]
+    landmarks: [hem_corner, hem_c]
+    sources: [s2, s3]
+  - do: "Draw the front pocket as one trapezoid wider at the bottom, its top just under the navel and its bottom on the hem band's top; its slanted sides are the openings for the hands."
+    guides: [pocket]
+    landmarks: [pocket_top, pocket_bot, pocket_top_c, pocket_bot_c]
+    sources: [s2, s3]
+  - do: "Hang the two drawstrings straight down from eyelets either side of the meeting point, to tips halfway between the chest line and the navel."
+    guides: [string]
+    landmarks: [eyelet, string_tip]
+    sources: [s3]
+  - do: "Put the folds a standing figure shows: a short fold inside each elbow, and a fold from each underarm seam in toward the chest."
+    guides: [elbow_fold, drape_fold]
+    landmarks: [elbow_fold_in, elbow_fold_up, drape_end]
+  - do: "Zipped variant: run the zip down the centre line from the meeting point to the hem's centre, splitting the pocket in two."
+    guides: [zip, pocket_split]
+    sources: [s1, s2]
+  - do: "Hood-up variant: the hood stands off the skull over the top and sides and falls to its rim on the shoulders; its opening frames the face, as wide as the face down to the chin's row and closing below the chin to the meeting point, kept off the face."
+    guides: [hood_up_outer, hood_up_opening]
+    landmarks: [hood_top, hood_temple, open_crest, open_side, open_jaw]
+    sources: [s1, s2]
+  - do: "Erase the guides; paint the hoodie over the body from these landmarks."
+    no_guide: nothing new is drawn
+
+landmarks:
+  hood_v:        {x: 0, y: hood_v_y, is: "where the hood's two front edges meet; the zip and the strings' eyelets are placed from it"}
+  hood_low:      {only: [default, zipped, oversized], x: 0, y: hood_v_y + hood_band, is: the lower edge of the hood's band under the meeting point}
+  hood_neck:     {only: [default, zipped, oversized], x: neck_hw, y: pit_y - hood_rise, mirror: true, is: where the hood's inner edge passes behind the neck's side; the neck shows above this row only}
+  hood_rim:      {x: hood_hw, y: pit_y + (shoulder_y - pit_y) * hood_spread + hood_sag * body_scale, mirror: true, is: the lowered hood's outer edge on the shoulder; the shoulder line starts here}
+  hood_crest:    {only: [default, zipped, oversized], x: (hood_neck.x + hood_rim.x) / 2, y: (hood_neck.y + hood_rim.y) / 2 - hood_hump * hood_band, mirror: true, is: "the hood's hump behind the neck, halfway from the neck's side down to the rim"}
+  shoulder_seam: {x: shoulder_hw + shoulder_ease * limb_scale, y: shoulder_y + shoulder_drop * body_scale, mirror: true, is: outer end of the shoulder seam; the armhole seam and the sleeve's outer line start here}
+  underarm:      {x: chest_hw + body_ease * limb_scale, y: armpit_y + seam_drop * body_scale, mirror: true, is: the sleeve's underarm seam; the body's side and the sleeve's inner line start here}
+  sleeve_end_out: {x: wrist.x + cuff_hw + blouse * limb_scale, y: cuff_top_y, mirror: true, is: the sleeve's outer line where it gathers into the cuff}
+  sleeve_end_in: {x: wrist.x - cuff_hw - blouse * limb_scale, y: cuff_top_y, mirror: true, is: the sleeve's inner line where it gathers into the cuff}
+  cuff_top_out:  {x: wrist.x + cuff_hw, y: cuff_top_y, mirror: true, is: outer top corner of the cuff}
+  cuff_top_in:   {x: wrist.x - cuff_hw, y: cuff_top_y, mirror: true, is: inner top corner of the cuff}
+  cuff_end_out:  {x: wrist.x + cuff_hw, y: cuff_end_y, mirror: true, is: outer lower corner of the cuff}
+  cuff_end_in:   {x: wrist.x - cuff_hw, y: cuff_end_y, mirror: true, is: inner lower corner of the cuff}
+  side_low:      {x: hips_hw + body_ease * limb_scale, y: band_top_y, mirror: true, is: the body's side where it gathers into the hem band}
+  band_top:      {x: hips_hw + band_ease * limb_scale, y: band_top_y, mirror: true, is: top corner of the hem band; the pocket's bottom sits on this row}
+  hem_corner:    {x: hips_hw + band_ease * limb_scale, y: hem_y, mirror: true, is: lower corner of the hem band}
+  hem_c:         {x: 0, y: hem_y, is: the hem's centre; the zip ends here}
+  pocket_top:    {x: waist_hw * pocket_top_frac, y: pocket_top_y, mirror: true, is: a top corner of the pocket}
+  pocket_bot:    {x: hips_hw * pocket_bot_frac, y: band_top_y, mirror: true, is: a lower corner of the pocket}
+  pocket_top_c:  {x: 0, y: pocket_top_y, is: the pocket's top on the centre line}
+  pocket_bot_c:  {x: 0, y: band_top_y, is: the pocket's bottom on the centre line}
+  eyelet:        {only: [default, zipped, oversized], x: eyelet_dx, y: hood_v_y + hood_band / 2, mirror: true, is: where a drawstring leaves the hood's band}
+  string_tip:    {only: [default, zipped, oversized], x: eyelet_dx, y: string_tip_y, mirror: true, is: the drawstring's tip}
+  elbow_fold_in: {x: elbow.x - elbow_hw - sleeve_ease * limb_scale, y: elbow_y, mirror: true, is: the sleeve's inner line at the elbow; the elbow's fold starts here}
+  elbow_fold_up: {x: elbow.x, y: elbow_y - fold_len * body_scale, mirror: true, is: inner end of the elbow's fold}
+  drape_end:     {x: chest_hw + body_ease * limb_scale - drape_in, y: armpit_y + (seam_drop + drape_down) * body_scale, mirror: true, is: lower end of the fold under the arm}
+  hood_top:      {x: 0, y: 0 - hood_up_off, only: [hood-up], is: top of the raised hood above the crown}
+  hood_temple:   {x: head_w / 2 + hood_up_off, y: 1 / 2, mirror: true, only: [hood-up], is: the raised hood's side at the head's middle}
+  open_crest:    {x: 0, y: open_top, only: [hood-up], is: top of the raised hood's opening on the forehead}
+  open_side:     {x: head_w / 2 * open_frac, y: 1 / 2, mirror: true, only: [hood-up], is: side of the raised hood's opening beside the face}
+  open_jaw:      {x: head_w / 2 * open_frac, y: 1, mirror: true, only: [hood-up], is: "side of the raised hood's opening on the chin's row; below it the edges close in to their meeting point"}
+
+guides:
+  - {id: hood_edge, curve: [hood_neck, [neck_hw, pit_y], hood_v], mirror: true, only: [default, zipped, oversized]}
+  - {id: hood_roll, curve: [hood_v, hood_neck, hood_crest, hood_rim, hood_low], closed: true, fill: lit, mirror: true, only: [default, zipped, oversized]}
+  - {id: shoulder_line, line: [hood_rim, shoulder_seam], mirror: true}
+  - {id: armhole, curve: [shoulder_seam, [shoulder_hw, (shoulder_y + armpit_y) / 2], underarm], mirror: true}
+  - {id: sleeve_out, curve: [shoulder_seam, [elbow.x + elbow_hw + sleeve_ease * limb_scale, elbow_y], sleeve_end_out], mirror: true}
+  - {id: sleeve_in, curve: [underarm, elbow_fold_in, sleeve_end_in], mirror: true}
+  - {id: sleeve_gather, poly: [sleeve_end_out, cuff_top_out, cuff_top_in, sleeve_end_in], mirror: true}
+  - {id: cuff, poly: [cuff_top_out, cuff_end_out, cuff_end_in, cuff_top_in], closed: true, fill: mid, mirror: true}
+  - {id: body_side, line: [underarm, side_low], mirror: true}
+  - {id: side_gather, line: [side_low, band_top], mirror: true}
+  - {id: hem_band_box, poly: [band_top_l, band_top_r, hem_corner_r, hem_corner_l], closed: true, fill: mid}
+  - {id: pocket, poly: [pocket_top_l, pocket_top_r, pocket_bot_r, pocket_bot_l], closed: true}
+  - {id: string, line: [eyelet, string_tip], mirror: true, only: [default, zipped, oversized]}
+  - {id: elbow_fold, line: [elbow_fold_in, elbow_fold_up], mirror: true}
+  - {id: drape_fold, line: [underarm, drape_end], mirror: true}
+  - {id: zip, line: [hood_v, hem_c], only: [zipped]}
+  - {id: pocket_split, line: [pocket_top_c, pocket_bot_c], only: [zipped]}
+  - {id: hood_up_outer, curve: [hood_rim_l, hood_temple_l, hood_top, hood_temple_r, hood_rim_r], only: [hood-up]}
+  - {id: hood_up_opening, curve: [hood_v, open_jaw_l, open_side_l, open_crest, open_side_r, open_jaw_r, hood_v], only: [hood-up]}
+
+shape_facts:
+  - fact: "The lowered hood is a thick roll round the base of the neck, widest on the shoulders and narrowing to a point on the centre line below the pit of the neck, where its two edges meet."
+    against: a crew-neck sweatshirt, whose neckline is a thin round band with no point and nothing on the shoulders
+    sources: [s2, s3]
+  - fact: "Beside the neck the roll rises above the shoulder line and hides the lower part of the neck's sides; the neck shows whole only above it."
+    against: a shirt collar or a hood drawn flat on the chest, below the shoulder line
+    sources: [s1]
+  - fact: "Ribbed bands close the sleeves and the hem: the cloth above each band stands out wider than the band, so the outline steps in at the cuff and at the hem."
+    against: a jacket or coat, whose sleeves and hem hang open and straight
+    sources: [s2, s3]
+  - fact: "One front pocket, a trapezoid wider at the bottom, sits on the hem band with its openings on its slanted sides."
+    against: a jacket's two patch or flap pockets at the hips
+    sources: [s2, s3]
+  - fact: "Two drawstrings hang straight down from either side of the hood's meeting point."
+    against: a zip pull or a necklace hanging from one point
+    sources: [s3]
+
+variants:
+  - name: zipped
+    changes: "A zip-up hoodie: the zip runs down the centre line from the hood's meeting point to the hem and splits the pocket in two; the edges meet higher, near the pit of the neck."
+    set:
+      v_drop: {value: 0.1, basis: choice, why: "three sources name or show a zipped front and give no measure; the zip's top meets the edges near the pit of the neck"}
+  - name: hood-up
+    changes: "The hood is raised over the head: it stands off the skull at the top and sides and falls to its rim on the shoulders; the opening frames the face down to the meeting point, and the drawstrings are hidden in this sketch."
+    set:
+      v_drop: {value: 0.05, basis: choice, why: "two sources draw the raised hood round the face and give no measure; raised, the edges are pulled up to the pit of the neck"}
+  - name: oversized
+    changes: "A loose, oversized hoodie: the shoulder seam drops down the upper arm, the body and sleeves stand further off, the sleeves hide half the hand and the hem reaches lower."
+    set:
+      body_ease:     {value: 0.2, basis: choice, why: "two sources name an oversized or very loose fit and give no amount"}
+      sleeve_ease:   {value: 0.16, basis: choice, why: "one source says the loose sleeves bulge at their sides and gives no amount"}
+      shoulder_ease: {value: 0.16, basis: choice, why: "one source drops the shoulder seam on a loose fit and gives no amount"}
+      shoulder_drop: {value: 0.25, basis: choice, why: "one source drops the shoulder seam on a loose fit and gives no amount"}
+      seam_drop:     {value: 0.3, basis: choice, why: a dropped shoulder brings the underarm seam lower; no source read gives it}
+      cuff_cover:    {value: 0.5, basis: choice, why: "one source says the loose fit's sleeves half hide the palms"}
+      hem_low:       {value: 0.35, basis: choice, why: no source read gives an oversized length; it reaches further down the thigh}
+
+light:
+  - "No source read places the light; as a choice: one light from an upper side. The top of the hood's roll is the lightest cloth; the roll casts a shadow on the chest under it and on the neck's sides."
+  - "Fleece is matte and thick: few, broad folds and few tones; the ribbed bands are a step darker than the cloth above them, which overhangs them, and are marked with short vertical lines."
+
+mistakes:
+  - The top of the raised hood drawn as a sharp point instead of rounded corners.
+  - The raised hood's inner edge drawn tight against the face.
+  - The lowered hood drawn as a flat collar on the chest, ignoring the shoulders' round that pushes it up beside the neck.
+  - Folds mirrored exactly on both sides of the figure.
+  - The sleeves and body drawn straight into the cuffs and hem, so the ribbed bands do not show as a step in the outline.
+
+disagreements:
+  - about: where the shoulder seam lies
+    readings:
+      - {reading: "the armhole seam runs from the shoulder top to the underarm", sources: [s2]}
+      - {reading: "on a loose, sporty fit the shoulder seam is dropped below the shoulder's top", sources: [s1]}
+    took: "the seam at the shoulder top for the default; the dropped seam for the variant oversized"
+    why: the readings are two kinds of the garment, a regular fit and a loose one, so each is kept as its own variant
+  - about: how long the sleeve is
+    readings:
+      - {reading: "to the hand", sources: [s2]}
+      - {reading: "loose sleeves half hide the palms", sources: [s1]}
+    took: "the cuff just over the wrist for the default; half the hand covered for the variant oversized"
+    why: the longer reading belongs to the loose fit only
+
+rules: [form/cloth-fold-strokes, palette/matte-cloth-three-tones]
+
+sources:
+  s1: a drawing app's tutorial on figures wearing hoodies, hood up and down
+  s2: a fashion-drawing reference chapter on sweaters and sweatshirts with a hoodie
+  s3: a beginner's step-by-step guide to drawing a hoodie
+  s4: an illustration community tutorial on clothes and their folds

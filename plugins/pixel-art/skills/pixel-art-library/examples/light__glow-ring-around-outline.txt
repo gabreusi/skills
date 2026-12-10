@@ -1,0 +1,38 @@
+EXAMPLE 16x15 px, 2 panels, one legend; letters rise with L (OKLab 0-100); rows, cols from 1; after panel 1, - = unchanged, rows end at their last change
+SHOWS: the last pass adds a 1-px gold ring (8) outside the outline and lifts the lit upper-left outline from 1 to 2; the inside is unchanged
+legend: 1 L23 dull crimson; 2 L39 dull magenta; 3 L48 magenta; 4 L61 crimson; 5 L74 teal; 6 L75 cyan; 7 L77 red; 8 L85 yellow; 9 L89 dull orange; a L94 dull yellow
+USE the pattern at your own size and palette, never these pixels.
+```
+STEP 8
+55555555511aaaaa
+555555511aa66666
+55555516a66666aa
+5555516666aaa6aa
+55551666aaaaa666
+5551666aaaaa6666
+555166aaaaa99999
+55166aaaaa444333
+55199aaaa7799744
+51974aaaa7997977
+51947aaa77997747
+5197777777774477
+5199777997777777
+5179997974777777
+5174479997777777
+STEP 9
+----8--8822
+------822
+-----82
+----82
+---82
+--82
+--82
+-82
+-82
+82
+82
+82
+82
+82
+82
+```

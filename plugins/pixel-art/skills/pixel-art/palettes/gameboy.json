@@ -1,0 +1,16 @@
+{
+ "name": "Game Boy DMG canonical gray",
+ "author": "hardware fact (4 shades)",
+ "source": "https://gbdev.io/pandocs/Palettes.html",
+ "license": "factual data",
+ "license_unverified": false,
+ "accessed": "2026-11-18",
+ "notes": "Canonical gray, not a measured LCD. Use gameboy-green for the green-screen look.",
+ "colors": [
+  "#000000",
+  "#555555",
+  "#aaaaaa",
+  "#ffffff"
+ ],
+ "research": "research/hardware-gameboy.md"
+}

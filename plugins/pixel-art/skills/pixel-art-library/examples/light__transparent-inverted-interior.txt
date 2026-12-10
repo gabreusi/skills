@@ -1,0 +1,26 @@
+EXAMPLE 20x20 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: upper left (facing the light): flat darks 5 and 6; lower right: a lighter crescent of a, b, d (rows 10-20) edged in mid blue 4, 5
+legend: 1 L16 blue; 2 L30 blue; 3 L32 blue; 4 L38 blue; 5 L40 blue; 6 L47 blue; 7 L53 blue; 8 L58 blue; 9 L64 cyan; a L66 blue; b L72 blue; c L81 blue; d L87 cyan; e L90 dull blue; f L97 gray
+USE the pattern at your own size and palette, never these pixels.
+```
+1555fc55555666747777
+1556ff77555666874677
+55555788555666887677
+56655555555666887667
+66655555555666887737
+66665555556666777737
+66666555566666777763
+66666666666667777782
+66666666666667777782
+666666666666777777a2
+77666666666777777aa2
+57766666677777777ab2
+3777777777777777aad2
+75777777777777779ad2
+73877777777777799bd2
+774ba777777778999e45
+7724baaaaaa89999ff46
+77724caaaaaa999ffa69
+777524cdbaaaacffaaeb
+77775515dddddd646ffb
+```

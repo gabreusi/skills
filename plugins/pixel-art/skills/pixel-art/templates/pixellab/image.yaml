@@ -1,0 +1,43 @@
+# PixelLab prompt template: free images (a scene, a background, a portrait, a one-off item).
+# Subject first, then setting for scenes; the pixen enhancer scales detail to the canvas (O7).
+family: image
+version: 1
+status: untested
+
+fields:
+  subject:  {required: true, max_words: 8, help: "the main thing seen: 'frozen lake at dusk'"}
+  elements: {max_words: 18, help: "the other things that must be seen: 'a lone fisher, dark pines, cracked ice'"}
+  light:    {max_words: 10, help: "light and mood: 'low orange sun, long blue shadows'"}
+description_order: [subject, elements, light]
+
+tools:
+  create_image_pixen:
+    texts: {description: [subject, elements, light]}
+    params:
+      width:  {from: width, type: int, min: 16, max: 768, multiple: 4, required: true}
+      height: {from: height, type: int, min: 16, max: 768, multiple: 4, required: true}
+      view: {from: view, enum: [side, low top-down, high top-down]}
+      direction: {from: direction, enum: [north, north-east, east, south-east, south, south-west, west, north-west]}
+      outline: {from: outline, enum: [single color black outline, single color outline, selective outline, lineless]}
+      detail: {from: detail, enum: [low detail, medium detail, highly detailed]}
+      no_background: {from: no_background, type: bool, default: false}
+      seed: {from: seed, type: int, min: 0}
+  create_image_pixflux:
+    texts: {description: [subject, elements, light]}
+    params:
+      width:  {from: width, type: int, min: 16, max: 400}
+      height: {from: height, type: int, min: 16, max: 400}
+      view: {from: view, enum: [side, low top-down, high top-down]}
+      direction: {from: direction, enum: [north, north-east, east, south-east, south, south-west, west, north-west]}
+      outline: {from: outline, enum: [single color black outline, single color outline, selective outline, lineless]}
+      shading: {from: shading, enum: [flat shading, basic shading, medium shading, detailed shading, highly detailed shading]}
+      detail: {from: detail, enum: [low detail, medium detail, highly detailed]}
+      text_guidance_scale: {from: guidance, type: float, min: 1.0, max: 20.0}
+      init_image_url: {from: init_url, type: str}
+      init_image_strength: {from: init_strength, type: int, min: 1, max: 999}
+      color_image_url: {from: color_image_url, type: str}
+      no_background: {from: no_background, type: bool}
+      seed: {from: seed, type: int, min: 0}
+rules:
+  - {tool: create_image_pixen, area_max: 262144, square_below: 32, transparent_area_max: 65536}
+  - {tool: create_image_pixflux, area_min: 1024}

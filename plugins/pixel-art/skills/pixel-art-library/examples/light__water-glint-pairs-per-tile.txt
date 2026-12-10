@@ -1,0 +1,16 @@
+EXAMPLE 24x10 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: row 2: the far edge as a 1-px pale line 7; below, single glints of a 1-2 px pale core 7 with one cyan 6 each side (row 7 cols 7-10, row 9 cols 13-15)
+legend: 1 L32 dull magenta; 2 L45 gray; 3 L58 blue; 4 L62 blue; 5 L70 blue; 6 L79 cyan; 7 L89 dull blue
+USE the pattern at your own size and palette, never these pixels.
+```
+211212222222222222222222
+267777777777777777777777
+255333333355333355533333
+253333333335555665333333
+255333333355553335533333
+235533335553333333553333
+233556776553333333355677
+255333333555333335533333
+253333333355676655333333
+255443344445544445544334
+```

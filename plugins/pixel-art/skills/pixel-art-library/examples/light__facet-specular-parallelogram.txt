@@ -1,0 +1,24 @@
+EXAMPLE 14x8 px, 2 panels, one legend; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: STEP 6 sets one flat white block e on the lit face d (rows 3-6, cols 3-9), its ends slanting with the facet edges; other letter changes are JPEG noise
+legend: 1 L10 dull green; 2 L18 dull green; 3 L19 dull brown; 4 L25 red; 5 L30 red; 6 L35 red; 7 L39 red; 8 L56 violet; 9 L59 magenta; a L62 dull blue; b L63 red; c L72 red; d L82 orange; e L99 gray
+USE the pattern at your own size and palette, never these pixels.
+```
+STEP 5
+bdcccddccd1999
+bdddcccddd1999
+5ddddddccdb199
+6bdddddddb6199
+6bddddddd76199
+7bddddddd67299
+6d3446ddd75b18
+bd444545d7bb19
+STEP 6
+bdccceeccd7999
+bdddcbcddd7999
+6deeeedccdb599
+7beeeeeedb7599
+7beeeeeee77499
+6bdeeeeee574a9
+6d4547ddd66b49
+bd544447d7bb49
+```

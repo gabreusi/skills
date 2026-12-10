@@ -1,0 +1,32 @@
+# PixelLab utility calls that cost generations but take no description. They still go through the
+# filler so the call log names a template for every billed call.
+family: utility
+version: 1
+status: n/a (no text)
+
+fields: {}
+description_order: []
+
+tools:
+  reduce_colors:              # 0.1 generations; frames sent together share one palette (O10)
+    params:
+      image_urls: {from: image_urls, type: list}
+      images_base64: {from: images_base64, type: list}
+      num_colors: {from: num_colors, type: int, min: 2, max: 256}
+      palette_image_url: {from: palette_image_url, type: str}
+      dithering: {from: dithering, enum: [none, 2x2, 4x4, 8x8], default: none}
+  correct_pixelart:           # 0.1 generations; strength 0.1 tidies strays and edges
+    params:
+      image_urls: {from: image_urls, type: list}
+      images_base64: {from: images_base64, type: list}
+      strength: {from: strength, type: float, min: 0.0, max: 1.0, default: 0.1}
+  remove_background:
+    params:
+      image_url: {from: image_url, type: str}
+      image_base64: {from: image_base64, type: str}
+      background_removal_task: {from: removal, enum: [remove_simple_background, remove_complex_background], default: remove_simple_background}
+rules:
+  - {tool: reduce_colors, one_of: [image_urls, images_base64]}
+  - {tool: reduce_colors, one_of_max: [num_colors, palette_image_url]}
+  - {tool: correct_pixelart, one_of: [image_urls, images_base64]}
+  - {tool: remove_background, one_of: [image_url, image_base64]}

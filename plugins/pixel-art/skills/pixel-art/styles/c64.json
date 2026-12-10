@@ -1,0 +1,57 @@
+{
+ "id": "c64",
+ "name": "Commodore 64 (multicolor)",
+ "resolution": [
+  160,
+  200
+ ],
+ "palette": "c64-pepto",
+ "pixel_aspect": {
+  "value": [
+   2,
+   1
+  ],
+  "unverified": true,
+  "note": "logical multicolor pixel is 2 hires samples wide"
+ },
+ "background": "#202830",
+ "typical_sizes": {
+  "sprite": [
+   12,
+   21
+  ]
+ },
+ "look": "Wide multicolor pixels, muted earthy palette, 3 colors + transparent per sprite (2 shared).",
+ "common_mistakes": [
+  "drawing at hires width in multicolor mode"
+ ],
+ "modes": {
+  "strict": {
+   "supported": false,
+   "reason": "strict limits not modelled in this version; use inspired"
+  },
+  "inspired": {
+   "color_budget": 8
+  }
+ },
+ "allow_partial_alpha": false,
+ "research": "research/hardware-c64.md",
+ "sources": [
+  205,
+  206,
+  207,
+  208
+ ],
+ "rule_ids": [
+  "HW-C64-01",
+  "HW-C64-02",
+  "HW-C64-03",
+  "HW-C64-04",
+  "HW-C64-05"
+ ],
+ "unverified": [
+  "physical pixel aspect",
+  "physical RGB transfer (palette is the colodore model, values verified)",
+  "Colodore redistribution license"
+ ]
+}

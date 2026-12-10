@@ -1,0 +1,19 @@
+EXAMPLE 16x13 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: a 1-px near-white contour m (L94) runs round the runner's arm and back (cols 2-6) on the mid-grey ground i (L75); inside it, parts meet by colour only
+legend: 1 L19 gray; 2 L26 dull crimson; 3 L28 dull blue; 4 L33 dull red; 5 L37 dull teal; 6 L39 dull brown; 7 L44 dull teal; 8 L48 red; 9 L53 dull teal; a L54 red; b L58 red; c L62 orange; d L63 cyan; e L63 red; f L64 green; g L67 gray; h L69 dull yellow; i L75 gray; j L75 cyan; k L90 teal; m L94 gray
+USE the pattern at your own size and palette, never these pixels.
+```
+iiiiiiikjjjjjjdd
+iimmiimjjjj8eejj
+im22mim6688aebjj
+im122mm4688cccjc
+iim1234ddccccccc
+iiim224ddgchhhhh
+iiim644jddchhhhh
+iim4444d3dchhhhh
+iim44jj73346455m
+iiiimj7992444463
+iiiiim9997546443
+iiiimm9997775442
+iiimffmhg5577542
+```

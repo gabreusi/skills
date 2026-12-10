@@ -1,0 +1,36 @@
+EXAMPLE 6x9 px, 3 panels, one legend; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: the knee's front column (col 4) gains leg pixels (letter 2) one frame early: none in FRAME 4, rows 6-7 in FRAME 5, rows 6-8 on the key, FRAME 6
+legend: 1 L23 gray (background); 2 L32 dull crimson
+USE the pattern at your own size and palette, never these pixels.
+```
+FRAME 4 (100 ms)
+221111
+221111
+222111
+222111
+222111
+222111
+222111
+222111
+222111
+FRAME 5 (100 ms)
+221111
+221111
+222111
+222111
+222111
+222211
+222211
+222111
+222111
+FRAME 6 (67 ms)
+221111
+221111
+222111
+222111
+222111
+222211
+222211
+222211
+222111
+```

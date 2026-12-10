@@ -1,0 +1,30 @@
+# Phase 4 example: 47-piece blob autotile (ALG-13) of a raised grass patch, top-down view.
+# Every tile is rendered inside its 3x3 neighbourhood with the shared scene light, then the
+# validator re-reads the atlas PNG and proves each tile equals a global render (VAL-11).
+name: tileset-grass
+style: snes
+mode: inspired
+kind: tileset
+canvas: [16, 16]            # tile size
+palette: snes-db32
+view: top-down
+light: {file: scene-light.yaml}
+outline: selout
+dither: none
+background: '#8a6f30'       # dirt ground the grass sits on
+tiles:
+  scheme: blob47
+  material: grass
+  edge_material: grass_edge
+  edge_width: 2
+  height: 3
+  texture: {seed: 11, density: 0.05, amplitude: 1.6}
+  variants: 2
+  columns: 8
+  demo: {size: [14, 9], seed: 4, fill: 0.62}
+materials:
+  grass: {ramp: [12, 11, 10, 9]}
+  grass_edge: {ramp: [14, 12, 10, 9], bias: -0.05}
+notes: >
+  Original terrain. Upper-left lips catch the light, lower-right lips fall into shadow, because
+  the bevel heights are lit by the same scene-light.yaml as the sprites (LIT-01).

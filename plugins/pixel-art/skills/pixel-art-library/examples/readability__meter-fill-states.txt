@@ -1,0 +1,17 @@
+EXAMPLE 28x11 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: the full part ends at col 8: fill bands b (row 6) and 6 (row 7), then a 1-px front column with a white top f; the empty part to the right is the same hue's dark step 3, 2, unlit
+legend: 1 L5 gray; 2 L17 red; 3 L27 red; 4 L31 brown; 5 L33 red; 6 L41 red; 7 L44 brown; 8 L46 gray (background); 9 L49 gray; a L59 red; b L62 red; c L63 orange; d L74 red; e L84 orange; f L100 gray
+USE the pattern at your own size and palette, never these pixels.
+```
+8888888888888888888888888888
+8888888888888888888888888888
+2222222222222222222222222988
+ccceeeeeeeeeeeeffeffffec7189
+222222211111111111111122c188
+bbbbbddf3333333333333332c188
+6666666a22222222222222217188
+1111111111111111111111117199
+5555555444444444444777774188
+1111111111111111111111111888
+8888888988888888888888888888
+```

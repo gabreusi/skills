@@ -1,0 +1,20 @@
+EXAMPLE 14x13 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: the cream crest 5 runs unbroken down the ridge between the shaded slip face (2, 3; left) and the lit face (4; right): 2 px wide at the top (rows 1-4), 1 px from row 5 to its tip at row 11, col 8
+legend: 1 L33 dull cyan; 2 L57 brown; 3 L61 red; 4 L77 orange (background); 5 L88 dull yellow
+USE the pattern at your own size and palette, never these pixels.
+```
+FRAME 7
+11112224554444
+11132222455444
+11133222355444
+11133222255444
+11332222245444
+11332222245444
+13332222354444
+13332222454444
+33322223544444
+33222224544444
+32222245444444
+22222444444444
+22234444444444
+```

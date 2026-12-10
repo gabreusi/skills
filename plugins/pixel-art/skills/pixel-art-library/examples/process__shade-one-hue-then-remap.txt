@@ -1,0 +1,32 @@
+EXAMPLE 12x12 px, 2 panels, one legend; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: STEP 7 keeps every cluster of STEP 6 and swaps each grey for a tint of about the same L: 4 (L50) becomes violet 3 (L48), 8 (L64) blue 7 (L63), 1 becomes 2
+legend: 1 L35 gray; 2 L38 dull violet; 3 L48 dull violet; 4 L50 gray; 5 L55 dull blue; 6 L56 gray; 7 L63 dull blue; 8 L64 gray; 9 L72 gray; a L76 gray
+USE the pattern at your own size and palette, never these pixels.
+```
+STEP 6
+146664aaaaaa
+166644aaaaaa
+666644aaaaaa
+666444aaaaaa
+6664449aaaaa
+6664446aaaaa
+8664444aaaaa
+86644446aaaa
+866444448aaa
+8666444448aa
+86664444448a
+886664444448
+STEP 7
+236653aaaaaa
+266633aaaaaa
+366633aaaaaa
+666333aaaaaa
+666333aaaaaa
+5663335aaaaa
+7663333aaaaa
+76633336aaaa
+766333337aaa
+7666333337aa
+75663333337a
+776653333337
+```

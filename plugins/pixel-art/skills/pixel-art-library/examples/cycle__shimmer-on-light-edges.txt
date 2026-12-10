@@ -1,0 +1,26 @@
+EXAMPLE 21x9 px, 2 panels, one legend; letters rise with L (OKLab 0-100); rows, cols from 1; after panel 1, - = unchanged, rows end at their last change
+SHOWS: FRAME 3 changes 7 of 189 pixels: blade tips (rows 1-2, cols 16-20) and a light edge (rows 8-9, cols 8-10)
+legend: 1 L16 gray; 2 L21 gray; 3 L30 dull brown; 4 L35 dull brown; 5 L42 red; 6 L44 dull brown; 7 L46 red; 8 L48 brown; 9 L49 crimson; a L54 brown; b L57 brown; c L64 orange; d L65 orange; e L68 orange; f L73 orange; g L75 orange; h L84 orange
+USE the pattern at your own size and palette, never these pixels.
+```
+FRAME 0 (80 ms)
+888888444444gha411123
+aaaaa8844444hhaa4aa33
+aaaaa8844444hgaa4aaaa
+999888844444ee44446aa
+997775534444ee3eegg44
+777775533333ee8bbbeeg
+777755533333ee8bbbbbb
+7c7c5a53fc33fe8dddbbb
+7ccccaa5fh33fe8eddddd
+FRAME 3 (80 ms)
+---------------333-1
+-------------------a
+-
+-
+-
+-
+-
+---------3
+-------c
+```

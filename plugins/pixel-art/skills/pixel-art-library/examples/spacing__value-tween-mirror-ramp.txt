@@ -1,0 +1,50 @@
+EXAMPLE 12x10 px, 4 panels, one legend; letters rise with L (OKLab 0-100); rows, cols from 1; after panel 1, - = unchanged, rows end at their last change
+SHOWS: the highlight pair at row 3, cols 4-5 fades 7, 7, 6, 5 while the pixel below it (row 4, col 4) rises 5, 6, 7: one ramp step per frame, mirrored, using only letters already in the sprite
+legend: 1 L17 gray; 2 L21 dull violet (background); 3 L30 dull teal; 4 L51 teal; 5 L71 green; 6 L81 green; 7 L90 green
+USE the pattern at your own size and palette, never these pixels.
+```
+FRAME 1
+222222222222
+222555555222
+256776555552
+557555555555
+555155551555
+555155551554
+455555555544
+445555555443
+244444444432
+222222222222
+FRAME 2
+-
+-
+-
+---6
+-
+-
+-
+-
+-
+-
+FRAME 3
+-
+-
+---66
+---7
+-
+-
+-
+-
+-
+-
+FRAME 4
+-
+-
+---55
+-
+-
+-
+-
+-
+-
+-
+```

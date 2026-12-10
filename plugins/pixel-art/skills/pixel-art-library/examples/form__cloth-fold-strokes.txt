@@ -1,0 +1,19 @@
+EXAMPLE 14x13 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: one dark fold curve 1 on flat pastel cloth 2, running from the pull at upper right down to the left in steadily lengthening steps
+legend: 1 L28 dull violet; 2 L43 dull crimson (background); 3 L71 dull cyan
+USE the pattern at your own size and palette, never these pixels.
+```
+22222222211333
+22222222221133
+22222222111133
+22222211112213
+22222111222223
+22221122222223
+22211222222223
+22112222222223
+22122222222223
+21122222222223
+21222222222223
+21222222222223
+22222222222233
+```

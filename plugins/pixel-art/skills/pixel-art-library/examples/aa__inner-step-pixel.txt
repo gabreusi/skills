@@ -1,0 +1,36 @@
+EXAMPLE 16x14 px, 2 panels, one legend; letters rise with L (OKLab 0-100); rows, cols from 1; after panel 1, - = unchanged, rows end at their last change
+SHOWS: STEP 3 sets one mid pixel 4 (L48) inside the inner end of each stair run on the lit upper left (row 3 cols 4 and 15, row 5 col 2), none toward the background
+legend: 1 L22 dull crimson; 2 L23 dull magenta; 3 L47 teal; 4 L48 magenta; 5 L59 green; 6 L61 crimson; 7 L75 cyan
+USE the pattern at your own size and palette, never these pixels.
+```
+STEP 2
+5555551111111144
+5555114444444111
+5511666666666611
+1166666666666666
+1666666666666666
+1666666666666666
+1666666666666666
+1666666666666666
+1666666666666666
+1666666666666666
+1666666666666666
+1666666666666666
+7166666666666666
+7166666666666666
+STEP 3
+-----322222222
+---322-------222
+-3224---------42
+224
+24
+2
+2
+2
+2
+2
+2
+24
+-2
+-2
+```

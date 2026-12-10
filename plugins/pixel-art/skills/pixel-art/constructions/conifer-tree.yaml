@@ -1,0 +1,230 @@
+# Construction sheet (format: templates/construction-sheet.yaml; checker: scripts/construction.py check).
+sheet: 1
+subject: conifer-tree
+title: Conifer tree, side view, from one straight trunk to tiers in a cone
+area: landscape
+aliases: [conifer, coniferous tree, evergreen, evergreen tree, spruce, fir, fir tree, pine, pine tree, christmas tree, fir-tree, pine-tree, spruce tree, hemlock, douglas fir, needle tree, conical tree, young conifer, sapling]
+default: a mature spruce or fir with a pointed, tiered crown that comes down almost to the ground
+covers:
+  views: [side, the side view used in landscapes and in side-view and top-down games]
+  sizes: trees from about {min_h_px} to {max_h_px} pixels tall (ground to apex)
+  styles: [realistic, stylised game art]
+not_covered:
+  - single needles and bark texture; the sheet stops at the frond tip and the pine's tuft, and how pixels fill them is the piece's decision (the rules below)
+  - a tree seen from above, isometric trees, snow on the tiers, a dead or broken top
+  - columnar conifers (cypress, juniper) and larches without needles
+  - an old pine's flat umbrella crown, and pines with more clumps than the five the pine variant places
+  - a stand of trees overlapping each other, and the shadow a tree casts on the ground (no source read gives one)
+
+unit: {name: H, is: "the tree's whole height, from the ground line at the trunk's base to the apex"}
+frame: {origin: "the middle of the trunk's base on the ground line", y: up}
+
+values:
+  min_h_px:   {value: 32, basis: choice, why: "the range the request names; below it the tiers are one or two rows apart", is: smallest tree height in pixels the sheet is meant for}
+  max_h_px:   {value: 128, basis: choice, why: the range the request names, is: largest tree height in pixels the sheet is meant for}
+  trunk_hw:   {value: 0.025, basis: choice, why: "four sources call the conifer's trunk long and thin, thinner than a broadleaf's, and give no number; a twentieth of the height is one to three pixels across the range", is: half-width of the trunk at the ground}
+  crown_low:  {value: 0.08, basis: choice, sources: [s5], why: "one source draws only a short stub of trunk under a fir's lowest branches; no source gives a number", is: height of the lowest tier's tips (the pine's lowest clump) above the ground}
+  base_hw:    {value: 0.22, basis: choice, why: "sources draw a tall triangle and give no width; this makes the crown a little under half as wide as it is tall", is: half-width of the crown at its lowest tier}
+  tier_gap:   {value: 0.2, basis: choice, why: "two sources draw tiers and neither counts or spaces them; the sheet draws five tiers, so a fifth of the crown's height each, at least five pixels apart at the smallest size", is: "height from one tier's tips to the next, as a share of the crown's height"}
+  step:       {from: (1 - crown_low) * tier_gap, basis: derived, is: height from one tier's tips to the next}
+  tier_over:  {value: 1.5, basis: choice, why: "sources draw tiers that overlap, each tucked under the one above; no number", is: "height of a tier's upper surface above its tips, in steps"}
+  taper:      {value: 1, basis: choice, why: "two sources say the branches shorten steadily toward the top; a straight-sided cone that closes at the apex", is: "how fast the tiers shorten upward; one closes the cone at the apex, less keeps the top wide"}
+  bough_rise: {value: 0.1, basis: choice, why: "sources say the lowest branches are level or curve gently up and the upper ones rise to a sharp top; no angle is given", is: "how much higher each bough's end stands above its root than the bough below, in steps"}
+  row1:       {from: crown_low, basis: derived, is: row of the lowest tier's tips}
+  row2:       {from: row1 + step, basis: derived, is: row of the second tier's tips}
+  row3:       {from: row2 + step, basis: derived, is: row of the third tier's tips}
+  row4:       {from: row3 + step, basis: derived, is: row of the fourth tier's tips}
+  row5:       {from: row4 + step, basis: derived, is: row of the top tier's tips}
+  w1:         {from: base_hw, basis: derived, is: half-spread of the lowest tier}
+  w2:         {from: base_hw * (1 - taper * tier_gap), basis: derived, is: half-spread of the second tier}
+  w3:         {from: base_hw * (1 - taper * (tier_gap + tier_gap)), basis: derived, is: half-spread of the third tier}
+  w4:         {from: base_hw * (1 - taper * (tier_gap + tier_gap + tier_gap)), basis: derived, is: half-spread of the fourth tier}
+  w5:         {from: base_hw * (1 - taper * (tier_gap + tier_gap + tier_gap + tier_gap)), basis: derived, is: half-spread of the top tier}
+  rise:       {from: bough_rise * step, basis: derived, is: extra rise of each bough's end over its root compared with the bough below}
+  under_d:    {value: 0.3, basis: choice, why: "two sources put the darkest tone under each branch and where tiers overlap; no source gives its depth", is: "depth of the dark band under each tier's bough, in steps"}
+  clump_rx:   {value: 0.09, basis: choice, why: "one source says pine clumps are narrower than a broadleaf's and ragged; no size given. Used by the pine variant only", is: half-width of a pine clump}
+  clump_ry:   {value: 0.045, basis: choice, why: "no source read sizes a pine clump; flat pads half as tall as wide. Used by the pine variant only", is: half-height of a pine clump}
+  cap_d:      {value: 0.3, basis: choice, why: "one source lights the tops of the branches; no source sizes the tones", is: "how far the middle tone on a pine clump's top starts from the shadow-side end, as a share of the clump's half-width"}
+  cap_s:      {value: 0.7, basis: choice, why: "no source read sizes the tones; the rest of the clump stays dark, as one source draws pines all but dark", is: "how far down from its tips the middle tone on a pine clump's top reaches, as a share of the clump's half-height"}
+  frond_d:    {value: 0.3, basis: choice, why: "three sources draw a tier's edge as ragged, with rounded tips and small offshoots, and give no depth; about two to seven pixels across the sheet's range", is: "how far a frond tip hangs below its bough line, in steps"}
+  foliage_tones: {value: 3, basis: choice, why: "the sources on conifers name light tops, shadowed undersides and darkest overlaps but do not count tones; three as for the broadleaf foliage", is: "tones of the foliage: dark, middle, light"}
+
+steps:
+  - do: "Block in the whole tree: the ground line, the axis and the crown's envelope, a tall triangle from the apex at the top to the lowest tier's tips at {crown_low}, {base_hw} either side of the axis. A pine's crown is blocked in as one mass held high on the trunk."
+    guides: [ground, axis, env_upper, env_side, pine_env]
+    landmarks: [base, apex, env_top, env_base]
+    sources: [s1, s5, s8]
+  - do: "Draw one straight trunk from the ground to the apex, {trunk_hw} either side at the ground and closing to a point at the top; only the stretch below the lowest tier shows."
+    guides: [trunk_side]
+    landmarks: [trunk_foot]
+    sources: [s1, s2, s6, s8]
+  - do: "Draw the boughs, five rows {tier_gap} of the crown's height apart, from roots on the trunk out to the envelope. The lowest bough is level; each higher one rises a little more, so the top ones meet the axis in a sharp V. A pine has single boughs that leave the trunk on alternate sides and angle upward."
+    guides: [bough1, bough2, bough3, bough4, bough5, p_bough1, p_bough2, p_bough3, p_bough4]
+    landmarks: [root1, root2, root3, root4, root5, tip1, tip2, tip3, tip4, tip5]
+    sources: [s2, s5]
+  - do: "Draw each tier's upper surface from its top on the trunk, {tier_over} steps above its tips, down to the tips, working from the top down; each tier tucks under the one above, which hides its root, and the top tier rises to the apex. Each tier is shorter than the one below. A pine instead carries a flat, ragged pad at the end of each bough and one on the leader's top, with sky between them: a flat underside, a row of uneven tufts on top, never an ellipse."
+    guides: [tier1, tier2, tier3, tier4, tier5, clump1, clump2, clump3, clump4, clump5]
+    landmarks: [top1, top2, top3, top4, c1, c2, c3, c4, c5]
+    sources: [s1, s2, s5, s8, s9]
+  - do: "Tone the whole cone first for a light from above and to one side (here the upper right): its half away from the light darker, its half toward the light lighter, its base darkest. Then each tier: its upper surface takes the tone of its half, and each tier casts a shadow band onto the top of the tier below, {under_d} steps deep under its tips, the darkest where tiers overlap. A pine's clumps stay dark with a middle tone only on their tufts' tops, from {cap_d} along the clump toward the light."
+    guides: [under1, tier1_l, tier1_r, under2, tier2_l, tier2_r, under3, tier3_l, tier3_r, under4, tier4_l, tier4_r, under5, tier5_l, tier5_r, clump1_dark, clump1_cap, clump2_dark, clump2_cap, clump3_dark, clump3_cap, clump4_dark, clump4_cap, clump5_dark, clump5_cap]
+    sources: [s1, s2, s5, s9]
+  - do: "Break each tier's lower edge into frond tips: the bough line from tip to trunk becomes a run of pointed tips hanging {frond_d} steps below it with notches on the line between them, so the tier's edge is a saw of boughs, not one straight line; a few tips are left short or long and a small gap of sky may show between tiers near the tips."
+    guides: [edge1, edge2, edge3, edge4, edge5]
+    sources: [s1, s5]
+  - do: "Draw the final outline over the frond tips and erase the guides: the cone's sides are the run of tier tips and their hanging fronds, the tips rounded and of uneven length; the envelope's straight lines and the tiers' straight edges are construction and never the final outline."
+    no_guide: nothing new is drawn; the outline is redrawn over the tiers
+
+landmarks:
+  base:       {x: 0, y: 0, is: middle of the trunk's base on the ground line}
+  trunk_foot: {x: trunk_hw, y: 0, mirror: true, is: the trunk's edge at the ground}
+  apex:       {x: 0, y: 1, is: the top of the leader and of the tree}
+  env_base:   {x: w1, y: row1, mirror: true, only: [default, young], is: the crown's widest point at the lowest tier}
+  env_top:    {x: w5, y: row5, mirror: true, only: [default, young], is: the top tier's tip on the envelope}
+  root1:      {x: 0, y: row1, is: where the lowest bough leaves the trunk}
+  root2:      {x: 0, y: row2 - rise, is: where the second bough leaves the trunk}
+  root3:      {x: 0, y: row3 - rise - rise, is: where the third bough leaves the trunk}
+  root4:      {x: 0, y: row4 - rise - rise - rise, is: where the fourth bough leaves the trunk}
+  root5:      {x: 0, y: row5 - rise - rise - rise - rise, only: [default, young], is: where the top bough leaves the trunk}
+  tip1:       {x: w1, y: row1, mirror: true, only: [default, young], is: a tip of the lowest tier}
+  tip2:       {x: w2, y: row2, mirror: true, only: [default, young], is: a tip of the second tier}
+  tip3:       {x: w3, y: row3, mirror: true, only: [default, young], is: a tip of the third tier}
+  tip4:       {x: w4, y: row4, mirror: true, only: [default, young], is: a tip of the fourth tier}
+  tip5:       {x: w5, y: row5, mirror: true, only: [default, young], is: a tip of the top tier}
+  top1:       {x: 0, y: row1 + tier_over * step, only: [default, young], is: where the lowest tier's upper surface meets the trunk}
+  top2:       {x: 0, y: row2 + tier_over * step, only: [default, young], is: where the second tier's upper surface meets the trunk}
+  top3:       {x: 0, y: row3 + tier_over * step, only: [default, young], is: where the third tier's upper surface meets the trunk}
+  top4:       {x: 0, y: row4 + tier_over * step, only: [default, young], is: where the fourth tier's upper surface meets the trunk}
+  c1:         {x: w1 - clump_rx, y: row1 + clump_ry, only: [pine], is: "centre of the pine's lowest clump, on the right"}
+  c2:         {x: clump_rx - w2, y: row2 + clump_ry, only: [pine], is: "centre of the pine's second clump, on the left"}
+  c3:         {x: w3 - clump_rx, y: row3 + clump_ry, only: [pine], is: "centre of the pine's third clump, on the right"}
+  c4:         {x: clump_rx - w4, y: row4 + clump_ry, only: [pine], is: "centre of the pine's fourth clump, on the left"}
+  c5:         {x: 0, y: 1 - clump_ry, only: [pine], is: centre of the pine's top clump on the leader}
+
+guides:
+  - {id: ground, hline: 0, span: [0 - base_hw, base_hw], label: ground}
+  - {id: axis, line: [base, apex]}
+  - {id: env_upper, line: [apex, env_top], mirror: true, only: [default, young]}
+  - {id: env_side, line: [env_top, env_base], mirror: true, only: [default, young]}
+  - {id: pine_env, ellipse: [[0, (crown_low + 1) / 2], base_hw, (1 - crown_low) / 2], only: [pine]}
+  - {id: trunk_side, line: [trunk_foot, apex], mirror: true}
+  - {id: bough1, poly: [tip1_l, root1, tip1_r], only: [default, young]}
+  - {id: bough2, poly: [tip2_l, root2, tip2_r], only: [default, young]}
+  - {id: bough3, poly: [tip3_l, root3, tip3_r], only: [default, young]}
+  - {id: bough4, poly: [tip4_l, root4, tip4_r], only: [default, young]}
+  - {id: bough5, poly: [tip5_l, root5, tip5_r], only: [default, young]}
+  - {id: p_bough1, line: [root1, c1], only: [pine]}
+  - {id: p_bough2, line: [root2, c2], only: [pine]}
+  - {id: p_bough3, line: [root3, c3], only: [pine]}
+  - {id: p_bough4, line: [root4, c4], only: [pine]}
+  - {id: tier1, poly: [tip1_l, top1, tip1_r], only: [default, young]}
+  - {id: tier2, poly: [tip2_l, top2, tip2_r], only: [default, young]}
+  - {id: tier3, poly: [tip3_l, top3, tip3_r], only: [default, young]}
+  - {id: tier4, poly: [tip4_l, top4, tip4_r], only: [default, young]}
+  - {id: tier5, poly: [tip5_l, apex, tip5_r], only: [default, young]}
+  - {id: under1, poly: [tip1_l, tip1_r, [0, root1.y - under_d * step]], closed: true, fill: cast, only: [default, young]}
+  - {id: tier1_l, poly: [tip1_l, top1, [0, row1]], closed: true, fill: mid, only: [default, young]}
+  - {id: tier1_r, poly: [top1, tip1_r, [0, row1]], closed: true, fill: lit, only: [default, young]}
+  - {id: under2, poly: [tip2_l, tip2_r, [0, root2.y - under_d * step]], closed: true, fill: cast, only: [default, young]}
+  - {id: tier2_l, poly: [tip2_l, top2, [0, row2]], closed: true, fill: mid, only: [default, young]}
+  - {id: tier2_r, poly: [top2, tip2_r, [0, row2]], closed: true, fill: lit, only: [default, young]}
+  - {id: under3, poly: [tip3_l, tip3_r, [0, root3.y - under_d * step]], closed: true, fill: cast, only: [default, young]}
+  - {id: tier3_l, poly: [tip3_l, top3, [0, row3]], closed: true, fill: mid, only: [default, young]}
+  - {id: tier3_r, poly: [top3, tip3_r, [0, row3]], closed: true, fill: lit, only: [default, young]}
+  - {id: under4, poly: [tip4_l, tip4_r, [0, root4.y - under_d * step]], closed: true, fill: cast, only: [default, young]}
+  - {id: tier4_l, poly: [tip4_l, top4, [0, row4]], closed: true, fill: mid, only: [default, young]}
+  - {id: tier4_r, poly: [top4, tip4_r, [0, row4]], closed: true, fill: lit, only: [default, young]}
+  - {id: under5, poly: [tip5_l, tip5_r, [0, root5.y - under_d * step]], closed: true, fill: cast, only: [default, young]}
+  - {id: tier5_l, poly: [tip5_l, apex, [0, row5]], closed: true, fill: mid, only: [default, young]}
+  - {id: tier5_r, poly: [apex, tip5_r, [0, row5]], closed: true, fill: lit, only: [default, young]}
+  - {id: clump1, poly: [[c1.x - clump_rx, c1.y - clump_ry / 2], [c1.x - clump_rx, c1.y + clump_ry / 2], [c1.x - clump_rx / 2, c1.y], [c1.x - clump_rx / 2 / 2, c1.y + clump_ry], [c1.x, c1.y + clump_ry / 2], [c1.x + clump_rx / 2, c1.y + clump_ry], [c1.x + clump_rx - clump_rx / 2 / 2, c1.y + clump_ry / 2], [c1.x + clump_rx, c1.y + clump_ry / 2 / 2], [c1.x + clump_rx, c1.y - clump_ry / 2], [c1.x, c1.y - clump_ry]], closed: true, only: [pine]}
+  - {id: clump1_dark, poly: [[c1.x - clump_rx, c1.y - clump_ry / 2], [c1.x - clump_rx, c1.y + clump_ry / 2], [c1.x - clump_rx / 2, c1.y], [c1.x - clump_rx / 2 / 2, c1.y + clump_ry], [c1.x, c1.y + clump_ry / 2], [c1.x + clump_rx / 2, c1.y + clump_ry], [c1.x + clump_rx - clump_rx / 2 / 2, c1.y + clump_ry / 2], [c1.x + clump_rx, c1.y + clump_ry / 2 / 2], [c1.x + clump_rx, c1.y - clump_ry / 2], [c1.x, c1.y - clump_ry]], closed: true, fill: dark, only: [pine]}
+  - {id: clump1_cap, poly: [[c1.x - clump_rx * (1 - cap_d), c1.y + clump_ry * (1 - cap_s)], [c1.x - clump_rx / 2 / 2, c1.y + clump_ry], [c1.x, c1.y + clump_ry / 2], [c1.x + clump_rx / 2, c1.y + clump_ry], [c1.x + clump_rx - clump_rx / 2 / 2, c1.y + clump_ry / 2], [c1.x + clump_rx, c1.y + clump_ry / 2 / 2], [c1.x + clump_rx, c1.y + clump_ry * (1 - cap_s)]], closed: true, fill: mid, only: [pine]}
+  - {id: clump2, poly: [[c2.x - clump_rx, c2.y - clump_ry / 2], [c2.x - clump_rx, c2.y + clump_ry / 2], [c2.x - clump_rx / 2, c2.y], [c2.x - clump_rx / 2 / 2, c2.y + clump_ry], [c2.x, c2.y + clump_ry / 2], [c2.x + clump_rx / 2, c2.y + clump_ry], [c2.x + clump_rx - clump_rx / 2 / 2, c2.y + clump_ry / 2], [c2.x + clump_rx, c2.y + clump_ry / 2 / 2], [c2.x + clump_rx, c2.y - clump_ry / 2], [c2.x, c2.y - clump_ry]], closed: true, only: [pine]}
+  - {id: clump2_dark, poly: [[c2.x - clump_rx, c2.y - clump_ry / 2], [c2.x - clump_rx, c2.y + clump_ry / 2], [c2.x - clump_rx / 2, c2.y], [c2.x - clump_rx / 2 / 2, c2.y + clump_ry], [c2.x, c2.y + clump_ry / 2], [c2.x + clump_rx / 2, c2.y + clump_ry], [c2.x + clump_rx - clump_rx / 2 / 2, c2.y + clump_ry / 2], [c2.x + clump_rx, c2.y + clump_ry / 2 / 2], [c2.x + clump_rx, c2.y - clump_ry / 2], [c2.x, c2.y - clump_ry]], closed: true, fill: dark, only: [pine]}
+  - {id: clump2_cap, poly: [[c2.x - clump_rx * (1 - cap_d), c2.y + clump_ry * (1 - cap_s)], [c2.x - clump_rx / 2 / 2, c2.y + clump_ry], [c2.x, c2.y + clump_ry / 2], [c2.x + clump_rx / 2, c2.y + clump_ry], [c2.x + clump_rx - clump_rx / 2 / 2, c2.y + clump_ry / 2], [c2.x + clump_rx, c2.y + clump_ry / 2 / 2], [c2.x + clump_rx, c2.y + clump_ry * (1 - cap_s)]], closed: true, fill: mid, only: [pine]}
+  - {id: clump3, poly: [[c3.x - clump_rx, c3.y - clump_ry / 2], [c3.x - clump_rx, c3.y + clump_ry / 2], [c3.x - clump_rx / 2, c3.y], [c3.x - clump_rx / 2 / 2, c3.y + clump_ry], [c3.x, c3.y + clump_ry / 2], [c3.x + clump_rx / 2, c3.y + clump_ry], [c3.x + clump_rx - clump_rx / 2 / 2, c3.y + clump_ry / 2], [c3.x + clump_rx, c3.y + clump_ry / 2 / 2], [c3.x + clump_rx, c3.y - clump_ry / 2], [c3.x, c3.y - clump_ry]], closed: true, only: [pine]}
+  - {id: clump3_dark, poly: [[c3.x - clump_rx, c3.y - clump_ry / 2], [c3.x - clump_rx, c3.y + clump_ry / 2], [c3.x - clump_rx / 2, c3.y], [c3.x - clump_rx / 2 / 2, c3.y + clump_ry], [c3.x, c3.y + clump_ry / 2], [c3.x + clump_rx / 2, c3.y + clump_ry], [c3.x + clump_rx - clump_rx / 2 / 2, c3.y + clump_ry / 2], [c3.x + clump_rx, c3.y + clump_ry / 2 / 2], [c3.x + clump_rx, c3.y - clump_ry / 2], [c3.x, c3.y - clump_ry]], closed: true, fill: dark, only: [pine]}
+  - {id: clump3_cap, poly: [[c3.x - clump_rx * (1 - cap_d), c3.y + clump_ry * (1 - cap_s)], [c3.x - clump_rx / 2 / 2, c3.y + clump_ry], [c3.x, c3.y + clump_ry / 2], [c3.x + clump_rx / 2, c3.y + clump_ry], [c3.x + clump_rx - clump_rx / 2 / 2, c3.y + clump_ry / 2], [c3.x + clump_rx, c3.y + clump_ry / 2 / 2], [c3.x + clump_rx, c3.y + clump_ry * (1 - cap_s)]], closed: true, fill: mid, only: [pine]}
+  - {id: clump4, poly: [[c4.x - clump_rx, c4.y - clump_ry / 2], [c4.x - clump_rx, c4.y + clump_ry / 2], [c4.x - clump_rx / 2, c4.y], [c4.x - clump_rx / 2 / 2, c4.y + clump_ry], [c4.x, c4.y + clump_ry / 2], [c4.x + clump_rx / 2, c4.y + clump_ry], [c4.x + clump_rx - clump_rx / 2 / 2, c4.y + clump_ry / 2], [c4.x + clump_rx, c4.y + clump_ry / 2 / 2], [c4.x + clump_rx, c4.y - clump_ry / 2], [c4.x, c4.y - clump_ry]], closed: true, only: [pine]}
+  - {id: clump4_dark, poly: [[c4.x - clump_rx, c4.y - clump_ry / 2], [c4.x - clump_rx, c4.y + clump_ry / 2], [c4.x - clump_rx / 2, c4.y], [c4.x - clump_rx / 2 / 2, c4.y + clump_ry], [c4.x, c4.y + clump_ry / 2], [c4.x + clump_rx / 2, c4.y + clump_ry], [c4.x + clump_rx - clump_rx / 2 / 2, c4.y + clump_ry / 2], [c4.x + clump_rx, c4.y + clump_ry / 2 / 2], [c4.x + clump_rx, c4.y - clump_ry / 2], [c4.x, c4.y - clump_ry]], closed: true, fill: dark, only: [pine]}
+  - {id: clump4_cap, poly: [[c4.x - clump_rx * (1 - cap_d), c4.y + clump_ry * (1 - cap_s)], [c4.x - clump_rx / 2 / 2, c4.y + clump_ry], [c4.x, c4.y + clump_ry / 2], [c4.x + clump_rx / 2, c4.y + clump_ry], [c4.x + clump_rx - clump_rx / 2 / 2, c4.y + clump_ry / 2], [c4.x + clump_rx, c4.y + clump_ry / 2 / 2], [c4.x + clump_rx, c4.y + clump_ry * (1 - cap_s)]], closed: true, fill: mid, only: [pine]}
+  - {id: clump5, poly: [[c5.x - clump_rx, c5.y - clump_ry / 2], [c5.x - clump_rx, c5.y + clump_ry / 2], [c5.x - clump_rx / 2, c5.y], [c5.x - clump_rx / 2 / 2, c5.y + clump_ry], [c5.x, c5.y + clump_ry / 2], [c5.x + clump_rx / 2, c5.y + clump_ry], [c5.x + clump_rx - clump_rx / 2 / 2, c5.y + clump_ry / 2], [c5.x + clump_rx, c5.y + clump_ry / 2 / 2], [c5.x + clump_rx, c5.y - clump_ry / 2], [c5.x, c5.y - clump_ry]], closed: true, only: [pine]}
+  - {id: clump5_dark, poly: [[c5.x - clump_rx, c5.y - clump_ry / 2], [c5.x - clump_rx, c5.y + clump_ry / 2], [c5.x - clump_rx / 2, c5.y], [c5.x - clump_rx / 2 / 2, c5.y + clump_ry], [c5.x, c5.y + clump_ry / 2], [c5.x + clump_rx / 2, c5.y + clump_ry], [c5.x + clump_rx - clump_rx / 2 / 2, c5.y + clump_ry / 2], [c5.x + clump_rx, c5.y + clump_ry / 2 / 2], [c5.x + clump_rx, c5.y - clump_ry / 2], [c5.x, c5.y - clump_ry]], closed: true, fill: dark, only: [pine]}
+  - {id: clump5_cap, poly: [[c5.x - clump_rx * (1 - cap_d), c5.y + clump_ry * (1 - cap_s)], [c5.x - clump_rx / 2 / 2, c5.y + clump_ry], [c5.x, c5.y + clump_ry / 2], [c5.x + clump_rx / 2, c5.y + clump_ry], [c5.x + clump_rx - clump_rx / 2 / 2, c5.y + clump_ry / 2], [c5.x + clump_rx, c5.y + clump_ry / 2 / 2], [c5.x + clump_rx, c5.y + clump_ry * (1 - cap_s)]], closed: true, fill: mid, only: [pine]}
+  - {id: edge1, poly: [tip1_l, [0 - w1 * (1 - 1 / 2 / 2), root1.y + (row1 - root1.y) * (1 - 1 / 2 / 2) - frond_d * step], [0 - w1 * 1 / 2, root1.y + (row1 - root1.y) * 1 / 2], [0 - w1 * 1 / 2 / 2, root1.y + (row1 - root1.y) * 1 / 2 / 2 - frond_d * step], root1, [w1 * 1 / 2 / 2, root1.y + (row1 - root1.y) * 1 / 2 / 2 - frond_d * step], [w1 * 1 / 2, root1.y + (row1 - root1.y) * 1 / 2], [w1 * (1 - 1 / 2 / 2), root1.y + (row1 - root1.y) * (1 - 1 / 2 / 2) - frond_d * step], tip1_r], only: [default, young]}
+  - {id: edge2, poly: [tip2_l, [0 - w2 * (1 - 1 / 2 / 2), root2.y + (row2 - root2.y) * (1 - 1 / 2 / 2) - frond_d * step], [0 - w2 * 1 / 2, root2.y + (row2 - root2.y) * 1 / 2], [0 - w2 * 1 / 2 / 2, root2.y + (row2 - root2.y) * 1 / 2 / 2 - frond_d * step], root2, [w2 * 1 / 2 / 2, root2.y + (row2 - root2.y) * 1 / 2 / 2 - frond_d * step], [w2 * 1 / 2, root2.y + (row2 - root2.y) * 1 / 2], [w2 * (1 - 1 / 2 / 2), root2.y + (row2 - root2.y) * (1 - 1 / 2 / 2) - frond_d * step], tip2_r], only: [default, young]}
+  - {id: edge3, poly: [tip3_l, [0 - w3 * (1 - 1 / 2 / 2), root3.y + (row3 - root3.y) * (1 - 1 / 2 / 2) - frond_d * step], [0 - w3 * 1 / 2, root3.y + (row3 - root3.y) * 1 / 2], [0 - w3 * 1 / 2 / 2, root3.y + (row3 - root3.y) * 1 / 2 / 2 - frond_d * step], root3, [w3 * 1 / 2 / 2, root3.y + (row3 - root3.y) * 1 / 2 / 2 - frond_d * step], [w3 * 1 / 2, root3.y + (row3 - root3.y) * 1 / 2], [w3 * (1 - 1 / 2 / 2), root3.y + (row3 - root3.y) * (1 - 1 / 2 / 2) - frond_d * step], tip3_r], only: [default, young]}
+  - {id: edge4, poly: [tip4_l, [0 - w4 * (1 - 1 / 2 / 2), root4.y + (row4 - root4.y) * (1 - 1 / 2 / 2) - frond_d * step], [0 - w4 * 1 / 2, root4.y + (row4 - root4.y) * 1 / 2], [0 - w4 * 1 / 2 / 2, root4.y + (row4 - root4.y) * 1 / 2 / 2 - frond_d * step], root4, [w4 * 1 / 2 / 2, root4.y + (row4 - root4.y) * 1 / 2 / 2 - frond_d * step], [w4 * 1 / 2, root4.y + (row4 - root4.y) * 1 / 2], [w4 * (1 - 1 / 2 / 2), root4.y + (row4 - root4.y) * (1 - 1 / 2 / 2) - frond_d * step], tip4_r], only: [default, young]}
+  - {id: edge5, poly: [tip5_l, [0 - w5 * (1 - 1 / 2 / 2), root5.y + (row5 - root5.y) * (1 - 1 / 2 / 2) - frond_d * step], [0 - w5 * 1 / 2, root5.y + (row5 - root5.y) * 1 / 2], [0 - w5 * 1 / 2 / 2, root5.y + (row5 - root5.y) * 1 / 2 / 2 - frond_d * step], root5, [w5 * 1 / 2 / 2, root5.y + (row5 - root5.y) * 1 / 2 / 2 - frond_d * step], [w5 * 1 / 2, root5.y + (row5 - root5.y) * 1 / 2], [w5 * (1 - 1 / 2 / 2), root5.y + (row5 - root5.y) * (1 - 1 / 2 / 2) - frond_d * step], tip5_r], only: [default, young]}
+
+shape_facts:
+  - fact: "One straight trunk runs from the ground to the apex and carries every tier; it never forks into limbs."
+    against: a broadleaf tree, whose trunk divides into limbs below a rounded crown
+    sources: [s1, s2, s6, s8]
+  - fact: "The crown is widest at the lowest tier and narrows to a single sharp point; each tier is shorter than the one below and all the tips lie on two straight envelope lines."
+    against: "a dome or a ball (a broadleaf crown), or a column of even width (a cypress)"
+    sources: [s5, s7, s8]
+  - fact: "The outline steps in and out at every tier, with a dark band below each tier's bough."
+    against: "a smooth, flat-sided triangle (the icon of a fir)"
+    sources: [s1, s5]
+  - fact: "Tiers overlap, each tucked under the one above, and they shrink steadily upward."
+    against: a stack of equal, separate triangles
+    sources: [s5, s8]
+  - fact: "A pine stands on a long bare trunk; its crown is a few separate clumps at the ends of upward-angled boughs, with sky between them, not a closed cone."
+    against: a spruce or fir drawn with its lower tiers removed
+    sources: [s1, s2, s7]
+
+variants:
+  - name: pine
+    changes: "A pine with an open, irregular crown: a long bare trunk, the crown held high and barely narrowing, single boughs on alternate sides angled up, each ending in a flat, dark clump with sky between the clumps, and one clump on the leader's top."
+    set:
+      crown_low:  {value: 0.45, basis: choice, sources: [s1, s2], why: "two sources draw the pine on a tall bare trunk and give no number; a little under half the height"}
+      base_hw:    {value: 0.2, basis: choice, why: no source read gives a number}
+      taper:      {value: 0.5, basis: choice, sources: [s7], why: "one source calls pine crowns irregular and none gives a shape; the boughs barely shorten so the top stays wide"}
+      bough_rise: {value: 0.25, basis: choice, sources: [s2], why: "one source angles the pine's upper branches toward the sky and runs the middle ones straight out"}
+      trunk_hw:   {value: 0.03, basis: choice, why: no source read gives the trunk's width}
+  - name: young
+    changes: "A young conifer: the cone comes down almost to the ground on a very short trunk, the branches are short so the cone is narrower, and the trunk is thin."
+    set:
+      crown_low:  {value: 0.06, basis: choice, sources: [s8], why: "one source describes a young spruce as a cone from a long central trunk with short side branches; no number. Just high enough that the dark band under the lowest tier stays above the ground"}
+      base_hw:    {value: 0.17, basis: choice, sources: [s7, s8], why: "one source says the side branches are short when young and another that trees broaden with age; no number"}
+      trunk_hw:   {value: 0.015, basis: choice, why: no source read gives the trunk's width; it stays at least one pixel wide}
+
+light:
+  - "The whole cone first, lit from above and to one side (drawn here from the upper right): its far half darker and its base darkest. Then each tier: its upper surface takes the light of its half, and it casts a shadow band onto the tier below, darkest where tiers overlap near the crown's middle."
+  - "The foliage takes {foliage_tones} tones and reads darker than a broadleaf tree's; a pine's clumps are dark all but their tops, and at a distance a conifer can be one or two dark tones and still read by its silhouette."
+
+mistakes:
+  - "The tiers fused into one smooth triangle, with no space or dark band between them."
+  - "Clumps drawn with round curls like a broadleaf crown, instead of narrow ragged clumps with sharp edges."
+  - "Every needle drawn, or so much texture that the tiers are lost."
+  - "The construction lines left heavy, so the envelope's straight sides show in the final outline."
+  - "Pine clumps painted as smooth balls or ellipses instead of flat, ragged pads."
+  - "Every bough toned alike, with no shadow cast from each tier onto the one below, so the tiers read as one flat surface."
+  - "Boughs pointing the wrong way, such as upper boughs drooping and the lowest ones rising steeply."
+
+disagreements:
+  - about: the angle of the lowest branches
+    readings:
+      - {reading: "the lowest branches curve gently upward", sources: [s5]}
+      - {reading: "the lowest or middle branches run level, straight out from the trunk", sources: [s2, s6]}
+    took: "the lowest bough level, each higher bough rising a little more"
+    why: "the reading most sources state; all three agree that the upper branches rise to a sharp top"
+  - about: how much bare trunk shows under the crown
+    readings:
+      - {reading: "a fir shows only a short stub of trunk under its lowest branches", sources: [s5]}
+      - {reading: "a pine stands on a long, tall, thin bare trunk", sources: [s1, s2]}
+    took: "a short stub for the default spruce or fir; a long bare trunk in the pine variant"
+    why: the readings describe different kinds of conifer, so they became variants
+
+rules: [silhouette/fir-tiers, silhouette/frayed-crown-edge, shading/back-leaves-stay-dark, form/no-geometric-primitives-for-organic]
+
+sources:
+  s1: a pencil drawing tutorial on trees, oak, pine and willow
+  s2: an illustration magazine step-by-step for an oak, a pine and a palm
+  s5: a pencil drawing tutorial for one fir tree
+  s6: a digital painting tips article on drawing trees
+  s7: a gardening reference on tree crown forms
+  s8: a painting guide on trees and forests for artists
+  s9: a pixel-art tutorial on game trees with conifer boughs placed one by one

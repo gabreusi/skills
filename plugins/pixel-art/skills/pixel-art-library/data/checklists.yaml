@@ -1,0 +1,63 @@
+# Decisions each asset kind requires before drawing. A query lists them at the head of the load
+# plan, each answered by the best-scoring entries whose topics match, or flagged as a gap.
+# `per_material: true` answers the decision once per requested material.
+# `take: N` overrides how many entries answer the decision (default 3, 2 per material).
+# `if_motion: true` only applies when the query names a motion other than `still`.
+
+character: &figure
+  - {name: silhouette and proportions, topics: [silhouette, proportion, readability]}
+  - {name: palette budget and ramps, topics: [palette, ramp]}
+  - {name: light setup, topics: [light]}
+  - {name: shading, topics: [shading]}
+  - {name: outline and line quality, topics: [outline, line, aa]}
+  - {name: material rendering, topics: [shading, texture, light, palette], per_material: true}
+  - {name: clusters and noise, topics: [cluster, dither]}
+  - {name: motion timing and spacing, topics: [timing, spacing, cycle], if_motion: true}
+  - {name: process and checks, topics: [process]}
+creature: *figure
+
+item: &object
+  - {name: silhouette and fill of the tile, topics: [silhouette, readability, form]}
+  - {name: palette budget and ramps, topics: [palette, ramp]}
+  - {name: light setup, topics: [light]}
+  - {name: shading, topics: [shading]}
+  - {name: outline and line quality, topics: [outline, line, aa]}
+  - {name: material rendering, topics: [shading, texture, light, palette], per_material: true}
+  - {name: projection and construction, topics: [perspective, form]}
+  - {name: clusters and noise, topics: [cluster, dither]}
+  - {name: motion timing, topics: [timing, cycle], if_motion: true}
+prop: *object
+icon: *object
+ui: *object
+
+tile:
+  - {name: tiling and seams, topics: [tiling]}
+  - {name: projection, topics: [perspective]}
+  - {name: palette budget and ramps, topics: [palette, ramp]}
+  - {name: texture and clusters, topics: [texture, cluster, dither]}
+  - {name: material rendering, topics: [shading, texture, light, palette], per_material: true}
+  - {name: light setup, topics: [light]}
+
+scene:
+  - {name: framing and subject share, topics: [framing, composition]}
+  - {name: depth layers, topics: [depth]}
+  - {name: light motivation and value key, topics: [light], take: 4}
+  - {name: palette budget and ramps, topics: [palette, ramp]}
+  - {name: detail density and voids, topics: [detail-density]}
+  - {name: material rendering, topics: [shading, texture, light, palette, form], per_material: true}
+  - {name: texture and dither, topics: [texture, dither, cluster]}
+  - {name: loops and ambient motion, topics: [timing, cycle, fx], if_motion: true}
+  - {name: process and checks, topics: [process]}
+
+effect:
+  - {name: shape and silhouette per frame, topics: [silhouette, form, fx]}
+  - {name: palette and emissive values, topics: [palette, light]}
+  - {name: timing and cycle, topics: [timing, cycle, spacing]}
+  - {name: material rendering, topics: [shading, texture, fx], per_material: true}
+
+default:
+  - {name: palette budget and ramps, topics: [palette, ramp]}
+  - {name: light setup, topics: [light]}
+  - {name: shading, topics: [shading]}
+  - {name: material rendering, topics: [shading, texture, light, palette], per_material: true}
+  - {name: motion timing, topics: [timing, cycle], if_motion: true}

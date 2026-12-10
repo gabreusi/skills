@@ -1,0 +1,24 @@
+EXAMPLE 28x8 px, 2 panels, one legend; letters rise with L (OKLab 0-100); rows, cols from 1; after panel 1, - = unchanged, rows end at their last change
+SHOWS: same shapes, colour only: in FRAME 33 each star moves one ramp step (the plus at rows 3-5, cols 10-12 drops from 5 and 6 to 3 and 5; the one at right from 5 to 3)
+legend: 1 L21 dull violet (background); 2 L42 magenta; 3 L58 magenta; 4 L72 red
+USE the pattern at your own size and palette, never these pixels.
+```
+FRAME 32 (120 ms)
+1123111111111111111111211111
+1132111111111111111111111111
+1111111111311111111111111111
+1111111113431111111111111111
+1111111111311111111111111111
+1111111111111111113111111131
+1111111111111111111111111333
+1111111111111112111111111131
+FRAME 33 (120 ms)
+---2------------------3
+--2
+----------2
+---------232
+----------2
+------------------2-------2
+-------------------------2-2
+--------------------------2
+```

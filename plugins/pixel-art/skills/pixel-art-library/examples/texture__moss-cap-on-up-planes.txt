@@ -1,0 +1,18 @@
+EXAMPLE 22x12 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: a moss cap 7 covers the up-facing top, edged in 9 and b; single yellow d, e appear only as tips on the top-right edge (rows 1-4) and 1-px flowers f, c
+legend: 1 L40 dull teal; 2 L43 gray; 3 L45 dull green; 4 L48 gray; 5 L51 dull green; 6 L53 gray; 7 L58 green; 8 L58 dull yellow; 9 L64 dull green; a L66 dull blue; b L71 green; c L78 yellow; d L82 yellow; e L91 yellow; f L93 dull green
+USE the pattern at your own size and palette, never these pixels.
+```
+aaaaaaaaaaa9abaeaaaeaa
+aaaaaaaaa9799b9bb9deaa
+aaabaa99997797777999da
+aaabb99977777777779bbe
+aa55b99bb77777f77779bb
+999999bb777777777e77bb
+999999955775c775fbe75b
+97979777777777771f7775
+7777777777777777777777
+7677777777777777777777
+6667777777777777977777
+8864777777777779979372
+```

@@ -1,0 +1,24 @@
+EXAMPLE 24x18 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: far sheep: cream blobs b of 2-4 px wide, most with one darker pixel 4 or 9 at a side; no outline, head or legs
+legend: 1 L37 dull brown; 2 L41 dull brown; 3 L43 brown; 4 L44 dull brown; 5 L44 dull blue; 6 L50 brown; 7 L51 dull brown; 8 L57 dull brown; 9 L76 dull orange; a L80 dull orange; b L87 dull yellow
+USE the pattern at your own size and palette, never these pixels.
+```
+633366666669966666678888
+666333666666666666666678
+666633336666666666669997
+66666333336666bba6666999
+33366633333373bbbb966666
+663333333333333bbbbb66bb
+666333333333333339bb66bb
+666633333bb333333333333b
+6666bb33bbb3321111111123
+666bbb333333311111121111
+666bb43bb333311111132111
+666664bbb33332111122bb44
+666663bb43333211233bbbb3
+6666333334bb33112333bb33
+333333333bbb332123333333
+33339bb33bb9333123333993
+3333bbbb3333333223339993
+3333bbb55333333333339933
+```

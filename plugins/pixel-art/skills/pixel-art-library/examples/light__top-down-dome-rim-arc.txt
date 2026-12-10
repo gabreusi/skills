@@ -1,0 +1,15 @@
+EXAMPLE 13x9 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: the brightest step 7 is a thin arc along the dome's upper rim (rows 2-4), the lighter disk 6 fills inside it, and 5 then 4 band down toward the face (rows 7-9)
+legend: 1 L25 dull magenta; 2 L32 gray; 3 L43 dull cyan; 4 L53 teal; 5 L67 green; 6 L84 yellow; 7 L94 yellow
+USE the pattern at your own size and palette, never these pixels.
+```
+5555133315555
+5513477743155
+5135766675315
+1357666667531
+1456666666541
+1556666666551
+4555666665554
+2455555555542
+2456655566542
+```

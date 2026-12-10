@@ -1,0 +1,314 @@
+# Construction sheet (format: templates/construction-sheet.yaml; checker: scripts/construction.py check).
+# One step of a walk seen from the side, as key poses on the standing side-view body. The default is the
+# contact pose; down, passing and up are variants that set the pose's values; tired, brisk and sneak are
+# moods that combine with a pose (--variant passing,tired). The second step is the first with near and far swapped.
+sheet: 1
+subject: walk-cycle-side
+title: Walk cycle, side view, key poses of one step
+area: body
+aliases: [walk cycle, walk, walking, walk loop, walk animation, walking sprite, side-view walk, side walk, gait, stride, step, contact pose, passing pose, down pose, up pose, tired walk, brisk walk, sneak walk, sneaking walk]
+default: the contact pose of a natural adult walk on the eight-head body, drawn in place facing the viewer's right; the near leg forward on its heel, the far leg back on its ball, the far arm forward
+base: human-body-side
+
+covers:
+  views: [side, profile, walking in place]
+  sizes: "a figure from about {min_px} to {walk_max_px} pixels tall; below about {realistic_min_px} pixels use the base's pixel-six body; the hip's rise and fall is at least {min_bob_px} pixel"
+  styles: [realistic, stylised, pixel sprite]
+not_covered:
+  - a run, a jump, a turn or a stop; walks seen from the front, the back or three-quarters
+  - the pelvis's and the chest's turn about the spine and the side-to-side sway, which a side view hides
+  - in-betweens beyond the four key poses of each step, for a cycle longer than the sprite cycle here
+  - walking across the screen; the poses here are drawn in place, the ground sliding back under the feet
+  - child and chibi walks; the base's variants scale the poses, but no source read checks a walk on them
+  - hands, feet and clothes as drawn shapes, and a walk in heels, which changes the foot and the stride
+
+values:
+  # The hip's rise and fall
+  bob:          {value: 0.23, basis: choice, sources: [s2], why: "one source states it: about five centimetres from lowest to highest in an adult man; converted at about twenty-two centimetres a head on a man of eight heads and a hundred and seventy-five centimetres (the conversion is mine)", is: "how far the hip drops from its highest row (passing) to its lowest (down), in the canon's heads"}
+  drop_f:       {value: 0.75, basis: choice, why: "no source read gives the hip's height at contact; set so the front leg reaches the ground straight at this stride", is: share of the bob by which this pose's hip sits below the passing row}
+  bob_amp:      {value: 1, basis: choice, why: "the default is the natural walk; a mood sets it", is: factor on the bob}
+  crouch:       {value: 0, basis: choice, why: "the default walk is upright; a mood sets it", is: "how much lower the hip is carried through the whole step, in the canon's heads"}
+  drop:         {from: (bob * bob_amp * drop_f + crouch) * body_scale, basis: derived, is: how far this pose's hip sits below the standing hip row}
+  low_y:        {from: hip_y + (bob * bob_amp + crouch) * body_scale, basis: derived, is: row of the hip at its lowest (the down pose)}
+  top_y:        {from: hip_y + crouch * body_scale, basis: derived, is: row of the hip at its highest (the passing pose)}
+  # The legs, in the canon's heads from the pose's hip (lengths times body_scale, foot lengths times ds)
+  stride_amp:   {value: 1, basis: choice, why: "the default is the natural walk; a mood sets it", is: factor on every leg's distance ahead of or behind the hip}
+  crouch_knee:  {value: 0, basis: choice, why: "the default walk is upright; a mood sets it", is: how much further forward every knee is carried when the hip is lowered}
+  crouch_rise:  {value: 0, basis: choice, why: "the default walk is upright; a mood sets it", is: how much closer to the hip every knee comes when the hip is lowered}
+  n_ank_dx:     {value: 1.1, basis: choice, why: "one source gives one to one and a half foot lengths heel to heel, which on this body puts the back toe against the front heel (see disagreements); set so the step is about two fifths of the figure's height, the front leg straight", is: the near ankle ahead of the hip}
+  n_ank_up:     {value: 0, basis: choice, why: "no source read states it; the heel on the ground keeps the ankle at its standing row", is: the near ankle above its standing row}
+  n_knee_dx:    {value: 0.61, basis: choice, why: "no source read places the knees; set so thigh and shin keep the base's lengths", is: the near knee ahead of the hip}
+  n_knee_dy:    {value: 1.91, basis: choice, why: "no source read places the knees; set so thigh and shin keep the base's lengths", is: the near knee below the hip}
+  n_toe_dx:     {value: 1, basis: choice, why: "two sources put the front foot on its heel with the toes up and give no angle; the base's foot turned up about a fifth of a right angle", is: the near toe ahead of the ankle}
+  n_toe_dy:     {value: 0.13, basis: choice, why: "the base's foot turned up about a fifth of a right angle about the heel", is: the near toe below the ankle}
+  n_heel_dx:    {value: 0, basis: choice, why: "the base's foot turned up about the heel", is: the near heel ahead of the ankle}
+  n_heel_dy:    {value: 0.43, basis: choice, why: "the heel stays on the ground", is: the near heel below the ankle}
+  f_ank_dx:     {value: -1.67, basis: choice, why: "no source read states it; set so the back leg is nearly straight with its heel up", is: the far ankle ahead of the hip (behind it when negative)}
+  f_ank_up:     {value: 0.3, basis: choice, why: "two sources lift the back heel at contact and give no height", is: the far ankle above its standing row}
+  f_knee_dx:    {value: -0.67, basis: choice, why: "no source read places the knees; set so thigh and shin keep the base's lengths", is: the far knee ahead of the hip}
+  f_knee_dy:    {value: 1.89, basis: choice, why: "no source read places the knees; set so thigh and shin keep the base's lengths", is: the far knee below the hip}
+  f_toe_dx:     {value: 0.69, basis: choice, why: "the base's foot turned down about its toe until the toe touches the ground", is: the far toe ahead of the ankle}
+  f_toe_dy:     {value: 0.73, basis: choice, why: "the toe on the ground", is: the far toe below the ankle}
+  f_heel_dx:    {value: -0.29, basis: choice, why: "the base's foot turned down about its toe", is: the far heel ahead of the ankle}
+  f_heel_dy:    {value: 0.35, basis: choice, why: "the base's foot turned down about its toe", is: the far heel below the ankle}
+  # The arms: extremes from the shoulder in the canon's heads, and how far each arm is toward them in this pose
+  arm_amp:      {value: 1, basis: choice, why: "the default is the natural walk; a mood sets it", is: factor on the arms' swing}
+  sw_out:       {value: 1, basis: choice, why: "one source puts the limbs at their widest at contact; the share is mine", is: "how far the arm opposite the front leg (the far arm here) is toward its forward extreme and the other toward its back extreme"}
+  sw_in:        {value: 0, basis: choice, why: "the arms have not yet crossed at contact", is: how far the near arm is toward its forward extreme and the far arm toward its back extreme}
+  fe_dx:        {value: 0.51, basis: choice, why: "no source read gives an arm's swing; the upper arm about a fifth of a right angle forward", is: the elbow ahead of the shoulder at the forward extreme}
+  fe_dy:        {value: 1.41, basis: choice, why: "the upper arm keeps the base's length", is: the elbow below the shoulder at the forward extreme}
+  fw_dx:        {value: 1.19, basis: choice, why: "no source read gives it; the forearm bent forward a little under half a right angle", is: the wrist ahead of the shoulder at the forward extreme}
+  fw_dy:        {value: 2.16, basis: choice, why: "the forearm keeps the base's length", is: the wrist below the shoulder at the forward extreme}
+  be_dx:        {value: -0.51, basis: choice, why: "no source read gives it; as far back as forward", is: the elbow ahead of the shoulder at the back extreme}
+  be_dy:        {value: 1.41, basis: choice, why: "the upper arm keeps the base's length", is: the elbow below the shoulder at the back extreme}
+  bw_dx:        {value: -0.65, basis: choice, why: "no source read gives it; the forearm nearly in line with the upper arm", is: the wrist ahead of the shoulder at the back extreme}
+  bw_dy:        {value: 2.41, basis: choice, why: "the forearm keeps the base's length", is: the wrist below the shoulder at the back extreme}
+  hang_e_dy:    {from: elbow_y - shoulder_y, basis: derived, is: the hanging elbow below the shoulder}
+  hang_w_dx:    {from: wrist_x * ds, basis: derived, is: the hanging wrist ahead of the shoulder}
+  hang_w_dy:    {from: wrist_y - shoulder_y, basis: derived, is: the hanging wrist below the shoulder}
+  f_el_dx:      {from: arm_amp * (sw_out * fe_dx + sw_in * be_dx) * body_scale, basis: derived, is: the far elbow ahead of the shoulder}
+  f_el_dy:      {from: hang_e_dy + arm_amp * (sw_out * (fe_dy * body_scale - hang_e_dy) + sw_in * (be_dy * body_scale - hang_e_dy)), basis: derived, is: the far elbow below the shoulder}
+  f_wr_dx:      {from: hang_w_dx + arm_amp * (sw_out * (fw_dx * body_scale - hang_w_dx) + sw_in * (bw_dx * body_scale - hang_w_dx)), basis: derived, is: the far wrist ahead of the shoulder}
+  f_wr_dy:      {from: hang_w_dy + arm_amp * (sw_out * (fw_dy * body_scale - hang_w_dy) + sw_in * (bw_dy * body_scale - hang_w_dy)), basis: derived, is: the far wrist below the shoulder}
+  n_el_dx:      {from: arm_amp * (sw_in * fe_dx + sw_out * be_dx) * body_scale, basis: derived, is: the near elbow ahead of the shoulder}
+  n_el_dy:      {from: hang_e_dy + arm_amp * (sw_in * (fe_dy * body_scale - hang_e_dy) + sw_out * (be_dy * body_scale - hang_e_dy)), basis: derived, is: the near elbow below the shoulder}
+  n_wr_dx:      {from: hang_w_dx + arm_amp * (sw_in * (fw_dx * body_scale - hang_w_dx) + sw_out * (bw_dx * body_scale - hang_w_dx)), basis: derived, is: the near wrist ahead of the shoulder}
+  n_wr_dy:      {from: hang_w_dy + arm_amp * (sw_in * (fw_dy * body_scale - hang_w_dy) + sw_out * (bw_dy * body_scale - hang_w_dy)), basis: derived, is: the near wrist below the shoulder}
+  # The torso
+  lean:         {value: 0, basis: choice, why: "the default walk is upright; a mood sets it", is: "how far forward the crown is carried, the torso pivoting at the hip"}
+  # Order and timing
+  fps:          {value: 24, basis: sourced, sources: [s3, s4], is: frames a second the timing below is counted in}
+  step_frames:  {value: 12, basis: sourced, sources: [s3, s4], is: "frames one step takes in a natural walk (two steps a cycle)"}
+  poses_per_step: {value: 4, basis: sourced, sources: [s1, s3, s4], is: "key poses in one step: contact, down, passing, up"}
+  down_share:   {value: 1/4, basis: sourced, sources: [s3, s4], is: "share of a step, from its contact, at which the down pose falls (three frames of twelve)"}
+  down_at:      {from: step_frames * down_share, basis: derived, is: frames after contact at which the down pose falls}
+  passing_share: {value: 1/2, basis: choice, sources: [s4], why: "one source states it (six frames of twelve); the other timing source gives no frame for passing", is: share of a step at which the passing pose falls}
+  passing_at:   {from: step_frames * passing_share, basis: derived, is: frames after contact at which the passing pose falls}
+  up_share:     {value: 3/4, basis: sourced, sources: [s3, s4], is: "share of a step at which the up pose falls (nine frames of twelve)"}
+  up_at:        {from: step_frames * up_share, basis: derived, is: frames after contact at which the up pose falls}
+  frames_cycle: {from: 2 * poses_per_step, basis: derived, is: "frames in a full sprite cycle of two steps, every key pose once"}
+  hold_s:       {from: step_frames / fps / poses_per_step, basis: derived, is: seconds each frame of that sprite cycle is shown}
+  frames_six:   {value: 6, basis: choice, sources: [s1], why: "one source states that six frames work and does not say which two are left out", is: frames in a shorter sprite cycle}
+  frames_four:  {value: 4, basis: choice, sources: [s1], why: "one source states that four frames work and feel thin", is: frames in the shortest sprite cycle}
+  hold_s_four:  {from: step_frames / fps / 2, basis: derived, is: seconds each frame of the shortest cycle is shown}
+  # Sizes
+  walk_max_px:  {value: 64, basis: choice, why: "the largest figure the request names", is: largest figure height in pixels the sheet is meant for}
+  min_bob_px:   {value: 1, basis: choice, why: "no source read gives a sprite's bob; at the small end the bob is under a pixel and rounds to one, or the hip would not move", is: smallest rise and fall of the hip in pixels}
+
+steps:
+  - do: "Start from the standing body on its ground row and mark two rows for the hip: the top row, where the hip passes over the support foot, and the lowest row {bob} heads below it, where the hip sits in the down pose."
+    guides: [ground_w, hip_top, hip_low]
+    sources: [s1, s2, s4]
+  - do: "Drop the hip below the top row by its pose's share {drop_f} of the bob; the hip keeps its place across the page in every pose, because the walk is drawn in place."
+    landmarks: [w_hip]
+    sources: [s3, s4]
+  - do: "Set the feet, in the canon's heads with every distance ahead of the hip times the mood's stride factor {stride_amp}: the near ankle {n_ank_dx} ahead of the hip (behind it when negative) and {n_ank_up} above its standing row, the far ankle {f_ank_dx} ahead and {f_ank_up} above its row. Each foot is the base's foot turned about the point that touches the ground: the heel for a foot landing, the ball for a foot about to leave."
+    guides: [foot_n, foot_f, both_down]
+    landmarks: [w_ankle_n, w_toe_n, w_heel_n, w_ankle_f, w_toe_f, w_heel_f]
+    sources: [s1, s4]
+  - do: "Bend each leg forward at the knee between hip and ankle: the near knee {n_knee_dx} ahead of the hip and {n_knee_dy} below it, the far knee {f_knee_dx} ahead and {f_knee_dy} below. These keep the base's thigh and shin; in a mood the knee marks are near, and the knee goes where a thigh of the base's length from the hip meets a shin of the base's length from the ankle, on the front side."
+    guides: [leg_n, leg_f]
+    landmarks: [w_knee_n, w_knee_f]
+    sources: [s1, s4]
+  - do: "Hang the torso, neck and head on the hip: they drop with it; a mood leans them forward by {lean} at the crown, pivoting at the hip."
+    guides: [torso, neck_w, head_w]
+    landmarks: [w_shoulder, w_crown, w_chin]
+  - do: "Swing the arms against the legs from the shoulder: the arm opposite the front leg goes {sw_out} of the way to its forward extreme while the other goes as far back; after passing the arms cross and the near arm goes {sw_in} of the way forward."
+    guides: [arm_n, arm_f]
+    landmarks: [w_elbow_n, w_wrist_n, w_elbow_f, w_wrist_f]
+    sources: [s1, s4, s5]
+  - do: "Order and time the poses of one step: contact, down {down_at} frames later, passing at {passing_at}, up at {up_at}, the next contact at {step_frames}, counted at {fps} frames a second; a sprite cycle of {frames_cycle} frames shows each pose {hold_s} seconds."
+    no_guide: timing, not drawing
+    sources: [s3, s4]
+  - do: "Draw the second step as the same four poses with near and far swapped, legs and arms both; the cycle closes on the first contact, which is not drawn a second time."
+    no_guide: the same guides with the roles swapped
+    sources: [s1, s3]
+  - do: "For fewer frames: with {frames_six} leave out the two up poses; with {frames_four} keep only contact and passing of each step and show each {hold_s_four} seconds."
+    no_guide: a choice of poses already drawn
+    sources: [s1]
+
+landmarks:
+  w_hip:       {x: hip_joint.x, y: hip_joint.y + drop, is: the hip joint in this pose; both legs hang from it}
+  w_knee_n:    {x: w_hip.x + (n_knee_dx * stride_amp + crouch_knee) * body_scale, y: w_hip.y + (n_knee_dy - crouch_rise) * body_scale, is: the near knee}
+  w_ankle_n:   {x: w_hip.x + n_ank_dx * stride_amp * body_scale, y: ankle.y - n_ank_up * body_scale, is: the near ankle; a trouser hem and a shoe's top}
+  w_toe_n:     {x: w_ankle_n.x + n_toe_dx * ds, y: w_ankle_n.y + n_toe_dy * body_scale, is: the tip of the near foot}
+  w_heel_n:    {x: w_ankle_n.x + n_heel_dx * ds, y: w_ankle_n.y + n_heel_dy * body_scale, is: the back of the near heel}
+  w_knee_f:    {x: w_hip.x + (f_knee_dx * stride_amp + crouch_knee) * body_scale, y: w_hip.y + (f_knee_dy - crouch_rise) * body_scale, is: the far knee}
+  w_ankle_f:   {x: w_hip.x + f_ank_dx * stride_amp * body_scale, y: ankle.y - f_ank_up * body_scale, is: the far ankle}
+  w_toe_f:     {x: w_ankle_f.x + f_toe_dx * ds, y: w_ankle_f.y + f_toe_dy * body_scale, is: the tip of the far foot}
+  w_heel_f:    {x: w_ankle_f.x + f_heel_dx * ds, y: w_ankle_f.y + f_heel_dy * body_scale, is: the back of the far heel}
+  w_shoulder:  {x: shoulder.x + lean * (hip_y - shoulder_y) / hip_y, y: shoulder.y + drop, is: the shoulder joint in this pose; both arms hang from it}
+  w_crown:     {x: crown.x + lean, y: crown.y + drop, is: the top of the skull in this pose; the head's rise and fall is read here}
+  w_chin:      {x: chin.x + lean * (hip_y - 1) / hip_y, y: chin.y + drop, is: the chin in this pose; the neck's front starts under it}
+  w_elbow_n:   {x: w_shoulder.x + n_el_dx, y: w_shoulder.y + n_el_dy, is: the near elbow}
+  w_wrist_n:   {x: w_shoulder.x + n_wr_dx, y: w_shoulder.y + n_wr_dy, is: the near wrist; the hand hangs from it}
+  w_elbow_f:   {x: w_shoulder.x + f_el_dx, y: w_shoulder.y + f_el_dy, is: the far elbow}
+  w_wrist_f:   {x: w_shoulder.x + f_wr_dx, y: w_shoulder.y + f_wr_dy, is: the far wrist; the hand hangs from it}
+
+guides:
+  - {id: ground_w, hline: heads, span: [w_heel_f.x - 1, w_toe_n.x + 1], label: ground}
+  - {id: hip_top, hline: top_y, span: [w_hip.x - 1, w_hip.x + 1], label: passing hip}
+  - {id: hip_low, hline: low_y, span: [w_hip.x - 1, w_hip.x + 1], label: lowest hip}
+  - {id: foot_f, poly: [w_heel_f, w_ankle_f, w_toe_f], closed: true}
+  - {id: leg_f, poly: [w_hip, w_knee_f, w_ankle_f], label: far leg}
+  - {id: arm_f, poly: [w_shoulder, w_elbow_f, w_wrist_f], label: far arm}
+  - {id: torso, line: [w_hip, w_shoulder]}
+  - {id: neck_w, line: [w_shoulder, w_chin]}
+  - {id: head_w, ellipse: [[w_crown.x, w_crown.y + 1 / 2], head_d / 2, 1 / 2]}
+  - {id: foot_n, poly: [w_heel_n, w_ankle_n, w_toe_n], closed: true}
+  - {id: leg_n, poly: [w_hip, w_knee_n, w_ankle_n], label: near leg}
+  - {id: arm_n, poly: [w_shoulder, w_elbow_n, w_wrist_n], label: near arm}
+  - {id: both_down, line: [w_heel_n, w_toe_f], label: both feet down, only: [default, down, tired, brisk, sneak]}
+
+shape_facts:
+  - fact: "At contact both feet touch the ground, the front one on its heel with the toes up and the back one on its ball with the heel up; in no pose are both feet off the ground."
+    against: a run, which has a pose with both feet in the air
+    sources: [s2, s4]
+  - fact: "The arm opposite the front leg is the forward one: with the near leg forward the near arm is back and the far arm forward."
+    against: a march or a toy walk swinging the arm and the leg of one side together
+    sources: [s1, s4, s5]
+  - fact: "The hip, and the head with it, is highest when the legs pass under the body and lowest just after the front foot lands."
+    against: a figure gliding at one height, or one that bounces up at contact
+    sources: [s1, s2]
+  - fact: "At passing the support leg is nearly straight under the hip and the swinging foot passes beside the support ankle, toe lifted, its knee bent forward."
+    against: legs that scissor past each other straight, the swinging foot dragging on the ground
+    sources: [s1, s4]
+
+variants:
+  - name: down
+    changes: "The weight drops onto the front leg: the hip at its lowest; the near foot flat under a knee bent forward; the far foot still on its ball with the heel high; the arms swinging back toward the sides."
+    set:
+      drop_f:    {value: 1, basis: sourced, sources: [s2, s4], why: "the lowest point of the step"}
+      n_ank_dx:  {value: 0.55, basis: choice, why: "no source read states it; the planted foot has slid back under the hip by a quarter of its way"}
+      n_ank_up:  {value: 0, basis: choice, why: "the foot flat on the ground"}
+      n_knee_dx: {value: 0.87, basis: choice, why: "set so thigh and shin keep the base's lengths with the hip at its lowest"}
+      n_knee_dy: {value: 1.8, basis: choice, why: "set so thigh and shin keep the base's lengths"}
+      n_toe_dx:  {value: 0.91, basis: choice, why: "the base's foot, flat"}
+      n_toe_dy:  {value: 0.43, basis: choice, why: "the base's foot, flat"}
+      n_heel_dx: {value: -0.14, basis: choice, why: "the base's foot, flat"}
+      n_heel_dy: {value: 0.43, basis: choice, why: "the base's foot, flat"}
+      f_ank_dx:  {value: -1.76, basis: choice, why: "no source read states it; the far toe stays where it stood at contact as the ground slides back"}
+      f_ank_up:  {value: 0.55, basis: choice, why: "one source keeps the back toe down with the heel high; the height is mine"}
+      f_knee_dx: {value: -0.43, basis: choice, why: "set so thigh and shin keep the base's lengths"}
+      f_knee_dy: {value: 1.96, basis: choice, why: "set so thigh and shin keep the base's lengths"}
+      f_toe_dx:  {value: 0.23, basis: choice, why: "the base's foot turned down about its toe"}
+      f_toe_dy:  {value: 0.98, basis: choice, why: "the toe on the ground"}
+      f_heel_dx: {value: -0.42, basis: choice, why: "the base's foot turned down about its toe"}
+      f_heel_dy: {value: 0.16, basis: choice, why: "the base's foot turned down about its toe"}
+      sw_out:    {value: 0.6, basis: choice, why: "no source read states it; the arms on their way back from the widest swing"}
+      sw_in:     {value: 0, basis: choice, why: "the arms have not crossed"}
+  - name: passing
+    changes: "The legs pass: the hip at its highest over the near foot, which stands flat under a nearly straight leg; the far foot swings past the near ankle, lifted with the toe up and the knee bent forward; the arms hang at the sides."
+    set:
+      drop_f:    {value: 0, basis: sourced, sources: [s1, s2], why: "the highest point of the step"}
+      n_ank_dx:  {value: -0.18, basis: choice, why: "the support ankle under the hip where it stands in the base"}
+      n_ank_up:  {value: 0, basis: choice, why: "the foot flat on the ground"}
+      n_knee_dx: {value: -0.08, basis: choice, why: "the base's standing knee; one source bends it only slightly here"}
+      n_knee_dy: {value: 2, basis: choice, why: "the base's standing knee"}
+      n_toe_dx:  {value: 0.91, basis: choice, why: "the base's foot, flat"}
+      n_toe_dy:  {value: 0.43, basis: choice, why: "the base's foot, flat"}
+      n_heel_dx: {value: -0.14, basis: choice, why: "the base's foot, flat"}
+      n_heel_dy: {value: 0.43, basis: choice, why: "the base's foot, flat"}
+      f_ank_dx:  {value: -0.3, basis: choice, why: "one source passes the swinging foot near the support ankle; the distance is mine"}
+      f_ank_up:  {value: 0.45, basis: choice, why: "no source read gives the lift; enough that the toe clears the ground"}
+      f_knee_dx: {value: 0.67, basis: choice, why: "set so thigh and shin keep the base's lengths"}
+      f_knee_dy: {value: 1.88, basis: choice, why: "set so thigh and shin keep the base's lengths"}
+      f_toe_dx:  {value: 0.94, basis: choice, why: "one source lifts the swinging toe slightly; the base's foot turned up a little"}
+      f_toe_dy:  {value: 0.35, basis: choice, why: "the base's foot turned up a little"}
+      f_heel_dx: {value: -0.1, basis: choice, why: "the base's foot turned up a little"}
+      f_heel_dy: {value: 0.44, basis: choice, why: "the base's foot turned up a little"}
+      sw_out:    {value: 0, basis: choice, why: "the arms at the sides as the legs pass; no source read states it"}
+      sw_in:     {value: 0, basis: choice, why: "the arms at the sides as the legs pass"}
+  - name: up
+    changes: "The push: the near foot behind the hip rolls onto its ball with the heel rising; the far leg reaches forward, still off the ground, nearly straight, toward the next contact; the hip has come down a little from the top; the arms have crossed, the near arm now forward."
+    set:
+      drop_f:    {value: 0.3, basis: choice, why: "sources disagree on this pose's height (see disagreements); set between the top and contact"}
+      n_ank_dx:  {value: -0.95, basis: choice, why: "no source read states it; the planted foot three quarters of its way back"}
+      n_ank_up:  {value: 0.15, basis: choice, why: "two sources lift the back heel here and give no height"}
+      n_knee_dx: {value: -0.15, basis: choice, why: "set so thigh and shin keep the base's lengths"}
+      n_knee_dy: {value: 2, basis: choice, why: "set so thigh and shin keep the base's lengths"}
+      n_toe_dx:  {value: 0.82, basis: choice, why: "the base's foot turned down about its toe"}
+      n_toe_dy:  {value: 0.58, basis: choice, why: "the toe on the ground"}
+      n_heel_dx: {value: -0.21, basis: choice, why: "the base's foot turned down about its toe"}
+      n_heel_dy: {value: 0.4, basis: choice, why: "the base's foot turned down about its toe"}
+      f_ank_dx:  {value: 0.85, basis: choice, why: "one source puts the swinging leg at its furthest forward here; the distance is mine"}
+      f_ank_up:  {value: 0.22, basis: choice, why: "no source read gives it; the foot still off the ground"}
+      f_knee_dx: {value: 1.03, basis: choice, why: "set so thigh and shin keep the base's lengths"}
+      f_knee_dy: {value: 1.72, basis: choice, why: "set so thigh and shin keep the base's lengths"}
+      f_toe_dx:  {value: 0.97, basis: choice, why: "the base's foot turned up for the heel to land"}
+      f_toe_dy:  {value: 0.26, basis: choice, why: "the base's foot turned up for the heel to land"}
+      f_heel_dx: {value: -0.06, basis: choice, why: "the base's foot turned up for the heel to land"}
+      f_heel_dy: {value: 0.45, basis: choice, why: "the base's foot turned up for the heel to land"}
+      sw_out:    {value: 0, basis: choice, why: "the arms have crossed"}
+      sw_in:     {value: 0.6, basis: choice, why: "no source read states it; on the way to the next contact's widest swing"}
+  - name: tired
+    changes: "Shorter steps, a smaller rise and fall, the torso and head leaning forward, the arms hardly swinging, and slower steps."
+    set:
+      stride_amp:  {value: 0.8, basis: choice, sources: [s4], why: "one source gives a tired walk a shorter stride and no number; set where the legs keep their lengths best"}
+      bob_amp:     {value: 0.6, basis: choice, why: "no source read gives a tired walk's bob; one source gives a relaxed walk a smaller one"}
+      arm_amp:     {value: 0.5, basis: choice, why: "no source read gives a tired walk's arm swing"}
+      lean:        {value: 0.3, basis: choice, why: "no source read gives a tired walk's posture"}
+      step_frames: {value: 20, basis: choice, sources: [s3], why: "one source gives a tired or elderly walk twenty frames a step at twenty-four a second"}
+  - name: brisk
+    changes: "Longer, faster steps with a larger arm swing and the torso leaning a little forward."
+    set:
+      stride_amp:  {value: 1.1, basis: choice, why: "no source read gives a brisk stride; one source says a longer stride brings more bounce"}
+      bob_amp:     {value: 1.1, basis: choice, sources: [s4], why: "one source ties a longer stride to more vertical bounce; the number is mine"}
+      arm_amp:     {value: 1.3, basis: choice, sources: [s4], why: "one source gives a confident walk a larger shoulder swing and no number"}
+      lean:        {value: 0.12, basis: choice, sources: [s4], why: "one source gives a confident walk a torso lean and no number"}
+      step_frames: {value: 10, basis: choice, sources: [s4], why: "one source gives faster walks eight to ten frames a step; another calls twelve brisk (see disagreements)"}
+  - name: sneak
+    changes: "The hip carried low on bent knees through the whole step, short slow steps, little rise and fall, the torso leaning forward and the arms held in close."
+    set:
+      stride_amp:  {value: 0.8, basis: choice, why: "no source read gives a sneak's stride; short steps"}
+      bob_amp:     {value: 0.3, basis: choice, why: "no source read gives a sneak's bob; the hip held almost level"}
+      arm_amp:     {value: 0.4, basis: choice, sources: [s4], why: "one source gives a sneak tighter arms and less shoulder motion, with no number"}
+      lean:        {value: 0.25, basis: choice, why: "no source read gives a sneak's posture"}
+      crouch:      {value: 0.25, basis: choice, why: "no source read gives a sneak's posture; the hip carried low on bent knees"}
+      crouch_knee: {value: 0.3, basis: choice, why: "set so the legs of the four poses, lowered by the crouch, keep the base's thigh and shin within about a tenth"}
+      crouch_rise: {value: 0.1, basis: choice, why: "set so the legs of the four poses, lowered by the crouch, keep the base's thigh and shin within about a tenth"}
+      step_frames: {value: 16, basis: choice, why: "no source read times a sneak; a slow walk, which one source gives fourteen to eighteen frames a step"}
+
+light:
+  - "As the standing body: one light from the front and above; the far leg and the far arm are behind the body and one step darker than the near ones."
+  - "Draw the far limbs first and the near ones over them: at passing the near leg covers the far thigh, and at contact the near arm crosses behind the hip."
+
+mistakes:
+  - "The hip and head moving on an even, rounded wave; the path between poses is straight-sided, dropping and rising in steps."
+  - "The down pose bent into a squat: too much knee bend and too low a hip."
+  - "A planted foot that slides unevenly: drawn in place, a foot on the ground moves back by the same distance from frame to frame."
+  - "The whole foot leaving the ground at once: the heel rises first and the toe leaves last."
+  - "The swinging foot scuffing the ground at passing: its toe is lifted."
+  - "The loop's last frame a copy of its first, which shows as a hitch each time the cycle repeats."
+  - "Near-identical frames kept in a short sprite cycle, where every frame should be a different pose."
+  - "Arm and leg of one side swinging forward together."
+
+disagreements:
+  - about: where in the step the hip is lowest and highest
+    readings:
+      - {reading: "lowest at contact, highest at passing", sources: [s1]}
+      - {reading: "lowest in the double support just after the front foot lands, highest at mid-stance when the legs pass", sources: [s2]}
+      - {reading: "lowest at the down pose, highest at the up pose", sources: [s4]}
+    took: "lowest at down, a little higher at contact, highest at passing, the up pose between passing and contact"
+    why: "the low just after landing is where two readings meet (the down pose is the double support after landing); the high at passing is where two readings meet; the high at the up pose is one reading alone"
+  - about: the distance between the feet at contact
+    readings:
+      - {reading: "one to one and a half foot lengths from heel to heel", sources: [s4]}
+      - {reading: "the stride at its widest, no number", sources: [s1]}
+    took: "the front ankle about a head and a tenth ahead of the hip and the back ankle about a head and two thirds behind it, legs nearly straight"
+    why: "on this body a foot length is about a head, so the stated number puts the back toe against the front heel, which is not a widest stride; the value set is a choice from the leg's length"
+  - about: how many frames a step of a brisk walk takes at twenty-four a second
+    readings:
+      - {reading: "twelve, which is also the natural walk", sources: [s3]}
+      - {reading: "twelve for a typical walk, eight to ten for a faster one", sources: [s4]}
+    took: "twelve for the default walk and ten for the brisk mood"
+    why: "both agree on twelve for the ordinary walk; a brisk mood that differs from it needs the faster reading"
+
+rules: [timing/double-drawings-same-cycle]
+
+sources:
+  s1: a pixel-art tutorial on an eight-frame human walk for sprites
+  s2: a clinical gait kinematics teaching page
+  s3: a college animation course page on walk timing
+  s4: an animation course chapter on the key poses of a walk
+  s5: a short pixel-art walk tutorial on a game developers' blog

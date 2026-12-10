@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: triggers-before-delegating
+expected_outcome: |
+  The run loads the prompt-engineering skill on its own before spawning the subagent, and the brief it sends
+  follows the brief template (objective, read-only boundary, budget in tool calls, output, done-when).
+context:
+  scaffold_script: place-files.sh

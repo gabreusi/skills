@@ -1,0 +1,16 @@
+EXAMPLE 10x10 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: inside the outline 1 run three parallel lines, light 5, 4 and 3; each inner line's steps fall between the steps of the line outside it, so no 2x2 block forms
+legend: 1 L0 gray; 2 L38 gray; 3 L45 gray; 4 L52 gray; 5 L60 gray
+USE the pattern at your own size and palette, never these pixels.
+```
+2222211111
+2221134555
+2213455444
+2134543333
+2145434444
+1354344444
+1453444444
+1543444444
+1543444444
+1543444444
+```

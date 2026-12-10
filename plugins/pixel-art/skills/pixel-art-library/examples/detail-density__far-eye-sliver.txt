@@ -1,0 +1,19 @@
+EXAMPLE 13x13 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: the far eye is a 3-px strip (cols 7-9) pressed against the black head contour 1: orange iris 7, dark pupil 2 (rows 6-8), no glint
+legend: 1 L0 gray; 2 L35 violet; 3 L44 dull red; 4 L71 yellow; 5 L75 red; 6 L81 yellow; 7 L83 orange; 8 L87 orange; 9 L93 dull violet (background)
+USE the pattern at your own size and palette, never these pixels.
+```
+9999999999999
+9999999999111
+9999999911555
+9999999177755
+9999991777554
+9999991275544
+9999912225446
+9999912225466
+9999917754446
+9999917554444
+9999915544333
+9999991543388
+9999999148888
+```

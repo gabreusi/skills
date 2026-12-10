@@ -1,0 +1,9 @@
+{
+  "name": "pixel-art",
+  "version": "0.4.1",
+  "description": "Pixel art drawn by code: the skill makes the art decisions, draws from construction sheets and a scoped craft library that grows with the user's own rules, and fixes locally through text. PixelLab is an optional generator, used only when asked for.",
+  "author": {
+    "name": "gabreusi"
+  },
+  "license": "MIT"
+}

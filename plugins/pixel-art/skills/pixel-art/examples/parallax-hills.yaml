@@ -1,0 +1,34 @@
+# Phase 4 example: side-view background with sky + 3 parallax layers (ENV-05..07) and the walk
+# cycle placed on the ground. All parts reference scene-light.yaml (VAL-15 checks the hash).
+name: parallax-hills
+style: snes
+mode: inspired
+kind: scene
+canvas: [160, 96]
+palette: snes-db32
+view: side
+light: {file: scene-light.yaml}
+outline: selout
+dither: none
+duration: 80
+background: '#cbdbfc'
+materials:
+  far: {ramp: [22, 20]}                 # low contrast, pulled toward the sky (ENV-06)
+  mid: {ramp: [12, 11, 10]}
+  near: {ramp: [13, 12, 10, 9]}         # full contrast in the gameplay layer
+scene:
+  frames: 16
+  scroll: 2
+  layers:
+    - {name: sky, generator: gradient, ramp: [16, 18, 19, 20], dither: bayer4, speed: [0, 1]}
+    - {name: far, generator: ridge, material: far, base: 50, amplitude: 14, waves: [[2, 1.0], [5, 0.35]],
+       seed: 7, speed: [1, 4], outline: none}
+    - {name: mid, generator: ridge, material: mid, base: 66, amplitude: 8, waves: [[3, 1.0], [7, 0.3]],
+       seed: 3, speed: [1, 2]}
+    - {name: near, generator: ridge, material: near, base: 81, amplitude: 2, waves: [[4, 1.0]],
+       seed: 5, speed: [1, 1], flat: 0.6}
+  sprites:
+    - {spec: walk-cycle.yaml, at: [48, 81]}
+notes: >
+  Layer speeds 0, 1/4, 1/2, 1 of 2 px/frame. Ridges use integer wave numbers, so each layer wraps
+  exactly at 160 px; the validator re-renders at 320 px to prove it (VAL-11 / ENV-07).

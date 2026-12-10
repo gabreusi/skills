@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/skills/prompt-engineering/scripts/record_run.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

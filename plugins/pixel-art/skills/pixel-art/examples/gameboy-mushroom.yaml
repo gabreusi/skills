@@ -1,0 +1,42 @@
+# Game Boy strict: OBJ use 3 opaque shades of 4 (index 0 of the OBJ palette is transparent).
+name: gameboy-mushroom
+style: gameboy
+mode: strict
+kind: sprite
+canvas: [16, 16]
+palette: gameboy-green
+view: side
+light: {file: scene-light.yaml}
+regions: |
+  ................
+  .....CCCCCC.....
+  ...CCCCCCCCCC...
+  ..CCCCCCCCCCCC..
+  .CCCCCCCCCCCCCC.
+  .CCCCCCCCCCCCCC.
+  CCCCCCCCCCCCCCCC
+  CCCCCCCCCCCCCCCC
+  .CCCCCCCCCCCCCC.
+  .....SSSSSS.....
+  .....SSSSSS.....
+  .....SSSSSS.....
+  .....SSSSSS.....
+  ....SSSSSSSS....
+  ....SSSSSSSS....
+  ................
+legend: {C: cap, S: stem}
+materials:
+  cap: {ramp: [1, 3], bias: -0.42, volume: {type: sphere, bounds: [0, 1, 16, 15]}}
+  stem: {ramp: [1, 3], bias: -0.1, volume: {type: cylinder-y, bounds: [4, 9, 8, 6]}}
+outline: {mode: dark, index: 0}
+overrides: [[4, 3, 3], [5, 3, 3], [5, 4, 3], [9, 3, 3], [10, 3, 3], [11, 6, 3], [12, 6, 3], [12, 5, 3], [7, 6, 3], [8, 6, 3], [7, 7, 3]]
+hardware:
+  palettes: [[0, 1, 3]]
+  sprites:
+    - {x: 0, y: 0, w: 8, h: 16, palette: 0}
+    - {x: 8, y: 0, w: 8, h: 16, palette: 0}
+pivot: [8, 14]
+background: '#8db158'
+notes: >
+  Original mushroom. Dark cap (bias -0.42) so the light spots read; 8x16 OBJ mode (global size).
+  Shade 2 is reserved for the background so the sprite separates from it (HW-GB-06).

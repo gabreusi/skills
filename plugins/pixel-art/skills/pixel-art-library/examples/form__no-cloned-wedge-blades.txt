@@ -1,0 +1,18 @@
+EXAMPLE 14x12 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: lit blades 7 and 4 stand 1 px wide on base 3, each its own height: col 6 rows 4-9, col 8 rows 6-7 over a dark root 1 (row 8), col 10 rows 6-7, col 3 rows 7-8; no two alike, no wedge
+legend: 1 L44 dull teal; 2 L50 dull green; 3 L60 green (background); 4 L72 green; 5 L74 red; 6 L75 red; 7 L76 green; 8 L98 yellow
+USE the pattern at your own size and palette, never these pixels.
+```
+33222123323333
+32222212221123
+22633333223112
+35863733333333
+32523733333333
+37133737374333
+33733447343377
+33443741333442
+33342442243223
+33333311242333
+33372121233332
+37347332332221
+```

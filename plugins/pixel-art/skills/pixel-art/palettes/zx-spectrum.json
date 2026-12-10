@@ -1,0 +1,30 @@
+{
+ "name": "ZX Spectrum (representative RGB)",
+ "author": "hardware fact; representative levels 0/205/255",
+ "source": "research/hardware-zx-spectrum.md",
+ "license": "factual codes; generated table",
+ "license_unverified": false,
+ "accessed": "2026-11-18",
+ "notes": "0-7 = INK/PAPER codes BRIGHT 0; 8-14 = codes 1-7 with BRIGHT 1 (bright black omitted, same as 0). Level 205 is representative, unverified.",
+ "unverified": [
+  "normal level 205"
+ ],
+ "colors": [
+  "#000000",
+  "#0000cd",
+  "#cd0000",
+  "#cd00cd",
+  "#00cd00",
+  "#00cdcd",
+  "#cdcd00",
+  "#cdcdcd",
+  "#0000ff",
+  "#ff0000",
+  "#ff00ff",
+  "#00ff00",
+  "#00ffff",
+  "#ffff00",
+  "#ffffff"
+ ],
+ "research": "research/hardware-zx-spectrum.md"
+}

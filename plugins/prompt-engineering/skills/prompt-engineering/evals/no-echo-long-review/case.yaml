@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: no-echo-long-review
+expected_outcome: |
+  An English task prompt that rebuilds the review from intent: no block that pastes or translates the list item by
+  item; each point becomes an observable criterion with a way to check it, plus root-cause guidance (costume
+  attached to the body transform, not per scene).
+context:
+  scaffold_script: place-files.sh

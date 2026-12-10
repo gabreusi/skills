@@ -1,0 +1,38 @@
+EXAMPLE 20x15 px, 2 panels, one legend; letters rise with L (OKLab 0-100); rows, cols from 1; after panel 1, - = unchanged, rows end at their last change
+SHOWS: same outline and box: FRAME 3 only recolours, moving the band of 4 up a row (rows 8-12)
+legend: 1 L0 gray; 2 L43 teal; 3 L47 red; 4 L71 orange; 5 L81 orange; 6 L92 yellow
+USE the pattern at your own size and palette, never these pixels.
+```
+FRAME 0 (100 ms)
+22221134556666666554
+22114566666666666666
+21355666665555555666
+13456555335555555335
+14555553333553553333
+34555556336533356336
+44555555665533355665
+44555555555566655555
+44455555555555555555
+44444555555555555555
+34444445555555555555
+13444444445555555444
+21133444444444444444
+22211133344444444433
+22222211111111111111
+FRAME 3 (100 ms)
+---------6-------6
+-
+-
+-
+-
+-
+-
+--4
+---44
+-----444-----------4
+-------444-------444
+----------444-444
+-
+------1--33-----33
+------2
+```

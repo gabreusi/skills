@@ -1,0 +1,16 @@
+EXAMPLE 8x10 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: 8x10 wizard: one dark outline 1 closes hat and sides (rows 1-9) and also splits inner parts (row 5); the hem row 10 ends on robe fill 5, 2 instead of outline
+legend: 1 L21 dull violet; 2 L41 blue; 3 L45 dull blue (background); 4 L55 red; 5 L55 blue
+USE the pattern at your own size and palette, never these pixels.
+```
+33113333
+31551333
+33155133
+33155513
+33122221
+31224413
+33154413
+31552513
+31552513
+15552513
+```

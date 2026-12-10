@@ -1,0 +1,24 @@
+EXAMPLE 20x18 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: low on the crystal's shadow side (rows 12-18, cols 13-16) a few saturated cyan steps a, d, f lighten toward the edge, opposite the white top g and h
+legend: 1 L5 dull blue; 2 L16 gray; 3 L29 violet; 4 L35 blue; 5 L46 blue; 6 L49 violet; 7 L50 dull blue; 8 L52 blue; 9 L54 violet; a L56 blue; b L57 dull magenta; c L62 blue; d L70 blue; e L70 blue; f L89 cyan; g L89 cyan; h L100 gray
+USE the pattern at your own size and palette, never these pixels.
+```
+ggggggggghhh3e533a51
+gggggggghhh5fe55ea51
+hgggggghhhc5he555551
+hhhhhhhhhc33h5555571
+ehhhhhhhc533h5555771
+53hhhhhc537eh5587511
+533ehh533566h7753311
+753ee5533656f733311b
+5758e55ee556e533511b
+7575h5565556e555a12b
+7757h5755566e55a51bb
+5775h7555666e5a531bb
+5777e555666eea5d31bb
+3777e559666ee5ad3bbb
+3777e566666e5add3bbb
+3577e556666eaafa3bbb
+b577e556666eadf4bbbb
+b377he6666aeafd4bbbb
+```

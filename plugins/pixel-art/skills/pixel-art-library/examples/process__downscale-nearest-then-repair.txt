@@ -1,0 +1,28 @@
+EXAMPLE 18x10 px, 2 panels, one legend; letters rise with L (OKLab 0-100); rows, cols from 1; after panel 1, - = unchanged, rows end at their last change
+SHOWS: after a nearest-neighbour shrink the tentacle tips show gaps and stray greys in the black contour 1 (rows 1-8 at left); the repair closes the line with 1 pixels round each tip
+legend: 1 L0 gray; 2 L26 dull violet; 3 L35 gray; 4 L39 violet (background); 5 L51 green; 6 L65 green
+USE the pattern at your own size and palette, never these pixels.
+```
+NEAREST
+444444114444151356
+444415555111352135
+444413553355352215
+444433333355322213
+444453313333222141
+444153141322221441
+444133144111114444
+444131444444444444
+444444444444444444
+444444444444444444
+REPAIRED
+-----1
+--------144
+---13----11
+---1
+---1
+--13
+--13-------------1
+--13
+---11
+-
+```

@@ -1,0 +1,35 @@
+# ZX Spectrum strict: each 8x8 attribute cell holds INK + PAPER only, and both share BRIGHT
+# (HW-ZX-01/02). Black (index 0) is valid in either BRIGHT group. Transparent = PAPER.
+name: zx-key
+style: zx-spectrum
+mode: strict
+kind: sprite
+canvas: [16, 16]
+palette: zx-spectrum
+view: side
+regions: |
+  ................
+  ..KKKKK.........
+  .KKKKKKK........
+  KKKK.KKKK.......
+  KKK...KKK.......
+  KKK...KKK.......
+  KKKK.KKKK.......
+  .KKKKKKKKKKKKKK.
+  ..KKKKKKKKKKKKKK
+  ..........KKKKKK
+  ..........KKK.KK
+  ..........KKK.KK
+  ..........KK..KK
+  ................
+  ................
+  ................
+legend: {K: brass}
+materials:
+  brass: {ramp: [13], volume: flat}
+outline: none
+pivot: [8, 13]
+background: '#000000'
+notes: >
+  Original key. A highlight in bright white would be a third color in a cell (VAL-05), and normal
+  yellow next to bright yellow would mix BRIGHT groups, so the form is carried by silhouette alone. No outline: black PAPER already frames it.

@@ -1,0 +1,32 @@
+EXAMPLE 16x12 px, 2 panels, one legend; letters rise with L (OKLab 0-100); rows, cols from 1; after panel 1, - = unchanged, rows end at their last change
+SHOWS: STEP 8 scatters 1-2 px bubbles through the liquid: light a near the top (rows 1-2), darker 3 and 2 lower down, none on the outline
+legend: 1 L23 dull crimson; 2 L39 dull magenta; 3 L48 magenta; 4 L61 crimson; 5 L63 violet; 6 L74 teal; 7 L77 red; 8 L78 violet; 9 L85 yellow; a L89 dull orange; b L94 dull yellow
+USE the pattern at your own size and palette, never these pixels.
+```
+STEP 7
+7777777777777744
+7777777777777744
+aaa777777777777a
+447abbbbbbbaaaa7
+4444444444443332
+4444444444443332
+4444444444433333
+4444444444333333
+4444444443333333
+7444444333333334
+1774333333333477
+6117743333347711
+STEP 8
+-aa-------a-4
+-a-4
+-
+-
+-----3----7
+3--77---337
+--337---33--22
+--33--------22
+----33-32
+---333322--2---9
+-------------588
+--------22--88
+```

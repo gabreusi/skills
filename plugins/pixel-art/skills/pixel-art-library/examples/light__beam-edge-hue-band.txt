@@ -1,0 +1,20 @@
+EXAMPLE 24x14 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: along the beam's diagonal edge, between yellow light (e, f, h) and violet shadow (2, 3, 5, 7), runs a 1-3 px band of mid-value orange d and magenta 8
+legend: 1 L16 gray; 2 L19 gray; 3 L23 dull violet; 4 L30 dull brown; 5 L32 dull violet; 6 L33 magenta; 7 L38 dull violet; 8 L42 magenta; 9 L57 crimson; a L66 red; b L68 orange; c L73 yellow; d L75 orange; e L84 orange; f L87 yellow; g L92 yellow; h L97 yellow
+USE the pattern at your own size and palette, never these pixels.
+```
+788733353333222233333311
+228877553233532223333332
+db3288873233333322333332
+ebdb42772235555555223331
+eddddd222278555555552222
+eddddddd3337885533555311
+edbbbbbdddd3378733335533
+dhhhhhfdddddd33887335553
+dhhhhhhdddddddd678885552
+hhhhhhhdddddddddd6777732
+hfffhhhdgggggeedddd37722
+efffffhdggggggeeedddd223
+eeffffhdghhhggeeeeeeeee9
+fefffffchhhhggeeeeeeeeaa
+```

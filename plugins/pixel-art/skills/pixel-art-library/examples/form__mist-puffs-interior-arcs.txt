@@ -1,0 +1,22 @@
+EXAMPLE 16x16 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: inside the pale mist 2 each puff edge is a 1-px arc one step darker 1 (rows 3-13, running down to the right); no fill change across it
+legend: 1 L61 dull blue; 2 L70 dull blue (background); 3 L75 gray
+USE the pattern at your own size and palette, never these pixels.
+```
+2222222222221111
+2222222221111111
+2122221111132221
+1111111112222222
+1111111123222222
+2111111222222222
+2222211222222222
+2222222112222222
+2222222211222222
+2222222321122222
+2222222222112222
+2222222222212222
+2222222222211222
+2222222222321222
+2222222222222222
+2222222222222222
+```

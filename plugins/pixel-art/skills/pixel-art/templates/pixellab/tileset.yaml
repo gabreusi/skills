@@ -1,0 +1,56 @@
+# PixelLab prompt template: tilesets and isometric tiles. Each terrain has its own text parameter:
+# a short material phrase each ('ocean water', 'sandy beach', 'stone brick'), O1, O14.
+family: tileset
+version: 1
+status: untested
+
+fields:
+  lower:      {max_words: 8, help: "lower or base terrain / platform body: 'packed dirt with pebbles'"}
+  upper:      {max_words: 8, help: "upper terrain (top-down): 'short green grass'"}
+  transition: {max_words: 8, help: "the strip between them, or the platform's top layer: 'moss and roots'"}
+  tile:       {max_words: 14, help: "isometric tile: what the tile is: 'grass on top of dirt'"}
+description_order: [tile]
+
+tools:
+  create_topdown_tileset:
+    texts: {lower_description: [lower], upper_description: [upper], transition_description: [transition]}
+    params:
+      tile_size: {from: tile_size, enum: [16, 24, 32, 64], default: 16}
+      transition_size: {from: transition_size, type: float, min: 0.0, max: 1.0, default: 0.0}
+      mode: {from: tileset_mode, enum: [standard, pro], default: standard}
+      view: {from: view, enum: [low top-down, high top-down]}
+      shading: {from: shading, enum: [flat shading, basic shading, medium shading, detailed shading, highly detailed shading]}
+      detail: {from: detail, enum: [low detail, medium detail, highly detailed]}
+      lower_base_tile_id: {from: lower_base_tile_id, type: str}
+      upper_base_tile_id: {from: upper_base_tile_id, type: str}
+      raggedness: {from: raggedness, type: float, min: 0.0, max: 1.0}
+      lower_walkable: {from: lower_walkable, type: bool}
+      upper_walkable: {from: upper_walkable, type: bool}
+      palette: {from: palette, type: list}
+      max_colors: {from: max_colors, type: int, min: 2, max: 64}
+  create_sidescroller_tileset:
+    texts: {lower_description: [lower], transition_description: [transition]}
+    params:
+      tile_size: {from: tile_size, enum: [16, 32], default: 16}
+      transition_size: {from: transition_size, enum: [0.0, 0.25, 0.5], default: 0.0}
+      mode: {from: tileset_mode, enum: [standard, pro], default: standard}
+      shading: {from: shading, enum: [flat shading, basic shading, medium shading, detailed shading, highly detailed shading]}
+      detail: {from: detail, enum: [low detail, medium detail, highly detailed]}
+      base_tile_id: {from: lower_base_tile_id, type: str}
+      platform_thickness: {from: platform_thickness, type: float, min: 0.0, max: 1.0}
+      seed: {from: seed, type: int}
+  create_isometric_tile:
+    texts: {description: [tile]}
+    params:
+      size: {from: size, type: int, min: 16, max: 64, default: 32}
+      tile_shape: {from: tile_shape, enum: [thick tile, thin tile, block], default: block}
+      outline: {from: outline, enum: [single color outline, selective outline, lineless], default: lineless}
+      shading: {from: shading, enum: [flat shading, basic shading, medium shading, detailed shading, highly detailed shading], default: basic shading}
+      detail: {from: detail, enum: [low detail, medium detail, highly detailed], default: medium detail}
+      seed: {from: seed, type: int, min: 0}
+rules:
+  - {tool: create_topdown_tileset, required_texts: [lower_description, upper_description]}
+  - {tool: create_sidescroller_tileset, required_texts: [lower_description, transition_description]}
+  - {tool: create_isometric_tile, required_texts: [description]}
+  - {tool: create_topdown_tileset, only_with: {palette: {tileset_mode: pro}, max_colors: {tileset_mode: pro}, view: {tileset_mode: pro}}}
+  - {tool: create_topdown_tileset, only_with: {transition_description: {transition_size: nonzero}}}

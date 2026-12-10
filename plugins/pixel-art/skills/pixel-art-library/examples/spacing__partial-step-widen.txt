@@ -1,0 +1,18 @@
+EXAMPLE 32x2 px, 4 panels, one legend; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: the bar's top edge rises 1 px from the middle out: a 2-px bump (cols 17-18), then cols 11-24, then nearly the whole width; the bar below (row 2) never changes
+legend: 1 L33 dull cyan; 2 L84 green
+USE the pattern at your own size and palette, never these pixels.
+```
+FRAME 0 (100 ms)
+11111111111111111111111111111111
+22222222222222222222222222222222
+FRAME 1 (100 ms)
+11111111111111112211111111111111
+22222222222222222222222222222222
+FRAME 2 (100 ms)
+11111111112222222222222211111111
+22222222222222222222222222222222
+FRAME 3 (100 ms)
+11222222222222222222222222222222
+22222222222222222222222222222222
+```

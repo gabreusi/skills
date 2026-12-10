@@ -1,0 +1,36 @@
+EXAMPLE 12x9 px, 3 panels, one legend; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: the blob sinks 1 px in 3 steps: its top row (row 1) narrows 6, 4, 2 px while its bottom row (row 9, letter 4) widens 4, 6, 8; the next frame is the whole blob 1 px lower
+legend: 1 L17 gray; 2 L21 dull violet (background); 3 L30 dull teal; 4 L51 teal; 5 L71 green; 6 L81 green; 7 L90 green
+USE the pattern at your own size and palette, never these pixels.
+```
+FRAME 1
+222555555222
+256776555552
+557555555555
+555155551555
+555155551554
+455555555544
+445555555443
+244444444432
+222244442222
+FRAME 2
+222255552222
+226776555522
+557555555555
+555155551555
+555155551554
+455555555544
+445555555443
+244444444432
+222444444222
+FRAME 3
+222224422222
+224555555422
+256776555552
+557555555555
+555155551555
+555155551554
+455555555544
+445555555443
+224444444422
+```

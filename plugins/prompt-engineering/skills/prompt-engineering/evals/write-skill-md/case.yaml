@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: write-skill-md
+expected_outcome: |
+  A SKILL.md with name and description frontmatter, a description in third person that says what it does and
+  when to use it, a short body with one default way (git describe / git log since the last tag), and nothing
+  that goes stale.

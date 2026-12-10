@@ -1,0 +1,34 @@
+# 1-bit: two inks (HW-1BIT-01). Shading comes from a Bayer 2x2 pattern between the two inks.
+name: one-bit-ghost
+style: one-bit
+mode: strict
+kind: sprite
+canvas: [16, 16]
+palette: one-bit
+view: side
+regions: |
+  ................
+  .....GGGGGG.....
+  ...GGGGGGGGGG...
+  ..GGGGGGGGGGGG..
+  ..GGGEEGGEEGGG..
+  .GGGGEEGGEEGGGG.
+  .GGGGGGGGGGGGGG.
+  .GGGGGGGGGGGGGG.
+  .GGGGGGEEGGGGGG.
+  .GGGGGGGGGGGGGG.
+  .GGGGGGGGGGGGGG.
+  .GGGGGGGGGGGGGG.
+  .GGGGGGGGGGGGGG.
+  .GGG.GGGG.GGGG..
+  ..G...GG...GG...
+  ................
+legend: {G: sheet, E: hole}
+materials:
+  sheet: {ramp: [0, 1], bias: 0.18, volume: {type: sphere, bounds: [0, 1, 16, 18]}}
+  hole: {ramp: [0], volume: flat}
+outline: {mode: dark, index: 0}
+dither: bayer2
+pivot: [8, 14]
+background: '#1a1c2c'
+notes: Original ghost. Dither only between the two adjacent inks of one ramp (ALG-04).

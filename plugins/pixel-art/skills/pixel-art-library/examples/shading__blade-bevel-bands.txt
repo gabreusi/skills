@@ -1,0 +1,15 @@
+EXAMPLE 30x9 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: the blade as long bands under its edge 1: light 7 (rows 2-3), mid 5 (rows 4-5), a dark 1-px fuller line 3 (row 6), then 4; each band runs the full length
+legend: 1 L0 gray; 2 L35 gray; 3 L45 gray; 4 L52 gray; 5 L60 gray; 6 L74 gray
+USE the pattern at your own size and palette, never these pixels.
+```
+111111111111111111111111111111
+666666666666666666666666666665
+666666666666666666666666666666
+444444444444444444444444444444
+444444444444444444444444444444
+222222222222222222222222222222
+333333333333333333333333333333
+333333333333333333333333333333
+333333333333333333333333333333
+```

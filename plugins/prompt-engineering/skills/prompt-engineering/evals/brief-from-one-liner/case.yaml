@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: brief-from-one-liner
+expected_outcome: |
+  A subagent brief, in the skill's brief template, built from facts the run checked in the repo: pricing.py,
+  test_pricing.py, the test command from README.md. It has an objective, context as pointers, boundaries,
+  a budget in tool calls with a checkpoint, an output format and a done-when tied to the test passing.
+context:
+  scaffold_script: place-files.sh

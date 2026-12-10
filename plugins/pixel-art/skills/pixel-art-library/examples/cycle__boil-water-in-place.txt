@@ -1,0 +1,30 @@
+EXAMPLE 28x11 px, 2 panels, one legend; letters rise with L (OKLab 0-100); rows, cols from 1; after panel 1, - = unchanged, rows end at their last change
+SHOWS: dark dashes 1 on lit water 2 re-break in place: FRAME 1 shortens one (row 4), splits and merges others (rows 6-9); none slides sideways
+legend: 1 L22 gray; 2 L91 gray (background)
+USE the pattern at your own size and palette, never these pixels.
+```
+FRAME 0 (60 ms)
+2222222222222222222222222222
+2222222222222222222222222222
+1111112222222222222222222222
+1111112222222222222222222222
+2222222222222222222222222222
+2222222222222222222221112222
+2222222222222222222222211122
+2122222222222222222221112222
+2222112222112222222222222222
+2222222222222222222222222222
+2122222222222222222222222222
+FRAME 1 (60 ms)
+-
+-
+-
+--2222
+-
+---------------------22-11
+-----------------------2--1
+-2-----1111----------222
+----2-1111-2
+-
+12
+```

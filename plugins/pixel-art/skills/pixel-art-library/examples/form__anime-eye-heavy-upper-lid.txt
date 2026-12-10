@@ -1,0 +1,21 @@
+EXAMPLE 23x15 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: the upper lid is the darkest line 1, 2-3 px thick over the iris and thicker toward the outer corner (rows 3-9); no lower line: white b meets skin a (rows 10-14)
+legend: 1 L27 gray; 2 L34 dull violet; 3 L43 violet; 4 L44 crimson; 5 L53 blue; 6 L67 blue; 7 L81 red; 8 L84 blue; 9 L88 gray; a L88 dull orange (background); b L100 gray
+USE the pattern at your own size and palette, never these pixels.
+```
+aaaaaaaaaaaaaaaaaaaaaaa
+aaaaaa4aaaaaaaaaaaaaaaa
+aaaaaaa4111111114aaaaaa
+aa4aaaaa1111111111a77aa
+aaa4111111993223914a77a
+aaaaa111199352bb391a77a
+aaaaaa11999352bb3994aaa
+aaa4aa11999352253991aaa
+aaaa411199936226399a7aa
+aaaaaa41bbbbb5285bbaaaa
+aaaaaaa4bbb568665bb7aaa
+aaaaaaaabbbb5555bbbaaaa
+aaaaaaaaabbbbbbbbb7aaaa
+aaaaaaaaa7bbbbbbb7aaaaa
+aaaaaaaaaaaa7777aaaaaaa
+```

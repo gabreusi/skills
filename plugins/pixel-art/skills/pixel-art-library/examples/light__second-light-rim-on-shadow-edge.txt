@@ -1,0 +1,23 @@
+EXAMPLE 10x17 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: a 1-px saturated green rim 8 (L74) runs down the jaw's shadow side (cols 6-8, rows 3-17) between shadow skin 5 and the outline 1, absent at the top
+legend: 1 L21 dull violet; 2 L27 dull blue; 3 L31 dull crimson; 4 L43 teal; 5 L43 red; 6 L57 green; 7 L61 red; 8 L74 green; 9 L77 orange
+USE the pattern at your own size and palette, never these pixels.
+```
+3333335333
+9933335333
+5333555835
+5555555855
+5555775855
+5577775858
+5577755883
+5557755881
+5555558831
+5555558816
+5555588144
+5555588144
+3555581444
+5555811444
+5555811114
+5553812221
+5538312222
+```

@@ -1,0 +1,23 @@
+EXAMPLE 12x17 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: rope (rows 1-5, cols 8-9): darks 2, 9 swap places row by row; hair (rows 11-16): 1-px checkers of oranges t, m, n
+legend: 1 L27 dull teal; 2 L29 gray; 3 L30 dull blue; 4 L31 dull green; 5 L33 dull yellow; 6 L34 dull teal; 7 L34 dull cyan; 8 L34 green; 9 L35 gray; a L35 dull cyan; b L39 gray; c L41 gray; d L41 dull green; e L42 blue; f L46 blue; g L47 gray; h L47 teal; i L47 dull yellow; j L49 dull brown; k L49 brown; m L56 brown; n L57 red; o L66 red; p L69 red; q L70 green; r L74 dull orange; s L75 red; t L76 red
+USE the pattern at your own size and palette, never these pixels.
+```
+1qqqqqq94qqq
+s4qqqqq92qqq
+tt6hqqq29qqq
+tts4qqq29qqq
+tttt8qq92qqq
+tttts5qg2qqq
+tttttt6ciqqq
+tttttt3bjqqq
+ttttttp6gqqq
+ttttttt4dqqq
+tntmttttaeee
+tmtmttttaeee
+tmtmtttt7eff
+tmsnsttt7eff
+nsmtntttraff
+mtmtkttttaff
+mtttottttaff
+```

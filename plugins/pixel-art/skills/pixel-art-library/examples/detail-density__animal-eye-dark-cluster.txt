@@ -1,0 +1,18 @@
+EXAMPLE 16x12 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: a near-black pupil cluster 1 (rows 7-9, cols 6-12) with one light pixel 5 in its upper middle (row 8, col 10); a pale arc 4, 5 two rows above (rows 3-4); no eyeball outline
+legend: 1 L30 dull magenta; 2 L41 dull magenta; 3 L44 dull magenta (background); 4 L68 violet; 5 L88 dull blue
+USE the pattern at your own size and palette, never these pixels.
+```
+3333333333333332
+3333333333333333
+3333444554333333
+3344444444443333
+3422222222244333
+3222222222224433
+2222211111222433
+3222111151122233
+3333331111112223
+3333333333112222
+3333333333322222
+3333333333333222
+```

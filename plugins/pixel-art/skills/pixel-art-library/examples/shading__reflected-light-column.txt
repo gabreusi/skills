@@ -1,0 +1,17 @@
+EXAMPLE 5x11 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: shadow side: between the core shadow 2 (L42, col 3) and the outline 1 runs one column of duller, lighter 3 (L44) at col 4, rows 3-7
+legend: 1 L38 red; 2 L42 magenta; 3 L44 crimson; 4 L49 red; 5 L55 dull teal; 6 L62 red; 7 L100 gray
+USE the pattern at your own size and palette, never these pixels.
+```
+55777
+51177
+23317
+42331
+44231
+64231
+64231
+44217
+42217
+42177
+11777
+```

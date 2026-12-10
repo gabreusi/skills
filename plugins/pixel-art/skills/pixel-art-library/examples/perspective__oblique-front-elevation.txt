@@ -1,0 +1,22 @@
+EXAMPLE 26x16 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: the fence front is drawn face-on (rows 9-16): level top, upright posts, no foreshortening; the one depth edge, the grass verge at the left (rows 4-8), steps 1:1
+legend: 1 L49 dull crimson; 2 L49 dull brown; 3 L54 dull cyan; 4 L54 dull red; 5 L58 red; 6 L61 orange; 7 L63 red; 8 L69 orange; 9 L73 green; a L80 green; b L81 orange
+USE the pattern at your own size and palette, never these pixels.
+```
+bbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbb
+3abbbbbbbbbbbbbbbbbbbbbbbb
+aa3bbbbbbbbbbbbbbbbbbbbbbb
+aa3bbbbbbbbbbbbbbbbbbbbbbb
+aaa39bbbbbbbbbbbbbbbbbbbbb
+aaaaaabbbbbbbbbbbbbbbbbbbb
+44aa422bbbbbbbb4222b422bbb
+bb42bbb411122b4bbbb4bbb422
+8b21888b18bbb4188841888b48
+68b476882b88811888b466881b
+58828568187885185881856848
+58816857185786185881685618
+58815855185585185881585518
+5b517868187865165b61685818
+```

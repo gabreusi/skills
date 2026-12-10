@@ -1,0 +1,21 @@
+EXAMPLE 26x15 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: on the hill the texture runs along the slope: cream strokes 9, a and dark bands 1-3 lie diagonal, 1-3 px thick, parallel to the ridge
+legend: 1 L36 dull brown; 2 L41 dull brown; 3 L43 brown; 4 L48 gray; 5 L51 dull brown; 6 L54 gray; 7 L57 dull brown; 8 L59 gray; 9 L76 yellow; a L87 dull yellow; b L87 dull blue; c L93 gray
+USE the pattern at your own size and palette, never these pixels.
+```
+666666811122222255cccccccb
+6666666611122222255ccccccc
+77766666661222222225cccccc
+777777666661222212225bbbbb
+9977777766611222112224cccc
+99977777777712222112225ccc
+555577777777722222112225cc
+5555577777755555522111225c
+a9555559955559955552112222
+aa95555aaa5555aa5555555555
+aaa53355aa5aa5555559955599
+33333333333aa5555559aa5599
+33333333333333333333aa5555
+33333333333993333993355555
+33313333323999339993555555
+```

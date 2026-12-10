@@ -1,0 +1,24 @@
+EXAMPLE 20x18 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: cols 11-20: near frond in 2x2 cells, each value repeats over 2 rows and 2 cols; cols 1-10: far frond and water at 1 px
+legend: 1 L30 dull blue; 2 L36 dull cyan; 3 L41 green; 4 L41 dull cyan; 5 L45 teal; 6 L49 green; 7 L53 dull cyan; 8 L55 green; 9 L55 teal; a L58 teal; b L60 cyan; c L61 green; d L61 teal
+USE the pattern at your own size and palette, never these pixels.
+```
+22222222226666663388
+22222299996666663388
+22227aaaaa6666663333
+22299aaaaa6666663333
+22aaaadaaa6666663333
+229aaddaaa6666663333
+299a5daaaa6666666333
+29aa5daaaa6666666333
+299a5daaaa7d66cc2222
+7aa95daad42266cc2222
+9aa75a22222266cc2222
+b1255daa977566cc2222
+a1255daa975d22663363
+57955a9a755d22663363
+57955a95555d22223333
+55755995555d22213333
+55555b95555d22111166
+15557a5555b222111166
+```

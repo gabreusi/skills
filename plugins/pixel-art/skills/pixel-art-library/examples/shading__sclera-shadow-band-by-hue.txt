@@ -1,0 +1,19 @@
+EXAMPLE 20x13 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: under the lid 1, the top rows of the sclera are pale grey 9 (L88, rows 4-6), as light as the skin a, with pure white b below
+legend: 1 L27 gray; 2 L44 crimson; 3 L49 red; 4 L62 red; 5 L70 red; 6 L76 orange; 7 L81 red; 8 L88 gray; 9 L88 dull orange (background); a L100 gray
+USE the pattern at your own size and palette, never these pixels.
+```
+99999999999999999999
+99997999921111299999
+99979721111111112999
+99791111133888111299
+99928883344aa8811199
+99988883445aa8881199
+999aaaa4545488881199
+999aaaaa6564aaa11999
+999aaaa4564aaaa12999
+9997aaaa44aaaaa19999
+99999aaaaaaaaa199999
+9999977aaaaaa7999999
+99999997779999999999
+```

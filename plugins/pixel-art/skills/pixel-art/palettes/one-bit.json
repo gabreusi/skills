@@ -1,0 +1,14 @@
+{
+ "name": "1-bit ink/paper (skill original)",
+ "author": "pixel-art skill",
+ "source": "palettes/one-bit.json",
+ "license": "CC0-1.0 (original to this skill)",
+ "license_unverified": false,
+ "accessed": "2026-11-18",
+ "notes": "Two visible colors (HW-1BIT-01).",
+ "colors": [
+  "#1a1c2c",
+  "#f4f4e8"
+ ],
+ "research": "research/hardware-modern-1bit.md"
+}

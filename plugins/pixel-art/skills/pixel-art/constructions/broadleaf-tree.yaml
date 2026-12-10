@@ -1,0 +1,338 @@
+# Construction sheet (format: templates/construction-sheet.yaml; checker: scripts/construction.py check).
+sheet: 1
+subject: broadleaf-tree
+title: Broadleaf tree in leaf, side view, from trunk and forked limbs to crown masses and leaf clumps
+area: landscape
+aliases: [tree, broadleaf tree, deciduous tree, leafy tree, oak, oak tree, maple, elm, beech, ash tree, round tree, shade tree, hardwood tree, tree in leaf, summer tree, poplar, columnar tree, spreading tree, young tree, sapling]
+default: a mature open-grown oak with a round, dome-shaped crown wider than it is tall, on a short thick trunk
+covers:
+  views: [side, the side view used in landscapes and in side-view and top-down games]
+  sizes: trees from about {min_h_px} to {max_h_px} pixels tall (ground to crown top)
+  styles: [realistic, stylised game art]
+not_covered:
+  - single leaves, and bark beyond a few furrows and a knot; the sheet stops at the leaf clump, and how pixels fill a clump is the piece's decision (the rules below)
+  - the exact number and placement of clumps on a crown of another shape than the sheet's masses; the sheet places a pattern to repeat
+  - a tree seen from above (a crown plan), isometric trees, a tree in a strong wind
+  - a leafless winter tree with its whole branch system, a weeping tree with hanging curtains, palms
+  - flowers, fruit, autumn colour, roots above the ground, a forest of overlapping crowns
+  - an exact branch count; only the main limbs that carry the masses are placed
+
+unit: {name: H, is: "the tree's whole height, from the ground line at the trunk's base to the top of the crown"}
+frame: {origin: "the middle of the trunk's base on the ground line", y: up}
+
+values:
+  min_h_px:   {value: 32, basis: choice, why: "the range the request names; below it a crown has room for few masses", is: smallest tree height in pixels the sheet is meant for}
+  max_h_px:   {value: 128, basis: choice, why: the range the request names, is: largest tree height in pixels the sheet is meant for}
+  flare:      {value: 2.2, basis: choice, why: "three sources say the trunk is wider at the ground than higher up and give no number; measured on a trunk the owner preferred to this sheet's (their verdict of 2026-12-09, owner_notes): that one flares to about 2.4", is: "half-width of the trunk at the ground as a multiple of its half-width higher up"}
+  flare_min_px: {value: 2, basis: choice, why: "no source read gives a number; a maker's run at 40 px lost a flare of 0.06 H to one row, and two rows is the least that reads as a widening", is: "fewest pixel rows the root flare takes, whatever the tree's size"}
+  trunk_hw:   {value: 0.05, basis: choice, why: "no source read gives the trunk's width; one source says big old trees have short thick trunks. A tenth of the height keeps a trunk of at least three pixels at the smallest size", is: half-width of the trunk above the flare}
+  flare_h:    {value: 0.08, basis: choice, why: "no source read says how high the flare reaches; measured on a trunk the owner preferred to this sheet's (their verdict of 2026-12-09, owner_notes)", is: height of the root flare above the ground}
+  fork_y:     {value: 0.25, basis: choice, why: "no source read gives the bare trunk's height; one source says bigger trees have shorter trunks. Set below the crown's underside so that the fork and the first stretch of the limbs show under the foliage: the owner preferred a trunk whose Y fork is visible (2026-12-09), and at 0.3 the fork was inside the crown and came out as a T", is: "height of the first fork, where the lower primary limb leaves the trunk"}
+  fork_gap:   {value: 0.06, basis: choice, why: "two sources have limbs leave the trunk at different heights (one draws the second primary limb higher on the other side, one sets branches on stubs along the trunk) and give no distance; about two to eight pixels across the sheet's range", is: "how much higher the second primary limb leaves the trunk than the first"}
+  split_a:    {value: 0.5, basis: choice, why: "one source splits each limb unequally into smaller ones and gives no place; halfway out on one side", is: "where the left primary limb divides, as a share of the way from its root to the upper mass"}
+  split_b:    {value: 0.6, basis: choice, why: "as for split_a, and different from it so the two sides do not split as a pair", is: "where the right primary limb divides, as a share of the way from its root to the upper mass"}
+  limb_taper: {value: 0.7, basis: choice, why: "three sources say each branch is thinner than the one it leaves and taper toward the tips, and give no ratio", is: "half-width of a limb as a share of the half-width of the limb or trunk it leaves"}
+  fork_flare: {value: 1.5, basis: choice, why: "no source read gives it; measured on a trunk the owner preferred to this sheet's (their verdict of 2026-12-09, owner_notes): that trunk widens to about 1.7 times its width where the limbs leave", is: "half-width of the trunk at the first fork, as a multiple of its half-width below"}
+  fork_flare_share: {value: 0.25, basis: choice, why: "the owner called the trunk of a 118 px oak drawn from this sheet ugly, 'like an hourglass' (2026-12-10, owner_notes): the widening into the fork began above the trunk's middle and met the root flare. Redrawn with the widening on the top 6 of 30 rows of bare trunk, about a quarter of what is left above the root flare, and the owner then called the piece good for the skill", is: "share of the bare trunk above the root flare that the widening into the fork takes"}
+  fork_flare_h: {from: (fork_y - flare_h) * fork_flare_share, basis: derived, is: "height of the widening into the fork, measured down from the fork"}
+  cast_fade:  {value: 0.08, basis: choice, why: "no source read gives it; on the trunk the owner preferred (2026-12-09, owner_notes) the change from the crown's shadow to the lit trunk is dithered over about ten rows of a tree about 126 px tall, and a hard-edged dark cap on the 118 px oak of 2026-12-10 was part of what read as an hourglass", is: "height over which the crown's shadow on the trunk thins out, as scattered pixels"}
+  trunk_tones: {value: 5, basis: choice, why: "sources shade the trunk on the side away from the light and give no count; measured on a trunk the owner preferred to this sheet's (their verdict of 2026-12-09, owner_notes): lit edge, light, middle, dark, darkest across the width", is: tones across the trunk's width from the lit edge to the far side}
+  bark_min_px: {value: 5, basis: choice, why: "no source read gives it; below this width a furrow takes a third of the trunk", is: narrowest trunk in pixels that takes bark furrows}
+  limb_hw:    {from: trunk_hw * limb_taper, basis: derived, is: half-width of a primary limb where it leaves the trunk}
+  twig_hw:    {from: limb_hw * limb_taper, basis: derived, is: half-width of a branch where it leaves a primary limb}
+  crown_low:  {value: 0.28, basis: choice, why: "one source says limbs sink as they get longer, so the crown's underside hangs a little below the fork; no source gives a number", is: height of the crown's underside at its lowest}
+  crown_hw:   {value: 0.46, basis: choice, why: "sources call the mature oak's crown a dome and give no ratio; this makes the crown about a third wider than it is tall", is: half-width of the crown envelope}
+  crown_cy:   {from: (crown_low + 1) / 2, basis: derived, is: height of the crown envelope's middle}
+  crown_ry:   {from: (1 - crown_low) / 2, basis: derived, is: half-height of the crown envelope}
+  mass_aspect: {value: 1.3, basis: choice, why: "no source read sizes the masses; a mass is a rounded clump a little wider than tall whatever the crown's shape, so a wide crown gets more masses, not flatter ones (a maker's run found masses that took the envelope's proportions became flat discs in the spreading crown)", is: "a mass's width over its height"}
+  top_frac:   {value: 0.45, basis: choice, why: no source read sizes the masses, is: "half-height of the top mass as a share of the crown's half-height"}
+  top_ry:     {from: top_frac * crown_ry, basis: derived, is: half-height of the top mass}
+  top_rx:     {from: top_ry * mass_aspect, basis: derived, is: half-width of the top mass}
+  up_frac:    {value: 0.42, basis: choice, why: no source read sizes the masses, is: "half-height of an upper side mass (and of a crest mass) as a share of the crown's half-height"}
+  up_ry:      {from: up_frac * crown_ry, basis: derived, is: half-height of an upper side mass}
+  up_rx:      {from: up_ry * mass_aspect, basis: derived, is: half-width of an upper side mass}
+  up_x:       {value: 0.5, basis: choice, why: no source read places the masses, is: "how far out an upper side mass's centre lies, as a share of the crown's half-width"}
+  up_y:       {value: 0.15, basis: choice, why: no source read places the masses, is: "how far above the crown's middle an upper side mass's centre lies, as a share of the crown's half-height"}
+  low_frac:   {value: 0.4, basis: choice, why: no source read sizes the masses, is: "half-height of a lower side mass as a share of the crown's half-height"}
+  low_ry:     {from: low_frac * crown_ry, basis: derived, is: half-height of a lower side mass}
+  low_rx:     {from: low_ry * mass_aspect, basis: derived, is: half-width of a lower side mass}
+  low_x:      {value: 0.58, basis: choice, why: "no source read places the masses; the lower masses reach further out because the lowest limbs are the most nearly level", is: how far out a lower side mass's centre lies as a share of the crown's half-width}
+  crest_x:    {value: 0.51, basis: choice, why: "no source read places them; used by the spreading variant only, where five masses leave the envelope's upper corners empty", is: "how far out a crest mass's centre lies, as a share of the crown's half-width"}
+  crest_y:    {value: 0.49, basis: choice, why: "as for crest_x", is: "how far above the crown's middle a crest mass's centre lies, as a share of the crown's half-height"}
+  rim:        {value: 0.7, basis: choice, why: "no source read; the point on a mass's rim halfway round between its top and its side", is: "a point on a mass's rim between its top and its side, as a share of its half-width and half-height"}
+  side_in:    {value: 0.95, basis: choice, why: "one source wants broad changes of direction with notches at the crown's edge; no depth given", is: "how far out the crown's outline reaches between the side masses, as a share of the crown's half-width"}
+  hole_t:     {value: 0.55, basis: choice, why: "four sources put holes where branches show between masses and none places them; a little over halfway along the upper branch is where the upper and lower masses meet", is: "where a sky hole sits on the upper branch, as a share of the way from the limb's split to the upper mass"}
+  hole_r:     {value: 0.035, basis: choice, why: "six sources say to leave gaps where limbs show and give no size; a hole of one to four pixels across the sheet's range", is: radius of a sky hole between masses}
+  narrow_ratio: {value: 5, basis: choice, why: "one source states it (a columnar crown about five times as tall as wide, a fastigiate one about ten); used by the narrow variant", is: "crown height over crown width in the narrow variant"}
+  foliage_tones: {value: 3, basis: sourced, sources: [s6, s8, s9], is: "tones of the foliage: dark, middle, light"}
+  mid_d:      {value: 0.3, basis: choice, why: "two sources light the crown from above and to one side as one form before its clumps; none places the edge of the light", is: "how far above its centre the whole crown's light edge crosses a mass on the shadow side (and a lower mass on the light side), as a share of the mass's half-height"}
+  mid_s:      {value: 0.5, basis: choice, why: "as for mid_d; the light reaches lower on the side it comes from", is: "how far below its centre the whole crown's light edge crosses the upper mass on the light side, as a share of its half-height"}
+  lit_d:      {value: 0.2, basis: choice, why: "no source read sizes the lightest tone; it stays on the top and the light side", is: "how far below its centre the lit cap's lower edge crosses the upper mass on the light side, as a share of its half-height"}
+  lit_s:      {value: 0.5, basis: choice, why: "no source read sizes the lightest tone", is: "how far the lit cap reaches across the top mass toward the shadow side, as a share of its half-width"}
+  clump_w:    {value: 0.1, basis: choice, why: "no source read gives a clump's size in pixels; two sources keep clumps alike and repeated, and one critique-based library rule puts edge clumps at two to seven pixels. A tenth of the height is about six pixels at 64 and thirteen at 128, and three at the smallest size, where a clump is a notch in the outline", is: width of a leaf clump}
+  clump_hw:   {from: clump_w / 2, basis: derived, is: half-width of a leaf clump}
+  clump_h:    {value: 0.06, basis: choice, why: "no source read gives one; a little lower than wide, as the sources' clumps sit as tufts on a base", is: "height of a leaf clump from its base to its highest tip"}
+  cast_h:     {value: 0.1, basis: choice, why: "two sources shade the trunk and limbs under the crown and one critique says the trunk under the crown sits in its shadow; no depth given; measured on a trunk the owner preferred to this sheet's (their verdict of 2026-12-09, owner_notes)", is: "how far down the trunk the crown's shadow reaches below the crown's underside"}
+
+steps:
+  - do: "Block in the whole tree: the ground line, then the crown as one envelope, an ellipse from {crown_low} to the top and {crown_hw} either side of the axis; the tree is one unit tall."
+    guides: [ground, envelope, axis]
+    landmarks: [base, crown_top, crown_side, crown_under]
+    sources: [s1, s3, s8]
+  - do: "Draw the trunk from the ground to the first fork at {fork_y}: {trunk_hw} either side of the axis, widening to {flare} times that at the ground over the lowest {flare_h}. On a small tree the flare still takes at least {flare_min_px} rows and one pixel more on each side. The sides are never two parallel lines, and the two widenings never meet: between them the trunk keeps a waist of even width, and it widens again only over its top {fork_flare_h}, to {fork_flare} times its width at the fork, where the limbs leave. The two sides differ: the side toward the light runs nearly straight into a short foot, the far side spreads lower and further into a longer one, so the base is not a mirrored bell. The fork lies below the crown's underside, so the trunk's top and the start of each limb show as a Y under the foliage."
+    guides: [trunk_side]
+    landmarks: [root_flare, fork]
+    sources: [s1, s2, s6, s11]
+  - do: "Draw the limbs as tapering wedges that fork in turn, never as straight lines from one point. The left primary limb leaves the trunk at the fork, {limb_hw} either side, and rises steeply, more up than out, toward the upper left mass as far as split_l, where it divides unequally: one branch sideways to the lower left mass, one on up across the left sky hole to the upper left mass. The right primary limb leaves higher, at fork_hi, and divides further out, at split_r, the same way. The trunk goes on above fork_hi as the leader to the top mass. Each branch is {limb_taper} as wide as the limb it leaves and tapers to a point inside its mass; each join is a narrow wedge running into the parent, not a T, and no limb leaves the trunk level."
+    guides: [limb_main_l, limb_main_r, limb_low_l, limb_low_r, limb_up_l, limb_up_r, limb_top]
+    landmarks: [fork_hi, split_l, split_r]
+    sources: [s1, s6, s11, s14]
+  - do: "Hang the masses on the limb ends: a top mass touching the envelope's top, an upper side mass on each side above the crown's middle, a lower side mass on each side resting on the crown's lowest row and reaching further out; each is {mass_aspect} times as wide as tall whatever the crown's shape (a spreading crown adds a crest mass on each side under the envelope's upper corners). The masses are construction: they say where the crown bulges and how light falls, and they are never painted as separate balls."
+    guides: [mass_top_g, mass_up_g, mass_low_g, mass_crest_g]
+    landmarks: [mass_top, mass_up, mass_low, mass_crest]
+    sources: [s1, s2, s6, s8, s11]
+  - do: "Fill the whole crown as one dark shape before any light: a single outline that bulges at each mass's outer rim, dips in between, reaches {side_in} of the envelope at the sides, runs flat along the lower masses' undersides and rises in the middle to the under-gap at hole_low, where the fork and limbs show. It fills the envelope: an empty corner is pushed out to it."
+    guides: [crown_body, crown_body_wide]
+    landmarks: [hole_low, rim_low_in, rim_low_bot, rim_low_out, rim_low_side, rim_side, rim_up_side, rim_up_sh, rim_up_top, rim_crest_sh, rim_crest_top, rim_top_sh]
+    sources: [s8, s11, s14]
+  - do: "Cut the sky holes into the dark body where a limb crosses between masses: one on each side, {hole_t} of the way along the upper branch, not at matching heights (the branch shows across it), and the under-gap; each is ringed by foliage, ragged rather than round, about {hole_r} from its middle to its edge."
+    guides: [hole_upper_l, hole_upper_r, hole_under]
+    landmarks: [hole_left, hole_right]
+    sources: [s1, s2, s3, s8, s10, s11]
+  - do: "Light the crown as one form, from above and to one side (here the upper right): the middle tone covers its upper part above one light edge that runs from high on the shadow side to low on the light side, crossing the masses where mid_d and mid_s put it; the lightest tone is one cap over the top mass's light half and the upper mass on the light side. The core, the underside, the side away from the light and the ring round each hole stay dark. The trunk is dark on the side away from the light and in the crown's shadow for {cast_h} below the crown."
+    guides: [tone_mid, tone_mid_wide, tone_lit, tone_lit_wide, trunk_shade, trunk_cast]
+    landmarks: [shade_a, shade_b, shade_c, shade_d, shade_e, shade_f, cap_a, cap_b, cap_c, cap_d, cap_e]
+    sources: [s1, s6, s8, s12, s14]
+  - do: "Shade and mark the trunk and each limb as a round form of its own: across its width, from the side toward the light to the far side, a lit edge, then light, middle, dark and the darkest tone ({trunk_tones} tones on the trunk, fewer on a thin limb). Under the crown, for {cast_h}, every tone is darker; that shadow has no edge: it thins out downward over {cast_fade} as scattered pixels, never a ruled line and never a dark cap. Then the bark: a few broken furrows running along the trunk and bending with its sides, each a step darker than the tone under it, more of them on the shadow half; a broken light strip just inside the lit edge; at most one knot. A trunk narrower than {bark_min_px} pixels takes the tones and no furrows."
+    guides: [bark_a, bark_b, knot]
+  - do: "Break the crown into leaf clumps, the smallest form: a clump is {clump_w} wide, a flat base under three pointed leaf tips of unequal height, all clumps alike in size and shape. Set a row of them on the outer rim of the top and upper masses (they make the outline), hang clumps pointing down under the lower masses, and along each light edge hang clumps of the lighter tone over the darker and push a few dark clumps up into the light, so every light edge is a run of clumps biting both ways. Each clump takes the tone of the zone it sits in: lit on the top and light side, middle on the shadow side's top, dark under the crown."
+    guides: [cl_low_in_l, cl_low_in_r, cl_low_bot_l, cl_low_bot_r, cl_low_out_l, cl_low_out_r, cl_low_side_l, cl_low_side_r, cl_side_l, cl_side_r, cl_up_side_l, cl_up_side_r, cl_up_sh_l, cl_up_sh_r, cl_up_top_l, cl_up_top_r, cl_crest_sh_l, cl_crest_sh_r, cl_crest_top_l, cl_crest_top_r, cl_top_sh_l, cl_top_sh_r, cl_crown_top, cl_shade_b, cl_shade_c, cl_shade_d, cl_shade_e, cl_shade_ab, cl_shade_cd, cl_shade_ef, cl_back_bc, cl_back_de, cl_cap_c, cl_cap_d, cl_cap_e, cl_cap_bc, cl_cap_de, cl_capback_cd, cl_capback_ea]
+    sources: [s1, s3, s9, s10, s11, s14]
+  - do: "Draw the final outline over the clumps and erase every guide: the crown's edge is the outer edge of the rim clumps, with a notch between each two and an occasional deeper one between masses, never the body's smooth curve, a mass's ellipse or the envelope; the masses show only as changes of tone inside the crown, and the limbs only in the holes and the under-gap."
+    no_guide: nothing new is drawn; the outline is redrawn over the clumps
+
+landmarks:
+  base:        {x: 0, y: 0, is: middle of the trunk's base on the ground line}
+  root_flare:  {x: trunk_hw * flare, y: 0, mirror: true, is: the trunk's outer edge at the ground}
+  fork:        {x: 0, y: fork_y, is: "the first fork, where the left primary limb leaves the trunk"}
+  fork_hi:     {x: 0, y: fork_y + fork_gap, is: "where the right primary limb leaves the trunk, which goes on as the leader"}
+  crown_top:   {x: 0, y: 1, is: top of the crown and of the tree}
+  crown_under: {x: 0, y: crown_low, is: the crown's underside on the axis}
+  crown_side:  {x: crown_hw, y: crown_cy, mirror: true, is: the crown's widest point}
+  mass_top:    {x: 0, y: 1 - top_ry, is: centre of the top mass}
+  mass_up:     {x: up_x * crown_hw, y: crown_cy + up_y * crown_ry, mirror: true, is: centre of an upper side mass}
+  mass_low:    {x: low_x * crown_hw, y: crown_low + low_ry, mirror: true, is: centre of a lower side mass}
+  mass_crest:  {x: crest_x * crown_hw, y: crown_cy + crest_y * crown_ry, mirror: true, only: [spreading], is: centre of a crest mass under the envelope's upper corner}
+  split_l:     {x: mass_up_l.x * split_a, y: fork_y + (mass_up_l.y - fork_y) * split_a, is: where the left primary limb divides}
+  split_r:     {x: mass_up_r.x * split_b, y: fork_hi.y + (mass_up_r.y - fork_hi.y) * split_b, is: where the right primary limb divides}
+  hole_left:      {x: split_l.x + (mass_up_l.x - split_l.x) * hole_t, y: split_l.y + (mass_up_l.y - split_l.y) * hole_t, is: "the left sky hole, where the left upper branch crosses between the upper and lower masses"}
+  hole_right:  {x: split_r.x + (mass_up_r.x - split_r.x) * hole_t, y: split_r.y + (mass_up_r.y - split_r.y) * hole_t, is: "the right sky hole, where the right upper branch crosses between the upper and lower masses"}
+  hole_low:    {x: 0, y: mass_low_r.y, is: the top of the under-gap where the fork and limbs show}
+  rim_low_in:  {x: mass_low_r.x - low_rx * rim, y: mass_low_r.y - low_ry * rim, mirror: true, is: "the outline under a lower mass, on the under-gap's side"}
+  rim_low_bot: {x: mass_low_r.x, y: mass_low_r.y - low_ry, mirror: true, is: "the outline's lowest point, under a lower mass"}
+  rim_low_out: {x: mass_low_r.x + low_rx * rim, y: mass_low_r.y - low_ry * rim, mirror: true, is: "the outline under a lower mass's outer corner"}
+  rim_low_side: {x: mass_low_r.x + low_rx, y: mass_low_r.y, mirror: true, is: "the outline at a lower mass's outer side, the crown's lower bulge"}
+  rim_side:    {x: crown_hw * side_in, y: crown_cy, mirror: true, is: "the outline's notch between the lower and upper side masses"}
+  rim_up_side: {x: mass_up_r.x + up_rx, y: mass_up_r.y, mirror: true, is: "the outline at an upper mass's outer side"}
+  rim_up_sh:   {x: mass_up_r.x + up_rx * rim, y: mass_up_r.y + up_ry * rim, mirror: true, except: [spreading], is: "the outline on an upper mass's shoulder"}
+  rim_up_top:  {x: mass_up_r.x, y: mass_up_r.y + up_ry, mirror: true, except: [spreading], is: "the outline on an upper mass's top, below the top mass"}
+  rim_crest_sh: {x: mass_crest_r.x + up_rx * rim, y: mass_crest_r.y + up_ry * rim, mirror: true, only: [spreading], is: "the outline on a crest mass's shoulder"}
+  rim_crest_top: {x: mass_crest_r.x, y: mass_crest_r.y + up_ry, mirror: true, only: [spreading], is: "the outline on a crest mass's top"}
+  rim_top_sh:  {x: top_rx * rim, y: mass_top.y + top_ry * rim, mirror: true, is: "the outline on the top mass's shoulder"}
+  shade_a:     {x: mass_up_l.x - up_rx, y: mass_up_l.y + mid_d * up_ry, is: "the whole crown's light edge, where it leaves the outline on the shadow side"}
+  shade_b:     {x: mass_up_l.x, y: mass_up_l.y + mid_d * up_ry, is: the light edge across the upper mass on the shadow side}
+  shade_c:     {x: 0, y: mass_top.y - top_ry, is: the light edge under the top mass}
+  shade_d:     {x: mass_up_r.x - up_rx / 2, y: mass_up_r.y - mid_s * up_ry, is: "the light edge at its lowest, across the upper mass on the light side"}
+  shade_e:     {x: mass_low_r.x, y: mass_low_r.y + mid_d * low_ry, is: the light edge across the lower mass on the light side}
+  shade_f:     {x: mass_low_r.x + low_rx, y: mass_low_r.y + mid_d * low_ry, is: "the light edge where it meets the outline on the light side"}
+  cap_a:       {x: 0 - lit_s * top_rx, y: mass_top.y + top_ry * rim, is: "the lit cap's edge where it leaves the outline over the top mass"}
+  cap_b:       {x: mass_up_r.x + up_rx, y: mass_up_r.y - lit_d * up_ry, is: "the lit cap's edge where it meets the outline on the light side"}
+  cap_c:       {x: mass_up_r.x - up_rx / 2, y: mass_up_r.y - lit_d * up_ry, is: the lit cap's edge across the upper mass on the light side}
+  cap_d:       {x: top_rx / 2, y: mass_top.y - top_ry / 2, is: the lit cap's edge under the top mass's light half}
+  cap_e:       {x: 0 - lit_s * top_rx, y: mass_top.y, is: "the lit cap's edge across the top mass, toward the shadow side"}
+
+guides:
+  - {id: ground, hline: 0, span: [0 - crown_hw, crown_hw], label: ground}
+  - {id: axis, line: [base, crown_top]}
+  - {id: envelope, ellipse: [[0, crown_cy], crown_hw, crown_ry]}
+  - {id: trunk_side, curve: [root_flare, [trunk_hw, flare_h], [trunk_hw, fork_y - fork_flare_h], [trunk_hw * fork_flare, fork_y]], mirror: true}
+  - {id: bark_a, line: [[trunk_hw / 2, flare_h / 2], [trunk_hw / 2, fork_y - flare_h / 2]]}
+  - {id: bark_b, line: [[0 - trunk_hw / 2, flare_h], [0 - trunk_hw / 2, (flare_h + fork_y) / 2]]}
+  - {id: knot, circle: [[0, (flare_h + fork_y) / 2], trunk_hw / 2 / 2]}
+  - {id: crown_body, curve: [hole_low, rim_low_in_r, rim_low_bot_r, rim_low_out_r, rim_low_side_r, rim_side_r, rim_up_side_r, rim_up_sh_r, rim_up_top_r, rim_top_sh_r, crown_top, rim_top_sh_l, rim_up_top_l, rim_up_sh_l, rim_up_side_l, rim_side_l, rim_low_side_l, rim_low_out_l, rim_low_bot_l, rim_low_in_l], closed: true, fill: dark, except: [spreading]}
+  - {id: crown_body_wide, curve: [hole_low, rim_low_in_r, rim_low_bot_r, rim_low_out_r, rim_low_side_r, rim_side_r, rim_up_side_r, rim_crest_sh_r, rim_crest_top_r, rim_top_sh_r, crown_top, rim_top_sh_l, rim_crest_top_l, rim_crest_sh_l, rim_up_side_l, rim_side_l, rim_low_side_l, rim_low_out_l, rim_low_bot_l, rim_low_in_l], closed: true, fill: dark, only: [spreading]}
+  - {id: tone_mid, poly: [shade_a, rim_up_sh_l, rim_up_top_l, rim_top_sh_l, crown_top, rim_top_sh_r, rim_up_top_r, rim_up_sh_r, rim_up_side_r, rim_side_r, shade_f, shade_e, shade_d, shade_c, shade_b], closed: true, fill: mid, except: [spreading]}
+  - {id: tone_mid_wide, poly: [shade_a, rim_crest_sh_l, rim_crest_top_l, rim_top_sh_l, crown_top, rim_top_sh_r, rim_crest_top_r, rim_crest_sh_r, rim_up_side_r, rim_side_r, shade_f, shade_e, shade_d, shade_c, shade_b], closed: true, fill: mid, only: [spreading]}
+  - {id: tone_lit, poly: [cap_a, crown_top, rim_top_sh_r, rim_up_top_r, rim_up_sh_r, cap_b, cap_c, cap_d, cap_e], closed: true, fill: lit, except: [spreading]}
+  - {id: tone_lit_wide, poly: [cap_a, crown_top, rim_top_sh_r, rim_crest_top_r, rim_crest_sh_r, cap_b, cap_c, cap_d, cap_e], closed: true, fill: lit, only: [spreading]}
+  - {id: trunk_shade, poly: [root_flare_l, [0 - trunk_hw, flare_h], [0 - trunk_hw, fork_y], fork, base], closed: true, fill: dark}
+  - {id: trunk_cast, box: [[0 - trunk_hw, crown_low - cast_h], [trunk_hw, crown_low]], fill: cast}
+  - {id: cl_low_in_l, poly: [[rim_low_in_l.x - clump_hw, (rim_low_in_l.y + clump_h / 2 / 2) + clump_h / 2], [rim_low_in_l.x - clump_hw, (rim_low_in_l.y + clump_h / 2 / 2)], [rim_low_in_l.x - clump_hw / 2, (rim_low_in_l.y + clump_h / 2 / 2) + clump_h / 2 / 2], [rim_low_in_l.x, (rim_low_in_l.y + clump_h / 2 / 2) - clump_h / 2], [rim_low_in_l.x + clump_hw / 2, (rim_low_in_l.y + clump_h / 2 / 2)], [rim_low_in_l.x + clump_hw, (rim_low_in_l.y + clump_h / 2 / 2) - clump_h / 2 / 2], [rim_low_in_l.x + clump_hw, (rim_low_in_l.y + clump_h / 2 / 2) + clump_h / 2]], closed: true, fill: dark}
+  - {id: cl_low_in_r, poly: [[rim_low_in_r.x - clump_hw, (rim_low_in_r.y + clump_h / 2 / 2) + clump_h / 2], [rim_low_in_r.x - clump_hw, (rim_low_in_r.y + clump_h / 2 / 2)], [rim_low_in_r.x - clump_hw / 2, (rim_low_in_r.y + clump_h / 2 / 2) + clump_h / 2 / 2], [rim_low_in_r.x, (rim_low_in_r.y + clump_h / 2 / 2) - clump_h / 2], [rim_low_in_r.x + clump_hw / 2, (rim_low_in_r.y + clump_h / 2 / 2)], [rim_low_in_r.x + clump_hw, (rim_low_in_r.y + clump_h / 2 / 2) - clump_h / 2 / 2], [rim_low_in_r.x + clump_hw, (rim_low_in_r.y + clump_h / 2 / 2) + clump_h / 2]], closed: true, fill: dark}
+  - {id: cl_low_bot_l, poly: [[rim_low_bot_l.x - clump_hw, (rim_low_bot_l.y + clump_h / 2 / 2) + clump_h / 2], [rim_low_bot_l.x - clump_hw, (rim_low_bot_l.y + clump_h / 2 / 2)], [rim_low_bot_l.x - clump_hw / 2, (rim_low_bot_l.y + clump_h / 2 / 2) + clump_h / 2 / 2], [rim_low_bot_l.x, (rim_low_bot_l.y + clump_h / 2 / 2) - clump_h / 2], [rim_low_bot_l.x + clump_hw / 2, (rim_low_bot_l.y + clump_h / 2 / 2)], [rim_low_bot_l.x + clump_hw, (rim_low_bot_l.y + clump_h / 2 / 2) - clump_h / 2 / 2], [rim_low_bot_l.x + clump_hw, (rim_low_bot_l.y + clump_h / 2 / 2) + clump_h / 2]], closed: true, fill: dark}
+  - {id: cl_low_bot_r, poly: [[rim_low_bot_r.x - clump_hw, (rim_low_bot_r.y + clump_h / 2 / 2) + clump_h / 2], [rim_low_bot_r.x - clump_hw, (rim_low_bot_r.y + clump_h / 2 / 2)], [rim_low_bot_r.x - clump_hw / 2, (rim_low_bot_r.y + clump_h / 2 / 2) + clump_h / 2 / 2], [rim_low_bot_r.x, (rim_low_bot_r.y + clump_h / 2 / 2) - clump_h / 2], [rim_low_bot_r.x + clump_hw / 2, (rim_low_bot_r.y + clump_h / 2 / 2)], [rim_low_bot_r.x + clump_hw, (rim_low_bot_r.y + clump_h / 2 / 2) - clump_h / 2 / 2], [rim_low_bot_r.x + clump_hw, (rim_low_bot_r.y + clump_h / 2 / 2) + clump_h / 2]], closed: true, fill: dark}
+  - {id: cl_low_out_l, poly: [[rim_low_out_l.x - clump_hw, (rim_low_out_l.y + clump_h / 2 / 2) + clump_h / 2], [rim_low_out_l.x - clump_hw, (rim_low_out_l.y + clump_h / 2 / 2)], [rim_low_out_l.x - clump_hw / 2, (rim_low_out_l.y + clump_h / 2 / 2) + clump_h / 2 / 2], [rim_low_out_l.x, (rim_low_out_l.y + clump_h / 2 / 2) - clump_h / 2], [rim_low_out_l.x + clump_hw / 2, (rim_low_out_l.y + clump_h / 2 / 2)], [rim_low_out_l.x + clump_hw, (rim_low_out_l.y + clump_h / 2 / 2) - clump_h / 2 / 2], [rim_low_out_l.x + clump_hw, (rim_low_out_l.y + clump_h / 2 / 2) + clump_h / 2]], closed: true, fill: dark}
+  - {id: cl_low_out_r, poly: [[rim_low_out_r.x - clump_hw, (rim_low_out_r.y + clump_h / 2 / 2) + clump_h / 2], [rim_low_out_r.x - clump_hw, (rim_low_out_r.y + clump_h / 2 / 2)], [rim_low_out_r.x - clump_hw / 2, (rim_low_out_r.y + clump_h / 2 / 2) + clump_h / 2 / 2], [rim_low_out_r.x, (rim_low_out_r.y + clump_h / 2 / 2) - clump_h / 2], [rim_low_out_r.x + clump_hw / 2, (rim_low_out_r.y + clump_h / 2 / 2)], [rim_low_out_r.x + clump_hw, (rim_low_out_r.y + clump_h / 2 / 2) - clump_h / 2 / 2], [rim_low_out_r.x + clump_hw, (rim_low_out_r.y + clump_h / 2 / 2) + clump_h / 2]], closed: true, fill: dark}
+  - {id: cl_low_side_l, poly: [[rim_low_side_l.x - clump_hw, (rim_low_side_l.y - clump_h / 2 / 2) - clump_h / 2], [rim_low_side_l.x - clump_hw, (rim_low_side_l.y - clump_h / 2 / 2)], [rim_low_side_l.x - clump_hw / 2, (rim_low_side_l.y - clump_h / 2 / 2) - clump_h / 2 / 2], [rim_low_side_l.x, (rim_low_side_l.y - clump_h / 2 / 2) + clump_h / 2], [rim_low_side_l.x + clump_hw / 2, (rim_low_side_l.y - clump_h / 2 / 2)], [rim_low_side_l.x + clump_hw, (rim_low_side_l.y - clump_h / 2 / 2) + clump_h / 2 / 2], [rim_low_side_l.x + clump_hw, (rim_low_side_l.y - clump_h / 2 / 2) - clump_h / 2]], closed: true, fill: dark}
+  - {id: cl_low_side_r, poly: [[rim_low_side_r.x - clump_hw, (rim_low_side_r.y - clump_h / 2 / 2) - clump_h / 2], [rim_low_side_r.x - clump_hw, (rim_low_side_r.y - clump_h / 2 / 2)], [rim_low_side_r.x - clump_hw / 2, (rim_low_side_r.y - clump_h / 2 / 2) - clump_h / 2 / 2], [rim_low_side_r.x, (rim_low_side_r.y - clump_h / 2 / 2) + clump_h / 2], [rim_low_side_r.x + clump_hw / 2, (rim_low_side_r.y - clump_h / 2 / 2)], [rim_low_side_r.x + clump_hw, (rim_low_side_r.y - clump_h / 2 / 2) + clump_h / 2 / 2], [rim_low_side_r.x + clump_hw, (rim_low_side_r.y - clump_h / 2 / 2) - clump_h / 2]], closed: true, fill: mid}
+  - {id: cl_side_l, poly: [[rim_side_l.x - clump_hw, (rim_side_l.y - clump_h / 2 / 2) - clump_h / 2], [rim_side_l.x - clump_hw, (rim_side_l.y - clump_h / 2 / 2)], [rim_side_l.x - clump_hw / 2, (rim_side_l.y - clump_h / 2 / 2) - clump_h / 2 / 2], [rim_side_l.x, (rim_side_l.y - clump_h / 2 / 2) + clump_h / 2], [rim_side_l.x + clump_hw / 2, (rim_side_l.y - clump_h / 2 / 2)], [rim_side_l.x + clump_hw, (rim_side_l.y - clump_h / 2 / 2) + clump_h / 2 / 2], [rim_side_l.x + clump_hw, (rim_side_l.y - clump_h / 2 / 2) - clump_h / 2]], closed: true, fill: dark}
+  - {id: cl_side_r, poly: [[rim_side_r.x - clump_hw, (rim_side_r.y - clump_h / 2 / 2) - clump_h / 2], [rim_side_r.x - clump_hw, (rim_side_r.y - clump_h / 2 / 2)], [rim_side_r.x - clump_hw / 2, (rim_side_r.y - clump_h / 2 / 2) - clump_h / 2 / 2], [rim_side_r.x, (rim_side_r.y - clump_h / 2 / 2) + clump_h / 2], [rim_side_r.x + clump_hw / 2, (rim_side_r.y - clump_h / 2 / 2)], [rim_side_r.x + clump_hw, (rim_side_r.y - clump_h / 2 / 2) + clump_h / 2 / 2], [rim_side_r.x + clump_hw, (rim_side_r.y - clump_h / 2 / 2) - clump_h / 2]], closed: true, fill: mid}
+  - {id: cl_up_side_l, poly: [[rim_up_side_l.x - clump_hw, (rim_up_side_l.y - clump_h / 2 / 2) - clump_h / 2], [rim_up_side_l.x - clump_hw, (rim_up_side_l.y - clump_h / 2 / 2)], [rim_up_side_l.x - clump_hw / 2, (rim_up_side_l.y - clump_h / 2 / 2) - clump_h / 2 / 2], [rim_up_side_l.x, (rim_up_side_l.y - clump_h / 2 / 2) + clump_h / 2], [rim_up_side_l.x + clump_hw / 2, (rim_up_side_l.y - clump_h / 2 / 2)], [rim_up_side_l.x + clump_hw, (rim_up_side_l.y - clump_h / 2 / 2) + clump_h / 2 / 2], [rim_up_side_l.x + clump_hw, (rim_up_side_l.y - clump_h / 2 / 2) - clump_h / 2]], closed: true, fill: dark}
+  - {id: cl_up_side_r, poly: [[rim_up_side_r.x - clump_hw, (rim_up_side_r.y - clump_h / 2 / 2) - clump_h / 2], [rim_up_side_r.x - clump_hw, (rim_up_side_r.y - clump_h / 2 / 2)], [rim_up_side_r.x - clump_hw / 2, (rim_up_side_r.y - clump_h / 2 / 2) - clump_h / 2 / 2], [rim_up_side_r.x, (rim_up_side_r.y - clump_h / 2 / 2) + clump_h / 2], [rim_up_side_r.x + clump_hw / 2, (rim_up_side_r.y - clump_h / 2 / 2)], [rim_up_side_r.x + clump_hw, (rim_up_side_r.y - clump_h / 2 / 2) + clump_h / 2 / 2], [rim_up_side_r.x + clump_hw, (rim_up_side_r.y - clump_h / 2 / 2) - clump_h / 2]], closed: true, fill: lit}
+  - {id: cl_up_sh_l, poly: [[rim_up_sh_l.x - clump_hw, (rim_up_sh_l.y - clump_h / 2 / 2) - clump_h / 2], [rim_up_sh_l.x - clump_hw, (rim_up_sh_l.y - clump_h / 2 / 2)], [rim_up_sh_l.x - clump_hw / 2, (rim_up_sh_l.y - clump_h / 2 / 2) - clump_h / 2 / 2], [rim_up_sh_l.x, (rim_up_sh_l.y - clump_h / 2 / 2) + clump_h / 2], [rim_up_sh_l.x + clump_hw / 2, (rim_up_sh_l.y - clump_h / 2 / 2)], [rim_up_sh_l.x + clump_hw, (rim_up_sh_l.y - clump_h / 2 / 2) + clump_h / 2 / 2], [rim_up_sh_l.x + clump_hw, (rim_up_sh_l.y - clump_h / 2 / 2) - clump_h / 2]], closed: true, fill: mid, except: [spreading]}
+  - {id: cl_up_sh_r, poly: [[rim_up_sh_r.x - clump_hw, (rim_up_sh_r.y - clump_h / 2 / 2) - clump_h / 2], [rim_up_sh_r.x - clump_hw, (rim_up_sh_r.y - clump_h / 2 / 2)], [rim_up_sh_r.x - clump_hw / 2, (rim_up_sh_r.y - clump_h / 2 / 2) - clump_h / 2 / 2], [rim_up_sh_r.x, (rim_up_sh_r.y - clump_h / 2 / 2) + clump_h / 2], [rim_up_sh_r.x + clump_hw / 2, (rim_up_sh_r.y - clump_h / 2 / 2)], [rim_up_sh_r.x + clump_hw, (rim_up_sh_r.y - clump_h / 2 / 2) + clump_h / 2 / 2], [rim_up_sh_r.x + clump_hw, (rim_up_sh_r.y - clump_h / 2 / 2) - clump_h / 2]], closed: true, fill: lit, except: [spreading]}
+  - {id: cl_up_top_l, poly: [[rim_up_top_l.x - clump_hw, (rim_up_top_l.y - clump_h / 2 / 2) - clump_h / 2], [rim_up_top_l.x - clump_hw, (rim_up_top_l.y - clump_h / 2 / 2)], [rim_up_top_l.x - clump_hw / 2, (rim_up_top_l.y - clump_h / 2 / 2) - clump_h / 2 / 2], [rim_up_top_l.x, (rim_up_top_l.y - clump_h / 2 / 2) + clump_h / 2], [rim_up_top_l.x + clump_hw / 2, (rim_up_top_l.y - clump_h / 2 / 2)], [rim_up_top_l.x + clump_hw, (rim_up_top_l.y - clump_h / 2 / 2) + clump_h / 2 / 2], [rim_up_top_l.x + clump_hw, (rim_up_top_l.y - clump_h / 2 / 2) - clump_h / 2]], closed: true, fill: mid, except: [spreading]}
+  - {id: cl_up_top_r, poly: [[rim_up_top_r.x - clump_hw, (rim_up_top_r.y - clump_h / 2 / 2) - clump_h / 2], [rim_up_top_r.x - clump_hw, (rim_up_top_r.y - clump_h / 2 / 2)], [rim_up_top_r.x - clump_hw / 2, (rim_up_top_r.y - clump_h / 2 / 2) - clump_h / 2 / 2], [rim_up_top_r.x, (rim_up_top_r.y - clump_h / 2 / 2) + clump_h / 2], [rim_up_top_r.x + clump_hw / 2, (rim_up_top_r.y - clump_h / 2 / 2)], [rim_up_top_r.x + clump_hw, (rim_up_top_r.y - clump_h / 2 / 2) + clump_h / 2 / 2], [rim_up_top_r.x + clump_hw, (rim_up_top_r.y - clump_h / 2 / 2) - clump_h / 2]], closed: true, fill: lit, except: [spreading]}
+  - {id: cl_crest_sh_l, poly: [[rim_crest_sh_l.x - clump_hw, (rim_crest_sh_l.y - clump_h / 2 / 2) - clump_h / 2], [rim_crest_sh_l.x - clump_hw, (rim_crest_sh_l.y - clump_h / 2 / 2)], [rim_crest_sh_l.x - clump_hw / 2, (rim_crest_sh_l.y - clump_h / 2 / 2) - clump_h / 2 / 2], [rim_crest_sh_l.x, (rim_crest_sh_l.y - clump_h / 2 / 2) + clump_h / 2], [rim_crest_sh_l.x + clump_hw / 2, (rim_crest_sh_l.y - clump_h / 2 / 2)], [rim_crest_sh_l.x + clump_hw, (rim_crest_sh_l.y - clump_h / 2 / 2) + clump_h / 2 / 2], [rim_crest_sh_l.x + clump_hw, (rim_crest_sh_l.y - clump_h / 2 / 2) - clump_h / 2]], closed: true, fill: mid, only: [spreading]}
+  - {id: cl_crest_sh_r, poly: [[rim_crest_sh_r.x - clump_hw, (rim_crest_sh_r.y - clump_h / 2 / 2) - clump_h / 2], [rim_crest_sh_r.x - clump_hw, (rim_crest_sh_r.y - clump_h / 2 / 2)], [rim_crest_sh_r.x - clump_hw / 2, (rim_crest_sh_r.y - clump_h / 2 / 2) - clump_h / 2 / 2], [rim_crest_sh_r.x, (rim_crest_sh_r.y - clump_h / 2 / 2) + clump_h / 2], [rim_crest_sh_r.x + clump_hw / 2, (rim_crest_sh_r.y - clump_h / 2 / 2)], [rim_crest_sh_r.x + clump_hw, (rim_crest_sh_r.y - clump_h / 2 / 2) + clump_h / 2 / 2], [rim_crest_sh_r.x + clump_hw, (rim_crest_sh_r.y - clump_h / 2 / 2) - clump_h / 2]], closed: true, fill: lit, only: [spreading]}
+  - {id: cl_crest_top_l, poly: [[rim_crest_top_l.x - clump_hw, (rim_crest_top_l.y - clump_h / 2 / 2) - clump_h / 2], [rim_crest_top_l.x - clump_hw, (rim_crest_top_l.y - clump_h / 2 / 2)], [rim_crest_top_l.x - clump_hw / 2, (rim_crest_top_l.y - clump_h / 2 / 2) - clump_h / 2 / 2], [rim_crest_top_l.x, (rim_crest_top_l.y - clump_h / 2 / 2) + clump_h / 2], [rim_crest_top_l.x + clump_hw / 2, (rim_crest_top_l.y - clump_h / 2 / 2)], [rim_crest_top_l.x + clump_hw, (rim_crest_top_l.y - clump_h / 2 / 2) + clump_h / 2 / 2], [rim_crest_top_l.x + clump_hw, (rim_crest_top_l.y - clump_h / 2 / 2) - clump_h / 2]], closed: true, fill: mid, only: [spreading]}
+  - {id: cl_crest_top_r, poly: [[rim_crest_top_r.x - clump_hw, (rim_crest_top_r.y - clump_h / 2 / 2) - clump_h / 2], [rim_crest_top_r.x - clump_hw, (rim_crest_top_r.y - clump_h / 2 / 2)], [rim_crest_top_r.x - clump_hw / 2, (rim_crest_top_r.y - clump_h / 2 / 2) - clump_h / 2 / 2], [rim_crest_top_r.x, (rim_crest_top_r.y - clump_h / 2 / 2) + clump_h / 2], [rim_crest_top_r.x + clump_hw / 2, (rim_crest_top_r.y - clump_h / 2 / 2)], [rim_crest_top_r.x + clump_hw, (rim_crest_top_r.y - clump_h / 2 / 2) + clump_h / 2 / 2], [rim_crest_top_r.x + clump_hw, (rim_crest_top_r.y - clump_h / 2 / 2) - clump_h / 2]], closed: true, fill: lit, only: [spreading]}
+  - {id: cl_top_sh_l, poly: [[rim_top_sh_l.x - clump_hw, (rim_top_sh_l.y - clump_h / 2 / 2) - clump_h / 2], [rim_top_sh_l.x - clump_hw, (rim_top_sh_l.y - clump_h / 2 / 2)], [rim_top_sh_l.x - clump_hw / 2, (rim_top_sh_l.y - clump_h / 2 / 2) - clump_h / 2 / 2], [rim_top_sh_l.x, (rim_top_sh_l.y - clump_h / 2 / 2) + clump_h / 2], [rim_top_sh_l.x + clump_hw / 2, (rim_top_sh_l.y - clump_h / 2 / 2)], [rim_top_sh_l.x + clump_hw, (rim_top_sh_l.y - clump_h / 2 / 2) + clump_h / 2 / 2], [rim_top_sh_l.x + clump_hw, (rim_top_sh_l.y - clump_h / 2 / 2) - clump_h / 2]], closed: true, fill: mid}
+  - {id: cl_top_sh_r, poly: [[rim_top_sh_r.x - clump_hw, (rim_top_sh_r.y - clump_h / 2 / 2) - clump_h / 2], [rim_top_sh_r.x - clump_hw, (rim_top_sh_r.y - clump_h / 2 / 2)], [rim_top_sh_r.x - clump_hw / 2, (rim_top_sh_r.y - clump_h / 2 / 2) - clump_h / 2 / 2], [rim_top_sh_r.x, (rim_top_sh_r.y - clump_h / 2 / 2) + clump_h / 2], [rim_top_sh_r.x + clump_hw / 2, (rim_top_sh_r.y - clump_h / 2 / 2)], [rim_top_sh_r.x + clump_hw, (rim_top_sh_r.y - clump_h / 2 / 2) + clump_h / 2 / 2], [rim_top_sh_r.x + clump_hw, (rim_top_sh_r.y - clump_h / 2 / 2) - clump_h / 2]], closed: true, fill: lit}
+  - {id: cl_crown_top, poly: [[crown_top.x - clump_hw, (crown_top.y - clump_h / 2 / 2) - clump_h / 2], [crown_top.x - clump_hw, (crown_top.y - clump_h / 2 / 2)], [crown_top.x - clump_hw / 2, (crown_top.y - clump_h / 2 / 2) - clump_h / 2 / 2], [crown_top.x, (crown_top.y - clump_h / 2 / 2) + clump_h / 2], [crown_top.x + clump_hw / 2, (crown_top.y - clump_h / 2 / 2)], [crown_top.x + clump_hw, (crown_top.y - clump_h / 2 / 2) + clump_h / 2 / 2], [crown_top.x + clump_hw, (crown_top.y - clump_h / 2 / 2) - clump_h / 2]], closed: true, fill: lit}
+  - {id: cl_shade_b, poly: [[shade_b.x - clump_hw, shade_b.y + clump_h / 2], [shade_b.x - clump_hw, shade_b.y], [shade_b.x - clump_hw / 2, shade_b.y + clump_h / 2 / 2], [shade_b.x, shade_b.y - clump_h / 2], [shade_b.x + clump_hw / 2, shade_b.y], [shade_b.x + clump_hw, shade_b.y - clump_h / 2 / 2], [shade_b.x + clump_hw, shade_b.y + clump_h / 2]], closed: true, fill: mid}
+  - {id: cl_shade_c, poly: [[shade_c.x - clump_hw, shade_c.y + clump_h / 2], [shade_c.x - clump_hw, shade_c.y], [shade_c.x - clump_hw / 2, shade_c.y + clump_h / 2 / 2], [shade_c.x, shade_c.y - clump_h / 2], [shade_c.x + clump_hw / 2, shade_c.y], [shade_c.x + clump_hw, shade_c.y - clump_h / 2 / 2], [shade_c.x + clump_hw, shade_c.y + clump_h / 2]], closed: true, fill: mid}
+  - {id: cl_shade_d, poly: [[shade_d.x - clump_hw, shade_d.y + clump_h / 2], [shade_d.x - clump_hw, shade_d.y], [shade_d.x - clump_hw / 2, shade_d.y + clump_h / 2 / 2], [shade_d.x, shade_d.y - clump_h / 2], [shade_d.x + clump_hw / 2, shade_d.y], [shade_d.x + clump_hw, shade_d.y - clump_h / 2 / 2], [shade_d.x + clump_hw, shade_d.y + clump_h / 2]], closed: true, fill: mid}
+  - {id: cl_shade_e, poly: [[shade_e.x - clump_hw, shade_e.y + clump_h / 2], [shade_e.x - clump_hw, shade_e.y], [shade_e.x - clump_hw / 2, shade_e.y + clump_h / 2 / 2], [shade_e.x, shade_e.y - clump_h / 2], [shade_e.x + clump_hw / 2, shade_e.y], [shade_e.x + clump_hw, shade_e.y - clump_h / 2 / 2], [shade_e.x + clump_hw, shade_e.y + clump_h / 2]], closed: true, fill: mid}
+  - {id: cl_shade_ab, poly: [[((shade_a.x + shade_b.x) / 2) - clump_hw, ((shade_a.y + shade_b.y) / 2) + clump_h / 2], [((shade_a.x + shade_b.x) / 2) - clump_hw, ((shade_a.y + shade_b.y) / 2)], [((shade_a.x + shade_b.x) / 2) - clump_hw / 2, ((shade_a.y + shade_b.y) / 2) + clump_h / 2 / 2], [((shade_a.x + shade_b.x) / 2), ((shade_a.y + shade_b.y) / 2) - clump_h / 2], [((shade_a.x + shade_b.x) / 2) + clump_hw / 2, ((shade_a.y + shade_b.y) / 2)], [((shade_a.x + shade_b.x) / 2) + clump_hw, ((shade_a.y + shade_b.y) / 2) - clump_h / 2 / 2], [((shade_a.x + shade_b.x) / 2) + clump_hw, ((shade_a.y + shade_b.y) / 2) + clump_h / 2]], closed: true, fill: mid}
+  - {id: cl_shade_cd, poly: [[((shade_c.x + shade_d.x) / 2) - clump_hw, ((shade_c.y + shade_d.y) / 2) + clump_h / 2], [((shade_c.x + shade_d.x) / 2) - clump_hw, ((shade_c.y + shade_d.y) / 2)], [((shade_c.x + shade_d.x) / 2) - clump_hw / 2, ((shade_c.y + shade_d.y) / 2) + clump_h / 2 / 2], [((shade_c.x + shade_d.x) / 2), ((shade_c.y + shade_d.y) / 2) - clump_h / 2], [((shade_c.x + shade_d.x) / 2) + clump_hw / 2, ((shade_c.y + shade_d.y) / 2)], [((shade_c.x + shade_d.x) / 2) + clump_hw, ((shade_c.y + shade_d.y) / 2) - clump_h / 2 / 2], [((shade_c.x + shade_d.x) / 2) + clump_hw, ((shade_c.y + shade_d.y) / 2) + clump_h / 2]], closed: true, fill: mid}
+  - {id: cl_shade_ef, poly: [[((shade_e.x + shade_f.x) / 2) - clump_hw, ((shade_e.y + shade_f.y) / 2) + clump_h / 2], [((shade_e.x + shade_f.x) / 2) - clump_hw, ((shade_e.y + shade_f.y) / 2)], [((shade_e.x + shade_f.x) / 2) - clump_hw / 2, ((shade_e.y + shade_f.y) / 2) + clump_h / 2 / 2], [((shade_e.x + shade_f.x) / 2), ((shade_e.y + shade_f.y) / 2) - clump_h / 2], [((shade_e.x + shade_f.x) / 2) + clump_hw / 2, ((shade_e.y + shade_f.y) / 2)], [((shade_e.x + shade_f.x) / 2) + clump_hw, ((shade_e.y + shade_f.y) / 2) - clump_h / 2 / 2], [((shade_e.x + shade_f.x) / 2) + clump_hw, ((shade_e.y + shade_f.y) / 2) + clump_h / 2]], closed: true, fill: mid}
+  - {id: cl_back_bc, poly: [[((shade_b.x + shade_c.x) / 2) - clump_hw, ((shade_b.y + shade_c.y) / 2 - clump_h / 2) - clump_h / 2], [((shade_b.x + shade_c.x) / 2) - clump_hw, ((shade_b.y + shade_c.y) / 2 - clump_h / 2)], [((shade_b.x + shade_c.x) / 2) - clump_hw / 2, ((shade_b.y + shade_c.y) / 2 - clump_h / 2) - clump_h / 2 / 2], [((shade_b.x + shade_c.x) / 2), ((shade_b.y + shade_c.y) / 2 - clump_h / 2) + clump_h / 2], [((shade_b.x + shade_c.x) / 2) + clump_hw / 2, ((shade_b.y + shade_c.y) / 2 - clump_h / 2)], [((shade_b.x + shade_c.x) / 2) + clump_hw, ((shade_b.y + shade_c.y) / 2 - clump_h / 2) + clump_h / 2 / 2], [((shade_b.x + shade_c.x) / 2) + clump_hw, ((shade_b.y + shade_c.y) / 2 - clump_h / 2) - clump_h / 2]], closed: true, fill: dark}
+  - {id: cl_back_de, poly: [[((shade_d.x + shade_e.x) / 2) - clump_hw, ((shade_d.y + shade_e.y) / 2 - clump_h / 2) - clump_h / 2], [((shade_d.x + shade_e.x) / 2) - clump_hw, ((shade_d.y + shade_e.y) / 2 - clump_h / 2)], [((shade_d.x + shade_e.x) / 2) - clump_hw / 2, ((shade_d.y + shade_e.y) / 2 - clump_h / 2) - clump_h / 2 / 2], [((shade_d.x + shade_e.x) / 2), ((shade_d.y + shade_e.y) / 2 - clump_h / 2) + clump_h / 2], [((shade_d.x + shade_e.x) / 2) + clump_hw / 2, ((shade_d.y + shade_e.y) / 2 - clump_h / 2)], [((shade_d.x + shade_e.x) / 2) + clump_hw, ((shade_d.y + shade_e.y) / 2 - clump_h / 2) + clump_h / 2 / 2], [((shade_d.x + shade_e.x) / 2) + clump_hw, ((shade_d.y + shade_e.y) / 2 - clump_h / 2) - clump_h / 2]], closed: true, fill: dark}
+  - {id: cl_cap_c, poly: [[cap_c.x - clump_hw, cap_c.y + clump_h / 2], [cap_c.x - clump_hw, cap_c.y], [cap_c.x - clump_hw / 2, cap_c.y + clump_h / 2 / 2], [cap_c.x, cap_c.y - clump_h / 2], [cap_c.x + clump_hw / 2, cap_c.y], [cap_c.x + clump_hw, cap_c.y - clump_h / 2 / 2], [cap_c.x + clump_hw, cap_c.y + clump_h / 2]], closed: true, fill: lit}
+  - {id: cl_cap_d, poly: [[cap_d.x - clump_hw, cap_d.y + clump_h / 2], [cap_d.x - clump_hw, cap_d.y], [cap_d.x - clump_hw / 2, cap_d.y + clump_h / 2 / 2], [cap_d.x, cap_d.y - clump_h / 2], [cap_d.x + clump_hw / 2, cap_d.y], [cap_d.x + clump_hw, cap_d.y - clump_h / 2 / 2], [cap_d.x + clump_hw, cap_d.y + clump_h / 2]], closed: true, fill: lit}
+  - {id: cl_cap_e, poly: [[cap_e.x - clump_hw, cap_e.y + clump_h / 2], [cap_e.x - clump_hw, cap_e.y], [cap_e.x - clump_hw / 2, cap_e.y + clump_h / 2 / 2], [cap_e.x, cap_e.y - clump_h / 2], [cap_e.x + clump_hw / 2, cap_e.y], [cap_e.x + clump_hw, cap_e.y - clump_h / 2 / 2], [cap_e.x + clump_hw, cap_e.y + clump_h / 2]], closed: true, fill: lit}
+  - {id: cl_cap_bc, poly: [[((cap_b.x + cap_c.x) / 2) - clump_hw, ((cap_b.y + cap_c.y) / 2) + clump_h / 2], [((cap_b.x + cap_c.x) / 2) - clump_hw, ((cap_b.y + cap_c.y) / 2)], [((cap_b.x + cap_c.x) / 2) - clump_hw / 2, ((cap_b.y + cap_c.y) / 2) + clump_h / 2 / 2], [((cap_b.x + cap_c.x) / 2), ((cap_b.y + cap_c.y) / 2) - clump_h / 2], [((cap_b.x + cap_c.x) / 2) + clump_hw / 2, ((cap_b.y + cap_c.y) / 2)], [((cap_b.x + cap_c.x) / 2) + clump_hw, ((cap_b.y + cap_c.y) / 2) - clump_h / 2 / 2], [((cap_b.x + cap_c.x) / 2) + clump_hw, ((cap_b.y + cap_c.y) / 2) + clump_h / 2]], closed: true, fill: lit}
+  - {id: cl_cap_de, poly: [[((cap_d.x + cap_e.x) / 2) - clump_hw, ((cap_d.y + cap_e.y) / 2) + clump_h / 2], [((cap_d.x + cap_e.x) / 2) - clump_hw, ((cap_d.y + cap_e.y) / 2)], [((cap_d.x + cap_e.x) / 2) - clump_hw / 2, ((cap_d.y + cap_e.y) / 2) + clump_h / 2 / 2], [((cap_d.x + cap_e.x) / 2), ((cap_d.y + cap_e.y) / 2) - clump_h / 2], [((cap_d.x + cap_e.x) / 2) + clump_hw / 2, ((cap_d.y + cap_e.y) / 2)], [((cap_d.x + cap_e.x) / 2) + clump_hw, ((cap_d.y + cap_e.y) / 2) - clump_h / 2 / 2], [((cap_d.x + cap_e.x) / 2) + clump_hw, ((cap_d.y + cap_e.y) / 2) + clump_h / 2]], closed: true, fill: lit}
+  - {id: cl_capback_cd, poly: [[((cap_c.x + cap_d.x) / 2) - clump_hw, ((cap_c.y + cap_d.y) / 2 - clump_h / 2) - clump_h / 2], [((cap_c.x + cap_d.x) / 2) - clump_hw, ((cap_c.y + cap_d.y) / 2 - clump_h / 2)], [((cap_c.x + cap_d.x) / 2) - clump_hw / 2, ((cap_c.y + cap_d.y) / 2 - clump_h / 2) - clump_h / 2 / 2], [((cap_c.x + cap_d.x) / 2), ((cap_c.y + cap_d.y) / 2 - clump_h / 2) + clump_h / 2], [((cap_c.x + cap_d.x) / 2) + clump_hw / 2, ((cap_c.y + cap_d.y) / 2 - clump_h / 2)], [((cap_c.x + cap_d.x) / 2) + clump_hw, ((cap_c.y + cap_d.y) / 2 - clump_h / 2) + clump_h / 2 / 2], [((cap_c.x + cap_d.x) / 2) + clump_hw, ((cap_c.y + cap_d.y) / 2 - clump_h / 2) - clump_h / 2]], closed: true, fill: mid}
+  - {id: cl_capback_ea, poly: [[((cap_e.x + cap_a.x) / 2) - clump_hw, ((cap_e.y + cap_a.y) / 2 - clump_h / 2) - clump_h / 2], [((cap_e.x + cap_a.x) / 2) - clump_hw, ((cap_e.y + cap_a.y) / 2 - clump_h / 2)], [((cap_e.x + cap_a.x) / 2) - clump_hw / 2, ((cap_e.y + cap_a.y) / 2 - clump_h / 2) - clump_h / 2 / 2], [((cap_e.x + cap_a.x) / 2), ((cap_e.y + cap_a.y) / 2 - clump_h / 2) + clump_h / 2], [((cap_e.x + cap_a.x) / 2) + clump_hw / 2, ((cap_e.y + cap_a.y) / 2 - clump_h / 2)], [((cap_e.x + cap_a.x) / 2) + clump_hw, ((cap_e.y + cap_a.y) / 2 - clump_h / 2) + clump_h / 2 / 2], [((cap_e.x + cap_a.x) / 2) + clump_hw, ((cap_e.y + cap_a.y) / 2 - clump_h / 2) - clump_h / 2]], closed: true, fill: mid}
+  - {id: limb_main_l, poly: [[0, fork_y + limb_hw], [split_l.x, split_l.y + twig_hw], [split_l.x, split_l.y - twig_hw], [0, fork_y - limb_hw]], closed: true}
+  - {id: limb_main_r, poly: [[0, fork_hi.y + limb_hw], [split_r.x, split_r.y + twig_hw], [split_r.x, split_r.y - twig_hw], [0, fork_hi.y - limb_hw]], closed: true}
+  - {id: limb_low_l, poly: [[split_l.x, split_l.y + twig_hw], mass_low_l, [split_l.x, split_l.y - twig_hw]], closed: true}
+  - {id: limb_low_r, poly: [[split_r.x, split_r.y + twig_hw], mass_low_r, [split_r.x, split_r.y - twig_hw]], closed: true}
+  - {id: limb_up_l, poly: [[split_l.x - twig_hw, split_l.y], mass_up_l, [split_l.x + twig_hw, split_l.y]], closed: true}
+  - {id: limb_up_r, poly: [[split_r.x - twig_hw, split_r.y], mass_up_r, [split_r.x + twig_hw, split_r.y]], closed: true}
+  - {id: limb_top, poly: [[0 - trunk_hw, fork_y], [0 - limb_hw, fork_hi.y], mass_top, [limb_hw, fork_hi.y], [trunk_hw, fork_y]], closed: true}
+  - {id: mass_low_g, ellipse: [mass_low, low_rx, low_ry], mirror: true}
+  - {id: mass_up_g, ellipse: [mass_up, up_rx, up_ry], mirror: true}
+  - {id: mass_top_g, ellipse: [mass_top, top_rx, top_ry]}
+  - {id: mass_crest_g, ellipse: [mass_crest, up_rx, up_ry], mirror: true, only: [spreading]}
+  - {id: hole_upper_l, poly: [[hole_left.x - hole_r, hole_left.y], [hole_left.x - hole_r / 2, hole_left.y + hole_r], [hole_left.x + hole_r, hole_left.y + hole_r / 2], [hole_left.x + hole_r / 2, hole_left.y - hole_r]], closed: true}
+  - {id: hole_upper_r, poly: [[hole_right.x - hole_r, hole_right.y + hole_r / 2], [hole_right.x + hole_r / 2, hole_right.y + hole_r], [hole_right.x + hole_r, hole_right.y], [hole_right.x - hole_r / 2, hole_right.y - hole_r]], closed: true}
+  - {id: hole_under, circle: [hole_low, hole_r]}
+
+shape_facts:
+  - fact: "The trunk ends in forks below the crown's middle; its limbs leave it at different heights, fork again, thin at every fork and end inside the masses; no stem rises to a point above the crown."
+    against: a conifer, whose one trunk runs straight up to a pointed top
+    sources: [s1, s2, s6, s11]
+  - fact: "The crown is one connected, filled shape whose outline is a run of leaf clumps with notches between them, bulging where the masses are; inside it the masses show only as changes of tone, with sky holes where limbs cross."
+    against: "a lollipop (one smooth ball on a stick), or a bunch of separate balls each shaded on its own (the green balls)"
+    sources: [s1, s2, s3, s8, s10, s11]
+  - fact: "Bare trunk shows between the ground and the crown's underside, and the trunk is wider at the ground than at the fork."
+    against: a bush, whose foliage comes down to the ground with no trunk
+    sources: [s1, s2, s6, s11]
+  - fact: "The lowest limbs are the most nearly level and reach furthest out; the upper ones rise; the masses sit on their ends, and the crown's underside is darker and flatter than its top."
+    against: a cloud, a heap of round masses with nothing under them that carries them
+    sources: [s4, s6, s7, s8]
+
+variants:
+  - name: narrow
+    changes: "A tall narrow crown (columnar habit): the crown starts low on a short bare trunk and is about {narrow_ratio} times taller than it is wide; the masses stack up the axis as tall forms and the clumps are smaller."
+    set:
+      fork_y:     {value: 0.12, basis: choice, why: no source read gives the bare trunk of a columnar tree}
+      crown_low:  {value: 0.1, basis: choice, why: no source read gives where a columnar crown starts}
+      trunk_hw:   {value: 0.035, basis: choice, why: no source read gives the trunk's width}
+      crown_hw:   {from: (1 - crown_low) / narrow_ratio / 2, basis: derived}
+      mass_aspect: {value: 0.35, basis: choice, why: "the masses of a column are taller than wide, so they stay inside its width"}
+      clump_w:    {value: 0.05, basis: choice, why: "a clump a third of the crown's width or less; no source gives one"}
+  - name: spreading
+    changes: "A wide spreading crown on a short, thick trunk: limbs run out level, including near the top, so the crown is about twice as wide as it is tall; the masses stay rounded and two crest masses fill the envelope's upper corners, so the crown is a broad filled dome, not a row of flat discs."
+    set:
+      fork_y:     {value: 0.25, basis: choice, why: one source says bigger trees have shorter thicker trunks and gives no number}
+      crown_low:  {value: 0.3, basis: choice, why: no source read gives a number}
+      crown_hw:   {value: 0.72, basis: choice, why: "one source says broad crowns have level limbs even at the top and widen with age, and gives no ratio"}
+      trunk_hw:   {value: 0.085, basis: choice, why: "one source says bigger trees have shorter thicker trunks and gives no number; widened with the crown (a maker found 0.065 thin under the wide crown)"}
+      up_y:       {value: 0.05, basis: choice, why: "level limbs keep the side masses low and the top flat"}
+      up_x:       {value: 0.65, basis: choice, why: "the side masses move out so the crown reaches its envelope at the sides"}
+      low_x:      {value: 0.66, basis: choice, why: "as for up_x"}
+  - name: young
+    changes: "A young tree: a thin trunk with a longer bare stretch and a crown taller than it is wide (oval); trees broaden as they age."
+    set:
+      fork_y:     {value: 0.38, basis: choice, why: "one source says bigger, older trees have shorter trunks; no number"}
+      crown_low:  {value: 0.36, basis: choice, why: no source read gives a number}
+      crown_hw:   {value: 0.26, basis: choice, why: "one source says trees broaden with age and an oval crown is taller than wide; no ratio"}
+      trunk_hw:   {value: 0.028, basis: choice, why: no source read gives the trunk's width; it stays at least one pixel at the smallest size}
+      flare:      {value: 1.25, basis: choice, why: no source read gives a number; a young trunk barely flares}
+      mass_aspect: {value: 1, basis: choice, why: "the oval crown's masses are as tall as wide so they stay inside it"}
+
+light:
+  - "The whole crown first, as one form lit from above and to one side (drawn here from the upper right): filled dark, then the middle tone over its upper part above one light edge that runs from high on the shadow side to low on the light side, then one lit cap on the top and the light side. The core, the underside, the side away from the light and the foliage round the holes stay dark: that dark is what gives the crown its depth."
+  - "Then the clumps: each takes the tone of the zone it sits in, the lighter ones hang over every light edge and a few dark ones push up into the light, so the edges between tones are runs of clumps, not curves. The foliage takes {foliage_tones} tones; sky holes take the background; the crown as a whole is darker than the sky."
+  - "The trunk and each limb are round: a lit edge, light, middle, dark and darkest across the width, never two flat halves; the trunk's top and every limb under the crown sit in its shadow, darker by more than one step, with a broken lower edge."
+
+mistakes:
+  - "The trunk as a straight post in two flat tones with the limbs leaving level at one height: a T, or a post under a lid."
+  - "A root flare and a widening into the fork that meet on a short trunk, under a dark cap of shadow: the trunk reads as an hourglass."
+  - "A trunk that stops short of the crown, with ground or sky showing between them: at any size, a far tree included, the trunk runs up into the foliage."
+  - "Each mass painted as its own ball, with a dark crescent and a light spot: the crown reads as green balls with no volume and no fill between them."
+  - "Every leaf drawn, or single-pixel specks over the whole crown: the crown turns into noise instead of clumps on a lit form."
+  - "The masses, the body's curve or the envelope left as the final outline: smooth curves, or equal round bumps repeated along the edge."
+  - "Limbs as straight lines of one width fanned from one point, or two limbs leaving the trunk at the same point on opposite sides; a join as a blunt T."
+  - "Clumps so unlike in size and shape that the crown reads as noise; repeat a few alike clumps instead."
+  - "A flat crown: every part in the same tone, no dark core and underside, so nothing reads as in front or behind."
+  - "Lit highlights on the trunk where the crown shades it."
+  - "Twig tips all of one length and one direction, evenly spaced."
+
+disagreements:
+  - about: which way the main limbs leave the trunk
+    readings:
+      - {reading: "limbs sink lower as they get longer", sources: [s1]}
+      - {reading: "the oak's limbs leave the trunk near a right angle and run level, even near the top", sources: [s4, s7]}
+      - {reading: "limbs point upward; on big trees the lowest ones run level", sources: [s6, s8]}
+    took: "the lowest limbs nearly level and reaching furthest, the upper limbs rising; the spreading variant keeps them level near the top"
+    why: the readings describe different heights in the crown and different habits, so they combine rather than compete
+  - about: circles as the base of the foliage
+    readings:
+      - {reading: "block the foliage in as large overlapping circles on the branches", sources: [s2]}
+      - {reading: "do not draw foliage as circles, squares or triangles", sources: [s8, s10]}
+    took: "ellipses as construction guides only; the painted crown is one filled body broken into clumps"
+    why: "more sources draw the crown's edge with uneven, jerky or squiggly strokes and stray leaves, which fits both readings"
+  - about: what is drawn first
+    readings:
+      - {reading: "the whole tree or crown is blocked in first as one mass", sources: [s1, s3, s8]}
+      - {reading: "the ground line or the trunk comes first, the crown after the branches", sources: [s2, s6, s11]}
+    took: "the ground line and the crown envelope first, then trunk, limbs and masses"
+    why: the reading most sources state; the trunk and limbs are then placed inside a known envelope
+  - about: whether the crown is lit as one form or clump by clump
+    readings:
+      - {reading: "each bundle or clump is lit on its own: a dark crescent away from the light, a light patch toward it", sources: [s9, s10]}
+      - {reading: "the lit side and the darks of the whole crown are set first, or the whole crown is blocked in dark first, and the clumps are lit after", sources: [s1, s6, s8, s14]}
+    took: "the whole crown first, then the clumps by the zone they sit in"
+    why: "the reading most sources state; the per-clump reading painted alone is what the owner rejected as green balls"
+  - about: where sky holes sit
+    readings:
+      - {reading: "between masses and branches, where limbs show", sources: [s1, s2, s8, s10]}
+      - {reading: "small windows in the upper crown, with fine twigs through them", sources: [s11]}
+    took: "between the side masses on the upper branch's route, plus the under-gap"
+    why: the reading most sources state; it also puts a limb across every hole
+
+rules: [form/canopy-from-valued-lobes, detail-density/clumps-on-light-dark-border, palette/foliage-ramp-light-share, shading/back-leaves-stay-dark, form/bush-from-lit-lumps, form/no-geometric-primitives-for-organic, form/roots-as-jittered-polylines, texture/bark-lumps-lit-half]
+
+sources:
+  s1: a pencil drawing tutorial on trees, oak, pine and willow
+  s2: an illustration magazine step-by-step for an oak, a pine and a palm
+  s3: a pixel-art tutorial on plants with a deciduous tree study
+  s4: a landscape painting article on tree anatomy by species
+  s6: a digital painting tips article on drawing trees
+  s7: a gardening reference on tree crown forms
+  s8: a painting guide on trees and forests for artists
+  s9: a pixel-art tutorial on game trees built from leaf bundles, by the author of s3 (one source with it)
+  s10: a digital-painting guide on trees and greenery
+  s11: a pencil line-drawing lesson for one deciduous tree
+  s12: a pixel-art forum critique of a tree piece
+  s14: a digital-painting tutorial on trees
+
+owner_notes:
+  - "2026-12-09, on a 64 px spreading tree drawn from this sheet in one maker run: trunk and ground are fine; the limbs and leaves are too artificial, only green balls; they do not read as leaves; the tree has no volume and no fill; it does not look organic or alive. What the maker had done: painted each mass and each tone patch as the sheet's ellipse with small discs on its rim, and ran every limb straight from the one fork point."
+  - "2026-12-09, on a 72 px mature oak drawn from the sheet after its second pass: the crown is very pretty now, better than the tree of a free drawing the owner compared it with. The trunk is fine, but the free drawing's trunk is better: more natural and detailed, better lit, and its limbs better placed. Measured on that trunk and taken into this sheet: a Y fork visible below the foliage with limbs rising steeply, a trunk that widens into the fork and flares wide at the ground, tones stepped across its width, the crown's shadow on its top, broken furrows of bark and a knot. The crown's fields were not changed."
+  - "2026-12-10, on the 118 px oak of a 320x180 meadow drawn from this sheet in one session: the crown was not criticised; the trunk 'came out ugly, looking like an hourglass'. What had been drawn: a ground flare over 9 rows and a widening into the fork over 13, on a bare trunk of 30 rows, under a hard-edged dark shadow. Redrawn as a column with a waist of 13 px, flares over 5 rows (lit side) and 8 rows (far side) at the ground and 6 at the fork, two unequal feet, the crown's shadow dithered over about ten rows; with that the owner called the piece good for the skill. In the same scene far trees of 6 to 17 px whose trunks stopped below the foliage were named as a defect."

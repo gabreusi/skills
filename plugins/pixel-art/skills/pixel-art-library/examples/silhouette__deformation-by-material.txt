@@ -1,0 +1,18 @@
+EXAMPLE 16x12 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: the soft ball at contact spreads to 14 px wide and 10 tall (12x12 in the air) on the floor 5, outline 1 unbroken; a stiff ball keeps 12x12 and shows impact by spacing
+legend: 1 L0 gray; 2 L30 dull blue; 3 L33 dull cyan; 4 L42 blue; 5 L45 dull green; 6 L65 blue; 7 L85 cyan
+USE the pattern at your own size and palette, never these pixels.
+```
+3333311111133333
+3331144444411333
+3312444446642133
+3314444466764133
+3144444466664413
+3124444446644413
+3124444444444413
+3312444444444133
+3312244444442133
+2331122222211335
+5555555555555555
+5555555555555555
+```

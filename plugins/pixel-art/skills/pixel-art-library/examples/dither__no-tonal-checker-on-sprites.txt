@@ -1,0 +1,24 @@
+EXAMPLE 18x8 px, 2 panels, one legend; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: WRONG: the lower belly steps from 4 to 3 to 2 through checkerboards (rows 2-8); RIGHT: the same area in hard, irregular bands 4, 3, 2, no checker
+legend: 1 L26 dull violet; 2 L32 dull magenta; 3 L40 dull brown; 4 L51 brown; 5 L75 orange
+USE the pattern at your own size and palette, never these pixels.
+```
+WRONG
+343444144444445434
+434343134444444343
+343434111111111111
+334343434343434333
+333334343434343333
+323333333333333232
+232323232323232323
+323232323232323232
+RIGHT
+344444444444444444
+344444444444444444
+443344444434444443
+444344443334444433
+344333333344333334
+334433333333333333
+233333333333333223
+222222222233322233
+```

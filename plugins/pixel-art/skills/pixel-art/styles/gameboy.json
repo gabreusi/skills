@@ -1,0 +1,89 @@
+{
+ "id": "gameboy",
+ "name": "Game Boy (DMG)",
+ "resolution": [
+  160,
+  144
+ ],
+ "palette": "gameboy-green",
+ "pixel_aspect": {
+  "value": [
+   1,
+   1
+  ],
+  "standard": "native logical LCD grid",
+  "unverified": false
+ },
+ "background": "#d6e6a4",
+ "typical_sizes": {
+  "object": [
+   16,
+   16
+  ],
+  "character": [
+   16,
+   16
+  ],
+  "tile": [
+   8,
+   8
+  ]
+ },
+ "look": "Four shades only; strong value contrast, light background, dark outlines, simple 2-tone shading.",
+ "common_mistakes": [
+  "using all 4 shades inside an OBJ (one is transparent)",
+  "low contrast between sprite and background"
+ ],
+ "modes": {
+  "strict": {
+   "supported": true,
+   "scope": "DMG OBJ reserves index zero. OAM scanline count includes X-hidden objects if their Y range intersects the line.",
+   "max_colors": 4,
+   "sprite": {
+    "sizes": [
+     [
+      8,
+      8
+     ],
+     [
+      8,
+      16
+     ]
+    ],
+    "size_global": true,
+    "colors": 3,
+    "banks": 2,
+    "per_scanline": 10,
+    "total": 40
+   },
+   "tile": {
+    "size": [
+     8,
+     8
+    ],
+    "colors": 4
+   },
+   "line_colors": 4
+  },
+  "inspired": {
+   "color_budget": 4
+  }
+ },
+ "allow_partial_alpha": false,
+ "research": "research/hardware-gameboy.md",
+ "sources": [
+  110,
+  111,
+  112
+ ],
+ "rule_ids": [
+  "HW-GB-01",
+  "HW-GB-02",
+  "HW-GB-03",
+  "HW-GB-05",
+  "HW-GB-06"
+ ],
+ "unverified": [
+  "palette.physical_rgb"
+ ]
+}

@@ -1,0 +1,21 @@
+EXAMPLE 26x15 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: toward the ground contact the red body takes violet and magenta patches (d, e, g) from the violet cast shadow (9, f, lower left)
+legend: 1 L18 crimson; 2 L21 crimson; 3 L26 red; 4 L34 brown; 5 L39 red; 6 L43 magenta; 7 L44 magenta; 8 L46 red; 9 L52 blue; a L52 violet; b L53 magenta; c L55 magenta; d L59 violet; e L67 magenta; f L68 violet; g L73 violet
+USE the pattern at your own size and palette, never these pixels.
+```
+eeeebb77217755555777777775
+eeeebbb7777775555777777777
+88eeebbb7777aaaaaaaa777777
+88eeebbbbb7cccccaa55aaaa77
+888eeed8dddeccccca5521aaaa
+e888eee8444ddeeccca5222aaa
+2e88eee84444ddeeeeaa5222aa
+33eeeee888224ddeeeddd822aa
+333eeeee882224dggedddddddd
+3333eeee888224dgggdddddddd
+f3333eeeg88888ggggddddddee
+fff3333egg888gggggddddddgg
+f9ff33336ggggg88gggddddddd
+f999ff3363gggg888ggggd8844
+ff9999f36666ddd8888ggg8844
+```

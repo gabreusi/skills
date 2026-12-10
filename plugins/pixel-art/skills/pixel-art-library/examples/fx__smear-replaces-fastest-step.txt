@@ -1,0 +1,14 @@
+EXAMPLE 32x8 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: the one smear frame of a thrust: a flat cream band 6 (L88), edged in black 1, runs from the figure (left) to the spear's end pose (cols 13-32) instead of an inbetween
+legend: 1 L0 gray; 2 L39 dull blue; 3 L42 blue; 4 L52 dull blue; 5 L81 orange; 6 L88 dull yellow
+USE the pattern at your own size and palette, never these pixels.
+```
+33312444444131111111111111111333
+33124444444416666666666666666111
+31555554444444555555555555666666
+31244442444444444111116666666661
+12444422111444444116666666661113
+66666666661111111666666666113333
+44666666666666666666666111333333
+44422221111111111111111333333333
+```

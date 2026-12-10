@@ -1,0 +1,187 @@
+# Construction sheet (format: templates/construction-sheet.yaml; checker: scripts/construction.py check).
+sheet: 1
+subject: boulder
+title: Boulder on the ground, side view from a little above, by eroded box and planes
+area: landscape
+aliases: [boulder, rock, big rock, large rock, stone, large stone, standing stone, menhir, monolith, slab, rock slab, flat rock, river stone, water-worn stone, rounded stone]
+default: an angular boulder, wider than tall, its top not level, lit from the upper left
+
+covers:
+  views: [side, side from a little above]
+  sizes: about {min_px} to {max_px} pixels across (one unit)
+  styles: [realistic, game]
+not_covered:
+  - top-down, isometric and straight-below views; the rock's back and underside
+  - piles and fields of rocks, cliffs and outcrops that run on into the ground
+  - rocks standing in water, moss, grass and snow on the rock
+  - stone texture, colour palettes and how many colours a pixel piece takes
+  - layered or strongly bedded rock with many parallel bands (the slab variant has one top plane only)
+
+unit: {name: w, is: the boulder's width across from its left foot to its right foot}
+frame: {origin: the middle of the line between the left and right feet on the ground, y: up}
+
+values:
+  side_h:     {value: 0.42, basis: choice, why: "no source read states a height; an angular boulder lower than wide reads as resting, and the top plane then adds the rest", is: height of the left side face from foot to shoulder}
+  tilt:       {value: 0.08, basis: choice, why: "no source read states it; a top that is not level keeps the block from reading as a box", is: how much lower the right shoulder is than the left}
+  taper_l:    {value: 0.1, basis: choice, why: "no source read states it; the rock is wider at the ground than at its shoulders, more on one side than the other", is: how far the left shoulder stands in from the left foot}
+  taper_r:    {value: 0.05, basis: choice, why: "no source read states it; less than on the left so the two sides differ", is: how far the right shoulder stands in from the right foot}
+  top_d:      {value: 0.24, basis: choice, why: "no source read states a view angle; a little from above shows the top plane at about a quarter of the width", is: height the top plane takes in the picture from its front corner to its back corner}
+  front_foot_y: {from: 0 - top_d / 2, basis: derived, is: row of the front corner's foot; the base runs down toward the viewer as the top does}
+  ridge_x:    {value: 0.12, basis: choice, why: "no source read places the front corner; off the middle so the lit side is wider than the shadow side and the rock is not symmetric", is: how far right of the middle the ridge between lit side and shadow side stands}
+  chip:       {value: 0.15, basis: choice, why: "two sources cut a simple form down into a rock and give no amount; small cuts keep the corners angular", is: share of each edge cut away at each upper corner of the box}
+  facet_at:   {value: 0.45, basis: choice, why: "two sources break the big planes into smaller ones and give no place; one facet per side face is the least that reads", is: "how far up a side edge, and along the base, the facet lines meet the box"}
+  crack_at:   {value: 0.55, basis: choice, why: "no source read places a crack; one source has fractures run in sets parallel to the block's edges", is: how far along the top plane's front-left edge the crack starts}
+  crack_len:  {value: 0.5, basis: choice, why: "no source read gives a crack's length; a crack that stops before the base keeps the block whole", is: share of the lit side's height the crack runs down}
+  contact:    {value: 0.04, basis: choice, why: "two sources darken the base and give no width; this is one pixel at the smallest size and about four at the largest", is: thickness of the dark band along the contact with the ground}
+  shadow_len: {value: 0.35, basis: choice, why: "two sources cast a shadow on the ground beside or behind the rock and give no length", is: how far the cast shadow reaches past the shadow side's foot}
+  shadow_drop: {from: top_d / 2, basis: derived, is: how far the cast shadow's far edge comes toward the viewer}
+  min_px:     {value: 24, basis: choice, why: the range the request asked for; below it the facet and crack fall on the same pixels, is: smallest width in pixels the sheet is meant for}
+  max_px:     {value: 96, basis: choice, why: the range the request asked for, is: largest width in pixels the sheet is meant for}
+
+steps:
+  - do: "Block in an eroded box on the ground: its base from foot_l down to front_foot and up to foot_r, one unit across; the left side {side_h} high and leaning in by {taper_l}, the right side {tilt} lower and leaning in by {taper_r}; seen from a little above so its top shows {top_d} tall (that view is the sheet's own: a rock placed in a side-view scene takes the level variant, whose top is a sliver); the front corner stands {ridge_x} right of the middle."
+    guides: [block]
+    sources: [s1, s2, s3]
+    landmarks: [foot_l, shoulder_l, crest, shoulder_r, foot_r, front_foot]
+  - do: "Decide the light (upper left) and split the block into its three planes: the top plane from shoulder_l over the crest to shoulder_r and down to front_top; the ridge from front_top to front_foot divides the lit side (left) from the shadow side (right)."
+    guides: [top_plane, ridge]
+    sources: [s1, s3]
+    landmarks: [front_top]
+  - do: "Carve the box into a rock: cut each upper corner back by {chip} of each edge that meets there, and draw the outline through the cuts from foot_l to foot_r; the base is not cut, it stays on the ground. Inside the outline the planes take their tones: the top plane (between the cuts and front_top) lit, the lit side (foot_l to front_top to front_foot) mid, the shadow side (front_top to foot_r to front_foot) dark."
+    guides: [rock, tone_top, tone_lit_side, tone_shadow_side]
+    sources: [s2]
+  - do: "Break each side into a smaller plane: on the lit side a facet line from facet_l, {facet_at} up the left edge, to facet_b, {facet_at} along the base toward front_foot (the corner it cuts off turns under); on the shadow side a facet line from front_top to facet_r, {facet_at} up the right edge (the upper facet tilts toward the top)."
+    guides: [facet_lit, facet_shadow]
+    sources: [s1, s3]
+    landmarks: [facet_l, facet_b, facet_r]
+  - do: "Draw one crack from crack_start, {crack_at} of the way along the top plane's front-left edge, straight down parallel to the ridge for {crack_len} of the lit side's height, ending at crack_end."
+    guides: [crack]
+    sources: [s1]
+    landmarks: [crack_start, crack_end]
+  - do: "Seat the rock: a dark band {contact} thick along the base from foot_l through front_foot to foot_r, and the cast shadow on the ground from front_foot and foot_r out to shadow_tip, {shadow_len} past the shadow side's foot."
+    guides: [contact_band, cast_shadow]
+    sources: [s1, s3]
+    landmarks: [shadow_tip]
+  - do: "Erase the guides: they place the planes, edges, crack and shadow and are never painted as lines."
+    no_guide: nothing new is drawn
+
+landmarks:
+  foot_l:      {x: 0 - 1 / 2, y: 0, is: left end of the contact with the ground}
+  foot_r:      {x: 1 / 2, y: 0, is: right end of the contact with the ground}
+  front_foot:  {x: ridge_x, y: front_foot_y, is: foot of the ridge; the lowest point of the contact line}
+  shoulder_l:  {x: 0 - 1 / 2 + taper_l, y: side_h, is: left corner of the top plane; top of the lit side's outer edge}
+  shoulder_r:  {x: 1 / 2 - taper_r, y: side_h - tilt, is: right corner of the top plane; top of the shadow side's outer edge}
+  front_top:   {x: ridge_x, y: (shoulder_l.y + shoulder_r.y) / 2 - top_d / 2, is: front corner of the top plane; top of the ridge}
+  crest:       {x: shoulder_l.x + shoulder_r.x - ridge_x, y: shoulder_l.y + shoulder_r.y - front_top.y, is: back corner of the top plane and the rock's highest point}
+  facet_l:     {x: foot_l.x + facet_at * (shoulder_l.x - foot_l.x), y: facet_at * shoulder_l.y, is: where the lit side's facet line meets the left edge}
+  facet_b:     {x: foot_l.x + facet_at * (ridge_x - foot_l.x), y: facet_at * front_foot_y, is: where the lit side's facet line meets the base}
+  facet_r:     {x: foot_r.x + facet_at * (shoulder_r.x - foot_r.x), y: facet_at * shoulder_r.y, is: where the shadow side's facet line meets the right edge}
+  crack_start: {x: shoulder_l.x + crack_at * (front_top.x - shoulder_l.x), y: shoulder_l.y + crack_at * (front_top.y - shoulder_l.y), is: where the crack leaves the top plane's edge}
+  crack_end:   {x: crack_start.x, y: crack_start.y - crack_len * (crack_start.y - crack_at * front_foot_y), is: where the crack stops on the lit side}
+  shadow_tip:  {x: foot_r.x + shadow_len, y: 0 - shadow_drop, is: far end of the cast shadow on the ground}
+
+guides:
+  - {id: block, poly: [foot_l, shoulder_l, crest, shoulder_r, foot_r, front_foot], closed: true, only: [default, tall, slab, level]}
+  - {id: top_plane, poly: [shoulder_l, crest, shoulder_r, front_top], closed: true, label: top, only: [default, tall, slab, level]}
+  - {id: ridge, line: [front_top, front_foot], label: ridge, only: [default, tall, slab, level]}
+  - id: rock
+    curve:
+      - foot_l
+      - [shoulder_l.x + chip * (foot_l.x - shoulder_l.x), shoulder_l.y + chip * (foot_l.y - shoulder_l.y)]
+      - [shoulder_l.x + chip * (crest.x - shoulder_l.x), shoulder_l.y + chip * (crest.y - shoulder_l.y)]
+      - [crest.x + chip * (shoulder_l.x - crest.x), crest.y + chip * (shoulder_l.y - crest.y)]
+      - [crest.x + chip * (shoulder_r.x - crest.x), crest.y + chip * (shoulder_r.y - crest.y)]
+      - [shoulder_r.x + chip * (crest.x - shoulder_r.x), shoulder_r.y + chip * (crest.y - shoulder_r.y)]
+      - [shoulder_r.x + chip * (foot_r.x - shoulder_r.x), shoulder_r.y + chip * (foot_r.y - shoulder_r.y)]
+      - foot_r
+    label: rock
+  - {id: tone_top, poly: [[shoulder_l.x + chip * (crest.x - shoulder_l.x), shoulder_l.y + chip * (crest.y - shoulder_l.y)], [crest.x + chip * (shoulder_l.x - crest.x), crest.y + chip * (shoulder_l.y - crest.y)], [crest.x + chip * (shoulder_r.x - crest.x), crest.y + chip * (shoulder_r.y - crest.y)], [shoulder_r.x + chip * (crest.x - shoulder_r.x), shoulder_r.y + chip * (crest.y - shoulder_r.y)], front_top], closed: true, fill: lit}
+  - {id: tone_lit_side, poly: [foot_l, [shoulder_l.x + chip * (foot_l.x - shoulder_l.x), shoulder_l.y + chip * (foot_l.y - shoulder_l.y)], [shoulder_l.x + chip * (crest.x - shoulder_l.x), shoulder_l.y + chip * (crest.y - shoulder_l.y)], front_top, front_foot], closed: true, fill: mid}
+  - {id: tone_shadow_side, poly: [front_top, [shoulder_r.x + chip * (crest.x - shoulder_r.x), shoulder_r.y + chip * (crest.y - shoulder_r.y)], [shoulder_r.x + chip * (foot_r.x - shoulder_r.x), shoulder_r.y + chip * (foot_r.y - shoulder_r.y)], foot_r, front_foot], closed: true, fill: dark}
+  - {id: facet_lit, line: [facet_l, facet_b], only: [default, tall, slab, level]}
+  - {id: facet_shadow, line: [front_top, facet_r], only: [default, tall, slab, level]}
+  - {id: crack, line: [crack_start, crack_end], label: crack, only: [default, tall, slab, level]}
+  - {id: contact_band, poly: [foot_l, front_foot, foot_r, [foot_r.x, contact], [ridge_x, front_foot_y + contact], [foot_l.x, contact]], closed: true, fill: dark}
+  - {id: cast_shadow, poly: [front_foot, foot_r, shadow_tip, [front_foot.x + shadow_len, front_foot_y - shadow_drop]], closed: true, label: shadow, fill: cast}
+
+shape_facts:
+  - fact: "The outline is straight stretches cut from a box, meeting at corners of unequal angle and length; the sides lean in by different amounts, the top is not level, and only the upper corners are cut back, by {chip} of an edge."
+    against: "a potato or an even oval with no straight runs"
+  - fact: "The base meets the ground along its whole width, on the contact line from foot_l through front_foot to foot_r, and the cast shadow joins it there."
+    against: "a pebble resting on a point, or a rock floating above the ground"
+  - fact: "The outline closes above the ground on both sides, with ground showing left and right of it."
+    against: "an outcrop or cliff that runs on into the ground or out of the frame"
+  - fact: "Three planes, the top, the lit side and the shadow side, are divided by straight edges, and the ridge between the sides stands off the middle."
+    against: "a ball shaded in a smooth ring with no edges, or a symmetric box"
+  - fact: "The crack runs parallel to an edge of the block and stops before the base."
+    against: "a web of cracks in every direction, or the even joints of a built wall"
+
+variants:
+  - name: rounded
+    changes: "A water-worn stone: lower, its sides leaning in further, its corners cut nearly to the middle of each edge so the outline above the ground is one dome-like curve; the ridge and the top plane's edges become turnings of the light, not lines; no crack."
+    set:
+      chip:      {value: 0.45, basis: choice, sources: [s3, s4], why: "two sources say boulders are often roundish or rounded by weathering and give no number; cuts that nearly meet leave no straight run"}
+      side_h:    {value: 0.34, basis: choice, why: "no source read gives a water-worn stone's height; lower than the angular default"}
+      taper_l:   {value: 0.16, basis: choice, why: "no source read states it; sides that lean in further make a dome"}
+      taper_r:   {value: 0.13, basis: choice, why: "no source read states it; a little less than the left so the dome is not symmetric"}
+      tilt:      {value: 0.04, basis: choice, why: "no source read states it; a worn stone's top is nearly level"}
+      top_d:     {value: 0.2, basis: choice, why: "no source read states it; a rounded top shows less of a flat top plane"}
+      crack_len: {value: 0, basis: choice, why: "no source read puts cracks on a water-worn stone; water wears them smooth"}
+  - name: tall
+    changes: "A standing rock: the side faces run more than the width up and lean in; the top plane is small and tilted; the ridge is long and carries the sharpest edge."
+    set:
+      side_h:    {value: 1.3, basis: choice, sources: [s4], why: "one source has tall stacks with sides set by leaning fractures and gives no number"}
+      taper_l:   {value: 0.1, basis: choice, why: "no source read states it; a standing rock narrows upward"}
+      taper_r:   {value: 0.16, basis: choice, why: "no source read states it; the right side leans more, as along a leaning fracture"}
+      tilt:      {value: 0.16, basis: choice, why: "no source read states it; a tilted top shows the rock was broken, not cut"}
+      top_d:     {value: 0.18, basis: choice, why: "no source read states it; a narrow top seen from a little above"}
+      chip:      {value: 0.1, basis: choice, why: "no source read states it; standing rocks keep sharp fracture edges"}
+      crack_len: {value: 0.7, basis: choice, why: "no source read states it; a long crack along the height follows the fracture"}
+  - name: slab
+    changes: "A low flat slab: the top plane is the dominant plane and is taller in the picture than the side faces; the sides barely lean and the corners are barely cut."
+    set:
+      side_h:    {value: 0.14, basis: choice, sources: [s4], why: "one source has layered rock keep its thickness across a face and gives no number"}
+      tilt:      {value: 0.03, basis: choice, why: "no source read states it; a slab's top is nearly level"}
+      taper_l:   {value: 0.03, basis: choice, why: "no source read states it; a slab's edges are layer edges and stand nearly upright"}
+      taper_r:   {value: 0.02, basis: choice, why: "no source read states it; as the left"}
+      top_d:     {value: 0.3, basis: choice, why: "no source read states it; a flat top seen from a little above shows more than its sides"}
+      chip:      {value: 0.08, basis: choice, why: "no source read states it; a slab's edges stay straight"}
+      shadow_len: {value: 0.2, basis: choice, why: "no source read states it; a low rock casts a short shadow"}
+
+  - name: level
+    changes: "The rock inside a side-view scene, a landscape with a horizon whose ground is seen at a grazing angle: the top plane shrinks to a thin sliver, the base runs nearly level, and the two side faces carry the rock. Use it for any rock placed in such a scene, alone or with another variant."
+    set:
+      top_d:     {value: 0.08, basis: choice, why: "no source read states a view; in a 320x180 side-view meadow the default's top plane, about half the rock's height, read to the owner 'as if isometric' (2026-12-10, owner_notes), and rocks redrawn with the top plane at 0.09 and 0.07 were accepted"}
+light:
+  - "Decide one light first, here from the upper left. Planes turned the same way take the same tone: the top plane is the lightest, the lit side one step darker, the shadow side darkest of the three (that order is a choice); a facet that tilts toward the top takes the lighter neighbour's tone, one that turns under takes the darker."
+  - "Dark accents only in the crack and along the contact band, never across a plane in full light; the cast shadow on the ground joins the shadow side at the base. Stone is matte with few highlights."
+  - "Game style: an outline on larger rocks and none on the smallest; plane tones are flat fields with hard edges between them, not a gradient."
+
+mistakes:
+  - "A dark accent laid across a plane in full light where no plane changes, or a light accent inside the shadow side."
+  - "Every corner rounded by the same amount, so the outline is an even oval (a potato) in the angular default."
+  - "Rocks of one size set square side by side, so a group reads as a built wall."
+  - "Two rocks in one picture placed from the same values: the second reads as the first at another size. Give each its own height, lean, ridge place and tilt."
+  - "A rock seen from above set in a scene seen from the side: it reads as taken from another picture (the level variant)."
+  - "No dark at the base and no shadow on the ground: the rock floats."
+  - "Every small facet given the same detail, so the three big planes no longer read as three tones."
+
+disagreements:
+  - about: the first block-in
+    readings:
+      - {reading: "reduce the rock to a box first", sources: [s1]}
+      - {reading: "blob a round silhouette, then break it into smaller angular pieces", sources: [s3]}
+      - {reading: "angular outline lines on larger sprites, or solid blobs chiselled down on very small ones", sources: [s2]}
+    took: "the box for the angular default, its corners cut by {chip}; the round blob is the rounded variant, where the cuts nearly meet"
+    why: "the box gives the three planes and the ridge as landmarks; the blob readings arrive at angular facets later, which the facet step adds"
+
+rules: [shading/flat-tone-per-face, outline/selective-by-light-quadrant, shading/highlight-step-by-rock-type, texture/grain-along-strata, form/groove-with-lit-lip]
+
+sources:
+  s1: a painting tutorial on rocks and cliffs, by basic forms and planes
+  s2: a pixel-art blog post on rocks in general
+  s3: a step-by-step pixel-art boulder tutorial from a game-art forum
+  s4: an essay for landscape painters on how geology shapes rocks
+
+owner_notes:
+  - "2026-12-10, on two default boulders (50 and 24 px wide) in a 320x180 side-view meadow drawn in one session: 'pretty, but they do not seem to fit the scene, as if they were isometric', and 'super alike, it seems only the size changes'; the rounded stone and the pebbles of the same picture 'came out good and fit'. Redrawn with the top plane at 0.09 and 0.07 of the width and each rock given its own values (the second 0.78 high, leaning in 0.26 on the left, its ridge 0.16 left of the middle, tilt 0.2); the owner then called the piece good for the skill."

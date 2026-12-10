@@ -1,0 +1,18 @@
+EXAMPLE 20x12 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: near limbs 4 (L89) lie straight against the far limb 3 (L47, same blue, darker) with no line between them; only the outer contour is 1
+legend: 1 L0 gray; 2 L35 gray; 3 L47 blue; 4 L89 dull blue
+USE the pattern at your own size and palette, never these pixels.
+```
+22222221113344444412
+22211114413344444412
+11144444443334444412
+44444444444333333122
+44444444444333331222
+44444444444433111221
+44443344444333333113
+41333444443333333333
+11334444441113333333
+21334444441221113333
+21344444441222221111
+21444444441222222222
+```

@@ -1,0 +1,20 @@
+EXAMPLE 24x14 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: rust meadow (5, 6, 8) and blue flowers (4, 7, 9) at about the same value (6 L50, 7 L52) and opposite hue, mixed in 2-3 px clumps, never single pixels
+legend: 1 L21 dull green; 2 L28 dull green; 3 L35 dull green; 4 L39 blue; 5 L42 brown; 6 L50 brown; 7 L52 blue; 8 L57 brown; 9 L68 dull blue; a L79 gray; b L80 gray
+USE the pattern at your own size and palette, never these pixels.
+```
+665369972979226762882666
+6885667322466644566665aa
+39ba2241551265555555339a
+999953233855565336333399
+272738633363363366aa3677
+255388638633666a369a6995
+332683656626669966365577
+226566633225557755995594
+22565a223223a54a22a79277
+a25259223663929922999244
+9aa2a5236335923762777111
+49929a226239727921444115
+922223932232a11722122523
+992292326222992413122552
+```

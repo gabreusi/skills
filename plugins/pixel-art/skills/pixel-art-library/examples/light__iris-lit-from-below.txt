@@ -1,0 +1,20 @@
+EXAMPLE 16x14 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: the iris rises from crimson 6 and red 7 under the lid (rows 1-3) through orange b to yellow f low down, a pale glow h below it (rows 12-14), a near-white specular g (rows 2-4, cols 8-11)
+legend: 1 L10 dull blue; 2 L20 blue; 3 L26 blue; 4 L32 violet; 5 L43 crimson; 6 L47 crimson; 7 L58 red; 8 L59 blue; 9 L62 red; a L72 yellow; b L73 orange; c L78 red; d L83 violet; e L84 cyan; f L87 yellow; g L94 gray; h L97 yellow; i L100 gray
+USE the pattern at your own size and palette, never these pixels.
+```
+777113ee177741aa
+76611111ggg774aa
+6661111gggg6748a
+bbb1144gggbb6488
+ffb144442bbbb4ii
+bbb144442bbbb4ii
+fff744447bbbb4ii
+fffb7447bffb6iii
+ffbbddddbbfb6iii
+6bbddddddbb6iiii
+i6bddddddb6iiiii
+hh7bddddb7iiiii9
+hhhh7777hhhiii5c
+ihhhhhhhhhhii5cc
+```

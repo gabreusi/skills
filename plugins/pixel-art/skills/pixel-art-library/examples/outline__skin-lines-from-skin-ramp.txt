@@ -1,0 +1,16 @@
+EXAMPLE 32x10 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: lines on skin use skin tones: the crease 7 (L62, row 5, cols 10-17) and the outer lid line 5 (L43 plum, rows 6-9 at left); only the lash mass at the bottom (rows 9-10) is navy 1-3
+legend: 1 L10 dull blue; 2 L20 blue; 3 L28 blue; 4 L42 violet; 5 L43 crimson; 6 L57 magenta; 7 L62 red; 8 L70 magenta; 9 L78 red; a L86 dull orange
+USE the pattern at your own size and palette, never these pixels.
+```
+9999777aaaaaaaaaaaaaaaaaaaaaaaaa
+99999aaaaaaaaaaaaaaaaaaaaaaaaaaa
+999aaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+9aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaa9777777799aaaaaaaaaaaaa
+aaaaaa557aaaaaaaaaaaaaaaaaaaaaaa
+aaaa557aaaaaaaaaaaaaa5aaaaaaaa5a
+aa5575aaaaaaaa88888822888888822a
+a77995aaaa888888886232888886232a
+799997aa888622222223411888223328
+```

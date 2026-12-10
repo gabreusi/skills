@@ -1,0 +1,27 @@
+{
+ "name": "MSX1 TMS9918A (Young/Nabet NTSC)",
+ "author": "Sean Young; color reconstruction credited to Raphael Nabet/MESS",
+ "source": "https://github.com/cbmeeks/TMS9918/blob/master/tms9918a.txt",
+ "license": "unverified",
+ "license_unverified": true,
+ "accessed": "2026-11-18",
+ "notes": "TMS index 0 (transparent) omitted: asset index i = TMS color i+1.",
+ "colors": [
+  "#000000",
+  "#21c842",
+  "#5edc78",
+  "#5455ed",
+  "#7d76fc",
+  "#d4524d",
+  "#42ebf5",
+  "#fc5554",
+  "#ff7978",
+  "#d4c154",
+  "#e6ce80",
+  "#21b03b",
+  "#c95bba",
+  "#cccccc",
+  "#ffffff"
+ ],
+ "research": "research/hardware-msx.md"
+}

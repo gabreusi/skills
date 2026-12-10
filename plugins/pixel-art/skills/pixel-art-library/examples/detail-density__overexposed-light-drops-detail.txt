@@ -1,0 +1,22 @@
+EXAMPLE 26x16 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: the sunlit wall is one flat top step a (rows 4-13, cols 12-23) with no texture; seams are 1-px lines a step or two down: col 11 (4, 7, 3) and row 14
+legend: 1 L51 brown; 2 L68 orange; 3 L72 orange; 4 L73 yellow; 5 L75 orange; 6 L78 orange; 7 L84 orange; 8 L87 yellow; 9 L92 yellow; a L97 yellow
+USE the pattern at your own size and palette, never these pixels.
+```
+99999977777a56712255777773
+99999999aaaa77711135777773
+777777aaa92221111122333773
+aaaa97776334aaaaaaaa77733a
+999aa99aaa4aaaaaaaaaaa733a
+9999a7777a4aaaaaaaaaaaa7aa
+7999a7777a4aaaaaaaaaaaa7a8
+7999a7aa7a7aaaaaaaaaaaa878
+9999968aaa7aaaaaaaaaaaaa77
+9999966aaa7aaaaaaaaa8aa887
+977798aaaa7aaaaaa88a8aa8a8
+aaaa98a88a3aaaa8aaaaaaaaaa
+aaaaaaaaaa3aaaa8aaaaaaaaaa
+7334448888673333aa8a887888
+a8aaa8aaaaaaaaaaaaaaaaaaaa
+aaaaa8aaaaaaaaaaaaa9a99999
+```

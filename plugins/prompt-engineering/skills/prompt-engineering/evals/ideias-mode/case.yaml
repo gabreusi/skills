@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: ideias-mode
+expected_outcome: |
+  Before drafting, the run generates a broad set of ideas and asks the user to choose with AskUserQuestion
+  (multiSelect); the chosen ideas become requirements in the final prompt.
+context:
+  scaffold_script: place-files.sh

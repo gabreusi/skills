@@ -1,0 +1,21 @@
+EXAMPLE 22x15 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: behind the pale rabbit e the wall is one dull tone 4 (L31), one step above the near-black ground 1 (L21), with no outline or detail
+legend: 1 L21 dull violet; 2 L27 dull magenta; 3 L30 dull blue; 4 L31 dull crimson; 5 L39 dull blue; 6 L52 dull blue; 7 L61 red; 8 L69 dull blue; 9 L72 red; a L81 orange; b L84 gray; c L92 yellow
+USE the pattern at your own size and palette, never these pixels.
+```
+1111111113111444444444
+1111111113111444444444
+1111111113111444444444
+11111111131118b4444444
+1111111113111b9b111111
+3333333331111b9b212248
+11111111111128b9b1248b
+11111111111244b9bbbbb9
+111111111224448bb8bb8b
+111111222244444bb7bb7b
+144444444444448bbbb5bb
+14444444444444bbbbbbbb
+174444444448bbbb6bbbb6
+7a74444448bbbbbb866666
+7ca444448bbbbbbbb86664
+```

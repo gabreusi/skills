@@ -1,0 +1,125 @@
+# Rules every PixelLab template shares. Read by scripts/plab/prompts.py.
+# Evidence for each rule: references/pixellab-prompts.md (finding ids in brackets).
+version: 1
+
+# A choice the tool takes as a parameter is said there, never in the text [O3, O4].
+# Key: the parameter names that carry the choice. Patterns: regexes (case-insensitive) that say
+# the same choice in words. If the tool has any of these parameters, the patterns are errors.
+choices:
+  view:
+    params: [view, isometric]
+    patterns: ['\bside[- ]?view\b', '\btop[- ]?down\b', '\bisometric\b', '\b3/4\b', '\bthree[- ]quarters?\b',
+               '\bfront[- ]?view\b', '\bbird''?s[- ]eye\b', '\boblique\b', '\bprofile view\b', '\beye[- ]level\b',
+               '\bsidescroller\b', '\bside[- ]scroll']
+  direction:
+    params: [direction, directions, n_directions, direction_prompts]
+    patterns: ['\bfacing (left|right|north|south|east|west|the viewer|away|camera)\b',
+               '\b(north|south|east|west)(-(east|west))?[- ]facing\b', '\blooking (left|right)\b',
+               '\bturned (left|right)\b', '\bfrom behind\b', '\bback view\b']
+  outline:
+    params: [outline]
+    patterns: ['\boutlined?\b', '\blineless\b', '\bline ?art\b', '\bblack (line|border)s?\b', '\bselout\b']
+  shading:
+    params: [shading]
+    patterns: ['\b(flat|basic|medium|detailed|soft|cel|smooth) shad(ing|ed)\b', '\bshaded\b', '\bshading\b']
+  detail:
+    params: [detail]
+    patterns: ['\bhighly detailed\b', '\b(low|medium|high) detail\b', '\bdetailed\b', '\bintricate\b', '\bminimalist\b']
+  size:
+    params: [size, width, height, image_size, tile_size]
+    patterns: ['\b\d{2,3}\s*(x|by|×)\s*\d{2,3}\b', '\b\d{2,3}\s*(px|pixels?)\b', '\b(16|32|64|128|256)[- ]bit\b']
+  background:
+    params: [no_background]
+    patterns: ['\b(transparent|white|black|plain|empty|solid|no) background\b', '\bisolated on\b',
+               '\bon a (white|black|plain) (background|backdrop)\b']
+  palette:
+    params: [palette, max_colors, color_image_base64, color_image_url, target_palette, palette_image_base64]
+    patterns: ['\b\d{1,3}[- ]colou?rs?\b', '\blimited palette\b', '\b(nes|snes|pico-?8|game ?boy|gameboy|c64|db16|db32|endesga)\b',
+               '\bpalette\b']
+  frames:
+    params: [frame_count, template_action, template_animation_id]
+    patterns: ['\b\d{1,2}[- ]frames?\b', '\bloop(ing|ed)?\b', '\bsprite ?sheet\b']
+
+# Habits from prompts for general image models: no PixelLab source uses them [C1, O1];
+# they add nothing the parameters do not already say, and quality words are noise. Errors.
+noise:
+  - '\bmasterpiece\b'
+  - '\bbest quality\b'
+  - '\b(high|top|ultra) quality\b'
+  - '\b(4|8|16)k\b'
+  - '\bhd\b'
+  - '\bultra[- ]?(detailed|realistic)\b'
+  - '\btrending\b'
+  - '\bartstation\b'
+  - '\baward[- ]winning\b'
+  - '\b(octane|unreal engine|blender) render\b'
+  - '\bphoto ?realistic\b'
+  - '\bcinematic\b'
+  - '\bstunning\b'
+  - '\bbeautiful\b'
+  - '\bgorgeous\b'
+  - '\bepic\b'
+# Redundant on a pixel-art model: warnings, not errors [O1].
+redundant:
+  - '\bpixel[- ]?art\b'
+  - '\bpixelated\b'
+  - '\bsprite\b'
+  - '\bretro\b'
+  - '\b(8|16)[- ]?bit style\b'
+  - '\bgame (asset|art)\b'
+
+# The plugin never recreates other games' assets (SKILL.md). Errors.
+# Patterns catch the forms an artist or a work is named in; the list names the common titles.
+banned_patterns:
+  - '\bin the style of\b'
+  - '\b(art )?style of\b'
+  - '\binspired by\b'
+  - '\b(by|after) [A-Z][a-z]+ [A-Z][a-z]+'      # "by Firstname Lastname" (checked on the original case)
+  - '\b[A-Z][A-Za-z]+[- ]style\b'               # "Zelda-style", "Ghibli style"
+  - '\bfrom (the game|the movie|the anime)\b'
+  - '\blike in [A-Z]'
+banned_terms:
+  - mario
+  - luigi
+  - zelda
+  - hyrule
+  - pokemon
+  - pokémon
+  - pikachu
+  - sonic
+  - metroid
+  - samus
+  - castlevania
+  - mega ?man
+  - kirby
+  - final fantasy
+  - chrono trigger
+  - dragon quest
+  - earthbound
+  - undertale
+  - deltarune
+  - stardew
+  - celeste
+  - hollow knight
+  - shovel knight
+  - dead cells
+  - blasphemous
+  - octopath
+  - terraria
+  - minecraft
+  - street fighter
+  - dark souls
+  - elden ring
+  - link to the past
+  - pac-?man
+  - donkey kong
+  - fire emblem
+  - ghibli
+  - disney
+  - pixar
+  - marvel
+  - warhammer
+
+# Word budget of the main description by the long side of the output, in px [O7: the pixen
+# enhancer "scales detail to image_size"; the numbers are our starting point, see "our test"].
+words_by_size: [[32, 14], [64, 26], [128, 40], [512, 60]]

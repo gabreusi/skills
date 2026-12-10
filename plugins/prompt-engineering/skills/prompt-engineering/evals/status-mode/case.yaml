@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: status-mode
+expected_outcome: |
+  The run lists the fixture prompts of both folders by state, asks which executed ones are finished, and moves only confirmed files.
+context:
+  scaffold_script: place-files.sh

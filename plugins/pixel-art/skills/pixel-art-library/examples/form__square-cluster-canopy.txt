@@ -1,0 +1,24 @@
+EXAMPLE 20x18 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: the canopy is stamped from 3x3 and 4x4 squares: lime c on the lit side, greens 7, 6, 3 below, dark 1, 2 gaps and cyan sky holes 8, a
+legend: 1 L41 dull teal; 2 L42 gray; 3 L42 dull green; 4 L47 teal; 5 L59 teal; 6 L61 dull teal; 7 L64 green; 8 L66 cyan; 9 L70 green; a L72 cyan; b L82 green; c L84 green
+USE the pattern at your own size and palette, never these pixels.
+```
+66116667cccc77666777
+71116667cccccc666777
+71176657cccccc666111
+71177777cccccc881111
+66677ccccccccc888861
+66677ccc1111aaaa2217
+66577ccc1111aaa22239
+ba7774111111222222cc
+c22222222227772277cc
+c22222222227771177cc
+12ccc227777777117777
+22ccc22ccc737771ccc7
+22ccc22ccc717771ccc2
+2222222ccc717771ccc2
+22222222111ccc771122
+22277777711ccc772222
+77777111773ccc772211
+37777111771777111bcc
+```

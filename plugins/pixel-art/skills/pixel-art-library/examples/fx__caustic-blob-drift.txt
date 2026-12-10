@@ -1,0 +1,18 @@
+EXAMPLE 26x12 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: a caustic blob: light cyan 7 stretched sideways over the teal water (2-6), near-white cores (d, e, g) inside it at rows 11-12, cols 14-21; no outline
+legend: 1 L55 dull blue; 2 L59 dull teal; 3 L60 dull blue; 4 L65 teal; 5 L65 dull teal; 6 L65 dull blue; 7 L71 cyan; 8 L72 teal; 9 L72 blue; a L75 cyan; b L78 cyan; c L82 dull blue; d L86 dull blue; e L89 cyan; f L94 dull violet; g L98 dull cyan
+USE the pattern at your own size and palette, never these pixels.
+```
+31222222255555555666777777
+332222225555555555577777bb
+3222222555555555558577ee77
+66632225555555555556677777
+66666324555555555555522577
+66666662255555555555525263
+33367763255555555555555222
+33333666775445888555555552
+33333667777777aa7566655577
+333337777777677ba779755779
+67777777777777adggeb767777
+777777779977de7cgggfe77777
+```

@@ -1,0 +1,62 @@
+# PixelLab prompt template: characters. Filled by scripts/pixellab.py fill (scripts/plab/prompts.py)
+# from the ```pixellab``` block of art-direction.md. Evidence: references/pixellab-prompts.md.
+family: character
+version: 1
+status: untested            # becomes "tested" when "our test" in pixellab-prompts.md has a verdict
+
+# Text fields, filled from art-direction.md. The description is these, in this order, joined with
+# ", ": subject first, a noun phrase (all official examples start with the subject: O1, O2).
+# Appearance only: no pose, motion, view, background or style (O2, O5).
+fields:
+  subject:   {required: true, max_words: 6, help: "who, as a noun phrase: 'old knight', 'goblin scout'"}
+  build:     {max_words: 8, help: "age, body and proportions: 'stooped, gaunt, long white beard'"}
+  outfit:    {max_words: 14, help: "clothes and armour with their colours: 'dented steel plate, faded red tabard'"}
+  props:     {max_words: 8, help: "held or carried items: 'notched longsword, travel pack'"}
+  condition: {max_words: 8, help: "state that shows on the body: 'weary, mud-stained boots'"}
+description_order: [subject, build, outfit, props, condition]
+
+tools:
+  # First frame, south-facing, seeded: the image a v3 character is rotated from (O9). 1 generation.
+  create_image_pixen:
+    texts: {description: [subject, build, outfit, props, condition]}
+    params:
+      width:  {from: size, type: int, min: 16, max: 768, multiple: 4, required: true}
+      height: {from: size, type: int, min: 16, max: 768, multiple: 4, required: true}
+      view:   {from: view, enum: [side, low top-down, high top-down], default: low top-down}
+      direction: {enum: [south], default: south}       # v3 needs the reference facing the viewer (O9)
+      outline: {from: outline, enum: [single color black outline, single color outline, selective outline, lineless], default: single color black outline}
+      detail:  {from: detail, enum: [low detail, medium detail, highly detailed], default: medium detail}
+      no_background: {type: bool, default: true}
+      seed: {from: seed, type: int, min: 0}
+  # 8 (or 4) rotations. With a reference: ceil(w*h*8/65536) generations; from text: by size (O12).
+  create_character:
+    texts: {description: [subject, build, outfit, props, condition]}
+    params:
+      mode: {enum: [v3, standard, pro], default: v3}
+      size: {from: size, type: int, min: 16, max: 256, multiple: 4}
+      view: {from: view, enum: [low top-down, high top-down, side, oblique], default: low top-down}
+      n_directions: {from: n_directions, enum: [4, 8], default: 8}
+      outline: {from: outline, enum: [single color black outline, single color outline, selective outline, lineless], default: single color black outline}
+      detail: {from: detail_character, enum: [low detail, medium detail, high detail], default: medium detail}
+      reference_image_url: {from: reference_url, type: str}
+      reference_image_base64: {from: reference_base64, type: str}
+      name: {from: name, type: str}
+      proportions: {from: proportions, type: any}
+  # Seeded 8-direction character in one call (image + rotation, two charges: 8 at 100-128 px).
+  create_character_pro_flash:
+    texts: {description: [subject, build, outfit, props, condition]}
+    params:
+      width:  {from: size, type: int, min: 16, max: 256, multiple: 4}
+      height: {from: size, type: int, min: 16, max: 256, multiple: 4}
+      view: {from: view, enum: [low top-down, high top-down, side], default: low top-down}
+      n_directions: {from: n_directions, enum: [8, 2], default: 8}
+      template_id: {from: body, enum: [mannequin, bear, cat, dog, horse, lion, custom], default: mannequin}
+      seed: {from: seed, type: int, min: 0, default: 0}
+      palette: {from: palette, type: list}
+      palette_name: {from: palette_name, type: str}
+      max_colors: {from: max_colors, type: int, min: 2, max: 64}
+      name: {from: name, type: str}
+rules:
+  - {tool: create_character, if_set: [reference_image_url, reference_image_base64], drop: [outline, detail], why: "ignored with a reference (spec)"}
+  - {tool: create_character, one_of_max: [reference_image_url, reference_image_base64]}
+  - {tool: create_character_pro_flash, needs: {palette_name: palette, max_colors: palette}}

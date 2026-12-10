@@ -1,0 +1,28 @@
+EXAMPLE 16x10 px, 2 panels, one legend; letters rise with L (OKLab 0-100); rows, cols from 1; after panel 1, - = unchanged, rows end at their last change
+SHOWS: STEP 2 parts the faces with a dark diagonal line (1-4); STEP 3 deletes it, so the top face 7 meets the lit face 8 directly and the end face 5 fills the corner
+legend: 1 L8 dull magenta; 2 L13 dull red; 3 L15 dull teal; 4 L21 dull brown; 5 L52 brown; 6 L59 brown; 7 L66 yellow; 8 L78 orange
+USE the pattern at your own size and palette, never these pixels.
+```
+STEP 2
+7577777777777488
+7577777777773888
+5777577777738888
+7775755777188888
+7755577771888888
+7575777728888888
+7775777188888888
+6777771888888888
+1177718888888888
+5521188888888888
+STEP 3
+-------------7
+------------7
+-----------7
+----------7
+---------7
+--------7
+-------7
+7-----7
+55---7
+--555
+```

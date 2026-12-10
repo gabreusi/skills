@@ -1,0 +1,17 @@
+EXAMPLE 28x11 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: the 1-px black outline 1 runs down the legs (rows 4-7) and stops: the feet's bottom rows (3, 9) meet the lilac shadow 8 directly
+legend: 1 L0 gray; 2 L47 violet; 3 L51 violet; 4 L57 blue; 5 L65 red; 6 L72 cyan; 7 L75 red; 8 L85 dull violet; 9 L86 cyan; a L93 dull violet
+USE the pattern at your own size and palette, never these pixels.
+```
+2227777777556666644444444344
+2222777775556666644444444334
+2222225555566666644555555233
+2222222155566666445555222233
+1223333111999966441222222444
+1233333319999994441122224444
+8133333319999994418888884444
+8888888888999944188aaaa88444
+aaaaaaaaa888888888aaaaaa8888
+aaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaa
+```

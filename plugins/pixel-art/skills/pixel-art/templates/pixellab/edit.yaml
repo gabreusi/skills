@@ -1,0 +1,72 @@
+# PixelLab prompt template: edits and inpainting of an image PixelLab or the user made.
+# Edit: say what to change, as an instruction ('make the armor gold'). Inpaint: say what should be
+# in the masked area, as a noun phrase ('a clean four-finger hand holding a sword') (O16).
+# Content defects (a face, a hand, anatomy) go here, never to hand redrawing (DESIGN.md 12).
+family: edit
+version: 1
+status: untested
+
+fields:
+  change: {required: true, max_words: 20, help: "edit: the change; inpaint: what the masked area must show"}
+  keep:   {max_words: 12, help: "what must stay, only when the tool would otherwise change it: 'same colours and pose'"}
+description_order: [change, keep]
+
+tools:
+  inpaint_image_pro_flash:            # pixels outside the mask stay exactly (O16); 5-6 generations
+    texts: {description: [change]}
+    params:
+      image_url: {from: image_url, type: str}
+      image_base64: {from: image_base64, type: str}
+      source_image_id: {from: source_image_id, type: str}
+      mask_x: {from: mask_x, type: int, min: 0}
+      mask_y: {from: mask_y, type: int, min: 0}
+      mask_width: {from: mask_width, type: int, min: 1}
+      mask_height: {from: mask_height, type: int, min: 1}
+      mask_image_url: {from: mask_url, type: str}
+      mask_image_base64: {from: mask_base64, type: str}
+      no_background: {from: no_background, type: bool}
+      seed: {from: seed, type: int, min: 0, default: 0}
+  inpaint_image:                      # 10 generations for a square canvas up to 256
+    texts: {description: [change]}
+    params:
+      image_url: {from: image_url, type: str}
+      image_base64: {from: image_base64, type: str}
+      mask_x: {from: mask_x, type: int, min: 0}
+      mask_y: {from: mask_y, type: int, min: 0}
+      mask_width: {from: mask_width, type: int, min: 1}
+      mask_height: {from: mask_height, type: int, min: 1}
+      mask_image_url: {from: mask_url, type: str}
+      mask_image_base64: {from: mask_base64, type: str}
+      no_background: {from: no_background, type: bool}
+      seed: {from: seed, type: int, min: 0}
+  edit_image_pixen:                   # 1 generation; whole image, max 256 a side, multiples of 4
+    texts: {description: [change, keep]}
+    params:
+      image_url: {from: image_url, type: str}
+      image_base64: {from: image_base64, type: str}
+      no_background: {from: no_background, type: bool}
+      seed: {from: seed, type: int, min: 0}
+  edit_image:                         # several frames, the SAME edit on each (O10); 10 generations
+    texts: {description: [change, keep]}
+    params:
+      image_urls: {from: image_urls, type: list}
+      images_base64: {from: images_base64, type: list}
+      no_background: {from: no_background, type: bool}
+      seed: {from: seed, type: int, min: 0}
+  edit_image_pro_flash:
+    texts: {description: [change, keep]}
+    params:
+      image_url: {from: image_url, type: str}
+      source_image_id: {from: source_image_id, type: str}
+      use_color_palette_correction: {from: keep_palette, type: bool, default: true}
+      no_background: {from: no_background, type: bool}
+      seed: {from: seed, type: int, min: 0, default: 0}
+rules:
+  - {tool: inpaint_image_pro_flash, one_of: [image_url, image_base64, source_image_id]}
+  - {tool: inpaint_image_pro_flash, one_of: [mask_x, mask_image_url, mask_image_base64]}
+  - {tool: inpaint_image, one_of: [image_url, image_base64]}
+  - {tool: inpaint_image, one_of: [mask_x, mask_image_url, mask_image_base64]}
+  - {tool: edit_image_pixen, one_of: [image_url, image_base64]}
+  - {tool: edit_image, one_of: [image_urls, images_base64]}
+  - {tool: edit_image_pro_flash, one_of: [image_url, source_image_id]}
+  - {tool: inpaint_image_pro_flash, required_texts: [description]}

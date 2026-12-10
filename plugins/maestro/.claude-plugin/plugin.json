@@ -1,0 +1,9 @@
+{
+  "name": "maestro",
+  "version": "0.1.0",
+  "description": "Orchestrates project work through subagents, with token sizing and result checks.",
+  "author": {
+    "name": "gabreusi"
+  },
+  "license": "MIT"
+}

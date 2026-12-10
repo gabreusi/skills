@@ -1,0 +1,16 @@
+EXAMPLE 18x10 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: the ledge's upward face carries snow: white 5 with pale-grey 4 blobs (rows 4-8, cols 5-15), stepped at its ends, on teal ice 3; the side faces stay ice
+legend: 1 L43 blue; 2 L53 blue; 3 L62 cyan (background); 4 L84 gray; 5 L100 gray
+USE the pattern at your own size and palette, never these pixels.
+```
+443333333333333333
+443333333333333333
+433333333333333333
+433333344444333333
+333334455555433333
+334455555544554332
+344555555455544322
+234455544333322222
+233333333332222122
+233322233322222122
+```

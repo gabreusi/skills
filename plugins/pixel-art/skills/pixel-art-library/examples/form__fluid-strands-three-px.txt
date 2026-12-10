@@ -1,0 +1,15 @@
+EXAMPLE 22x9 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: strands between the blobs: each a 1-px black edge 1, a green core of 3 or 4, then another black edge, sagging toward its middle (rows 1-9)
+legend: 1 L0 gray; 2 L42 violet; 3 L56 teal; 4 L82 green
+USE the pattern at your own size and palette, never these pixels.
+```
+2222222222222222222222
+1112222222222222222111
+4331112221111111111444
+4444431113333444444333
+4444444444444331111111
+1111111111111112222222
+3331111222222222222222
+4444333111111111222221
+3344443333333333111113
+```

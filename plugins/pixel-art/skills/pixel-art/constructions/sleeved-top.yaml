@@ -1,0 +1,206 @@
+# Construction sheet (format: templates/construction-sheet.yaml). Drawn on human-body-front.
+sheet: 1
+subject: sleeved-top
+title: A top with sleeves (T-shirt or shirt) on a standing figure, front view
+area: clothing
+aliases: [t-shirt, t shirt, tshirt, tee, shirt, top, sleeved top, short-sleeved shirt, long-sleeved shirt, long sleeve tee, polo, polo shirt, collared shirt, blouse, jersey top, crew neck, oversized tee]
+default: a short-sleeved crew-neck T-shirt of regular fit in medium-weight jersey, on the default man of human-body-front, standing, arms down
+base: human-body-front
+
+covers:
+  views: [front, standing, arms hanging]
+  sizes: "a figure from about {top_min_px} to {max_px} pixels tall; below a head of {seam_min_head_px} pixels the armhole seam and the folds are left out and the sleeve's end and the hem carry the garment"
+  styles: [realistic, stylised, pixel sprite]
+not_covered:
+  - side, three-quarter and back views; arms raised, bent or held out (the folds there are not these)
+  - raglan, dolman and cap sleeves; a tank top or vest (no sleeves)
+  - the button-down shirt's own details (button rows, pockets, yokes, a shirt tucked in); a jacket or coat open down the front; a hood
+  - female fitted cuts beyond the base sheet's female widths (darts, a bust line)
+  - prints, stripes and the cloth's texture
+
+values:
+  top_ease:     {value: 0.06, basis: choice, why: "no source read gives a number; sources say a regular fit has room through the chest and torso and a looser one stands further off. About one pixel on a figure of the largest size", is: "how far the shirt's side stands off the body at the chest and at the hem's row"}
+  neck_ease:    {value: 0.04, basis: choice, why: "one source puts a crew neck close to the neck's base; no source gives a distance", is: how far the neckline's side lies out from the neck's side}
+  neck_drop:    {value: 0.05, basis: choice, why: "one source says a crew neck rests close to the base of the neck; no source gives a distance", is: how far below the pit of the neck the neckline's lowest point lies}
+  seam_out:     {value: 0.02, basis: choice, why: no source read gives cloth thickness; a hair outside the shoulder so the cloth reads, is: how far the cloth over the shoulder stands off the shoulder's top}
+  shoulder_drop: {value: 0, basis: choice, why: "one source puts a regular fit's shoulder seam at the shoulder's edge where the arm begins; zero drop", is: how far down the arm the shoulder seam lies below the shoulder top}
+  armhole_drop: {value: 0.08, basis: choice, why: "no source read gives a number; the armhole is cut a little below the armpit so the arm moves", is: how far the shirt's underarm lies below the body's armpit}
+  armhole_bow:  {value: 0.04, basis: choice, why: "one source draws the armhole seam as a slight curve; no source gives its depth", is: how far the armhole seam's middle bows toward the centre line}
+  sleeve_frac:  {value: 0.5, basis: choice, why: "one source ends a standard fit's sleeve about mid-bicep; another leaves the length to the artist", is: how far from the armpit's row to the elbow's row a short sleeve's outer end lies}
+  sleeve_ease:  {value: 0.06, basis: choice, why: "no source read gives the opening's width; sources say the sleeve hangs away from the arm", is: how far the sleeve's outer side stands off the arm at its opening}
+  sleeve_slope: {value: 0.06, basis: choice, why: "one source ends the sleeve's under line a little lower than its upper line and gives no number", is: how much lower the sleeve's inner end lies than its outer end}
+  hem_frac:     {value: 0.6, basis: choice, why: "sources differ (just below the navel; around the hips); see disagreements", is: how far from the hip crest's row to the widest hips' row the hem lies}
+  hem_sag:      {value: 0.04, basis: choice, why: "one source curves the hem and warns that a straight hem looks stiff; no source gives the curve's depth", is: how far the hem's middle hangs below its ends}
+  tee_fold_len: {value: 0.25, basis: choice, why: "one source says a T-shirt's thick cloth shows few, soft folds and gives no length", is: length of one fold line}
+  tee_fold_gap: {value: 0.1, basis: choice, why: no source read gives a number, is: spacing between fold lines and the width of a fold's crease}
+  cuff_h:       {value: 0.12, basis: choice, why: "one source adds cuffs to a shirt and gives no size", is: height of a long sleeve's cuff band above the wrist}
+  cuff_ease:    {value: 0.03, basis: choice, why: no source read gives a number; a cuff closes round the wrist, is: how far a cuff stands off the wrist}
+  collar_stand: {value: 0.08, basis: choice, why: "one source adds a collar and gives no size", is: how far the collar stands up the neck's side above the neckline}
+  collar_out:   {value: 0.12, basis: choice, why: no source read gives a number, is: how far the collar's outer corner lies out from the neckline's side}
+  collar_drop:  {value: 0.24, basis: choice, why: no source read gives a number, is: how far below the pit of the neck the collar's points lie}
+  collar_w:     {value: 0.2, basis: choice, why: no source read gives a number, is: half the distance between the collar's two points}
+  placket_hw:   {value: 0.05, basis: choice, why: no source read gives a number, is: half-width of the buttoned strip below the collar}
+  placket_len:  {value: 0.5, basis: choice, why: "no source read gives a number; a polo's few buttons end above the chest line", is: how far below the pit of the neck the placket ends}
+  top_min_px:   {value: 32, basis: choice, why: the smallest figure the request names, is: smallest figure height in pixels the sheet is meant for}
+  seam_min_head_px: {value: 8, basis: choice, why: "no source read gives a pixel size; below this the armhole seam and a fold fall within a pixel or two of the outline", is: smallest head height in pixels at which seams and folds are drawn}
+  neck_side_x:  {from: neck_hw + neck_ease, basis: derived, is: half-width of the neckline at its sides}
+  neck_side_y:  {from: pit_y + (shoulder_y - pit_y) * neck_ease / (shoulder_hw - neck_hw), basis: derived, is: row of the neckline's sides on the trapezius line}
+  sleeve_y:     {from: armpit_y + sleeve_frac * (elbow_y - armpit_y), basis: derived, is: row of a short sleeve's outer end}
+  out_t:        {from: (sleeve_y - shoulder_y) / (elbow_y - shoulder_y), basis: derived, is: how far down the arm's outer edge the sleeve's end lies}
+  arm_out_x:    {from: shoulder_hw + (waist_hw + elbow_hw + elbow_hw - shoulder_hw) * out_t, basis: derived, is: the arm's outer edge at the sleeve's end}
+  arm_in_x:     {from: chest_hw + (waist_hw - chest_hw) * sleeve_frac, basis: derived, is: the arm's inner edge at the sleeve's end}
+  hem_y:        {from: pelvis_y + hem_frac * (hip_y - pelvis_y), basis: derived, is: row of the hem at the sides}
+  hem_hw:       {from: crest_hw + (hips_hw - crest_hw) * hem_frac + top_ease, basis: derived, is: half-width of the shirt at the hem}
+
+steps:
+  - do: "Draw the body from the sheet human-body-front; the shirt is drawn over it from its landmarks. Every drop down the body given below is for the eight-head canon and is multiplied by the base's {body_scale} on a shorter figure; widths stay as given."
+    no_guide: the body is the base sheet's drawing
+    sources: [s3, s6]
+  - do: "Draw the neckline: a curve from one side of the neck to the other, round the neck's base, its sides {neck_ease} out from the neck on the trapezius line and its lowest point {neck_drop} below the pit of the neck."
+    guides: [neckline]
+    landmarks: [neck_side, neck_front]
+    sources: [s3, s5]
+  - do: "Draw the shoulder seam along the trapezius line from the neckline's side over the shoulder top, {seam_out} above it, to the seam point at the shoulder's edge where the arm begins."
+    guides: [shoulder_line, sleeve_cap]
+    landmarks: [tee_shoulder, tee_seam]
+    sources: [s3, s5]
+  - do: "Draw the side seams straight from the shirt's underarm, {armhole_drop} below the armpit, to the hem's ends between the hip crest and the widest hips, {top_ease} out from the body; they bridge the waist and do not follow it."
+    guides: [side_seam]
+    landmarks: [tee_underarm, tee_hem_side]
+    sources: [s3, s5]
+  - do: "Join the side seams with the hem, a curve that hangs {hem_sag} lower in the middle than at its ends."
+    guides: [hem]
+    landmarks: [tee_hem_mid]
+    sources: [s3]
+  - do: "Draw each short sleeve: its upper line from the seam point down the arm's outer side to its end, halfway from the armpit's row to the elbow's row and {sleeve_ease} off the arm; its under line from the shirt's underarm down the arm's inner side, ending {sleeve_slope} lower; join the two ends with the opening's curve round the arm."
+    guides: [sleeve_out, sleeve_in, sleeve_opening]
+    landmarks: [sleeve_end_out, sleeve_end_in]
+    sources: [s3, s5]
+  - do: "Draw the armhole seam, a slight curve from the seam point down to the shirt's underarm, its middle bowed {armhole_bow} toward the centre line."
+    guides: [armhole]
+    landmarks: [armhole_mid]
+    sources: [s3]
+  - do: "Put in the few folds a T-shirt shows standing with arms down: a drop fold from each underarm across the sleeve toward its outer end, a soft fold rising from each end of the hem where the cloth leaves the hip, and the darkest tone where the sleeve presses on the torso."
+    guides: [underarm_fold, hem_fold, underarm_shadow]
+    sources: [s2, s5]
+  - do: "A loose fit adds pipe folds hanging from the chest's high points to the hem and a drape sagging from each underarm to the chest."
+    guides: [chest_pipe, underarm_drape]
+    sources: [s1, s4]
+  - do: "A long sleeve runs from the seam point and the underarm past the elbow, {sleeve_ease} off it, to a cuff band {cuff_h} tall ending at the wrist; a half-lock crease bunches on the inside of the elbow and the cloth stacks just above the cuff."
+    guides: [long_out, long_in, cuff, long_elbow_lock, cuff_stack]
+    landmarks: [long_elbow_out, long_elbow_in]
+    sources: [s1, s7]
+  - do: "A collar stands {collar_stand} up the neck's sides, folds down over the neckline to two points {collar_drop} below the pit of the neck, and meets at the top of a buttoned placket that ends {placket_len} below the pit."
+    guides: [collar_flap, placket]
+    landmarks: [collar_top, collar_corner, collar_point, placket_top]
+    sources: [s6]
+  - do: "Erase the guides; the seams that show are the neckline, the shoulder line, the sleeve's opening and the hem."
+    no_guide: nothing new is drawn
+
+landmarks:
+  neck_side:      {x: neck_side_x, y: neck_side_y, mirror: true, is: the neckline's side on the trapezius line; the shoulder seam starts here}
+  neck_front:     {x: 0, y: pit_y + neck_drop * body_scale, is: the neckline's lowest point}
+  tee_shoulder:   {x: shoulder_hw + seam_out, y: shoulder_y - seam_out, mirror: true, is: the cloth over the shoulder top; the shirt's widest point at the top}
+  tee_seam:       {x: shoulder_hw + seam_out, y: shoulder_y + shoulder_drop * body_scale, mirror: true, is: "the seam point where the shoulder seam ends and the sleeve begins; a regular fit puts it at the shoulder's edge, a loose fit lower down the arm"}
+  tee_underarm:   {x: chest_hw + top_ease, y: armpit_y + armhole_drop * body_scale, mirror: true, is: "the shirt's underarm, where the armhole seam, the sleeve's under line and the side seam meet"}
+  armhole_mid:    {x: (tee_seam.x + tee_underarm.x) / 2 - armhole_bow, y: (tee_seam.y + tee_underarm.y) / 2, mirror: true, is: the middle of the armhole seam}
+  tee_hem_side:   {x: hem_hw, y: hem_y, mirror: true, is: the end of the hem at the side seam}
+  tee_hem_mid:    {x: 0, y: hem_y + hem_sag * body_scale, is: the hem's lowest point on the centre line}
+  sleeve_end_out: {x: arm_out_x + sleeve_ease, y: sleeve_y, mirror: true, is: the outer end of a short sleeve's opening}
+  sleeve_end_in:  {x: arm_in_x, y: sleeve_y + sleeve_slope * body_scale, mirror: true, is: "the inner end of a short sleeve's opening, against the torso"}
+  long_elbow_out: {x: elbow.x + elbow_hw + sleeve_ease, y: elbow_y, mirror: true, only: [long-sleeve], is: a long sleeve's outer side at the elbow}
+  long_elbow_in:  {x: elbow.x - elbow_hw, y: elbow_y, mirror: true, only: [long-sleeve], is: "a long sleeve's inner side at the elbow; the half-lock crease bunches here"}
+  collar_top:     {x: neck_side_x, y: neck_side_y - collar_stand * body_scale, mirror: true, only: [collar], is: where the collar stands highest at the neck's side}
+  collar_corner:  {x: neck_side_x + collar_out, y: neck_side_y, mirror: true, only: [collar], is: the collar's outer corner on the shoulder line}
+  collar_point:   {x: collar_w, y: pit_y + collar_drop * body_scale, mirror: true, only: [collar], is: the collar's point on the chest}
+  placket_top:    {x: 0, y: pit_y + neck_drop * body_scale, only: [collar], is: where the collar's two sides meet above the placket}
+
+guides:
+  - {id: neckline, curve: [neck_side_l, neck_front, neck_side_r], only: [default, loose, long-sleeve]}
+  - {id: shoulder_line, line: [neck_side, tee_shoulder], mirror: true}
+  - {id: sleeve_cap, line: [tee_shoulder, tee_seam], mirror: true}
+  - {id: side_seam, line: [tee_underarm, tee_hem_side], mirror: true}
+  - {id: hem, curve: [tee_hem_side_l, tee_hem_mid, tee_hem_side_r]}
+  - {id: sleeve_out, line: [tee_seam, sleeve_end_out], mirror: true, only: [default, loose, collar]}
+  - {id: sleeve_in, line: [tee_underarm, sleeve_end_in], mirror: true, only: [default, loose, collar]}
+  - {id: sleeve_opening, curve: [sleeve_end_out, [(sleeve_end_out.x + sleeve_end_in.x) / 2, (sleeve_end_out.y + sleeve_end_in.y) / 2 + hem_sag * body_scale], sleeve_end_in], mirror: true, only: [default, loose, collar]}
+  - {id: armhole, curve: [tee_seam, armhole_mid, tee_underarm], mirror: true}
+  - {id: underarm_fold, line: [tee_underarm, [arm_out_x - tee_fold_gap, tee_underarm.y + tee_fold_len * body_scale]], mirror: true}
+  - {id: hem_fold, line: [[hem_hw - tee_fold_gap, hem_y], [hem_hw - tee_fold_gap - tee_fold_gap, hem_y - tee_fold_len * body_scale]], mirror: true}
+  - {id: underarm_shadow, poly: [tee_underarm, [chest_hw, armpit_y + armhole_drop * body_scale + tee_fold_len * body_scale], [chest_hw + top_ease, armpit_y + armhole_drop * body_scale + tee_fold_len * body_scale]], closed: true, fill: dark, mirror: true}
+  - {id: chest_pipe, line: [nipple, [nipple.x, hem_y]], mirror: true, only: [loose]}
+  - {id: underarm_drape, curve: [tee_underarm, [(tee_underarm.x + nipple.x) / 2, nipple_y + tee_fold_gap], nipple], mirror: true, only: [loose]}
+  - {id: long_out, curve: [tee_seam, long_elbow_out, [wrist.x + wrist_hw + cuff_ease, wrist_y - cuff_h * body_scale]], mirror: true, only: [long-sleeve]}
+  - {id: long_in, curve: [tee_underarm, long_elbow_in, [wrist.x - wrist_hw - cuff_ease, wrist_y - cuff_h * body_scale]], mirror: true, only: [long-sleeve]}
+  - {id: cuff, box: [[wrist.x - wrist_hw - cuff_ease, wrist_y - cuff_h * body_scale], [wrist.x + wrist_hw + cuff_ease, wrist_y]], mirror: true, only: [long-sleeve]}
+  - {id: long_elbow_lock, poly: [[long_elbow_in.x, elbow_y - tee_fold_gap], [long_elbow_in.x + tee_fold_gap, elbow_y], [long_elbow_in.x, elbow_y + tee_fold_gap]], closed: true, fill: dark, mirror: true, only: [long-sleeve]}
+  - {id: cuff_stack, line: [[wrist.x - wrist_hw - cuff_ease, wrist_y - cuff_h * body_scale - tee_fold_gap], [wrist.x + wrist_hw + cuff_ease, wrist_y - cuff_h * body_scale - tee_fold_gap / 2]], mirror: true, only: [long-sleeve]}
+  - {id: collar_flap, poly: [collar_top, collar_corner, collar_point, placket_top], closed: true, fill: lit, mirror: true, only: [collar]}
+  - {id: placket, box: [[0 - placket_hw, pit_y + neck_drop * body_scale], [placket_hw, pit_y + placket_len * body_scale]], only: [collar]}
+
+shape_facts:
+  - fact: "The side seams run straight from the underarm to the hem, so the shirt is narrowest at the chest and a little wider at the hem, and stands off the waist; only a fitted cut follows the waist."
+    against: "a fitted blouse, or the body's outline recoloured as a shirt"
+    sources: [s3, s5]
+  - fact: "The shoulder seam ends at the shoulder's edge where the arm begins, and the neckline lies round the neck's base just under the pit of the neck."
+    against: "a dropped-shoulder oversized tee (seam down the arm) or a tank top (no sleeve, the seam inside the shoulder)"
+    sources: [s3, s5]
+  - fact: "The sleeve is a tube wider than the arm: it stands off the arm's outer side, ends about halfway down the upper arm, and its under end lies lower than its upper end."
+    against: "a band of colour painted round the arm, or a cap sleeve that barely covers the shoulder"
+    sources: [s3, s5]
+  - fact: "The hem crosses the hips below the waist and above the crotch, and curves down in the middle."
+    against: "a crop top (hem above the navel) or a tunic or dress (hem below the crotch)"
+    sources: [s3, s5]
+  - fact: "With the arms hanging, the sleeve and the arm cover the shirt's side from the armpit to the hip; the side seam shows only where the arms are held out."
+    against: a shirt whose side outline is drawn over the arm
+
+variants:
+  - name: long-sleeve
+    changes: "Long sleeves: each sleeve runs past the elbow to a cuff at the wrist, a little narrower than a short sleeve's opening; a half-lock crease at the inside of the elbow and stacked cloth above the cuff."
+    set:
+      sleeve_ease: {value: 0.04, basis: choice, why: "no source read gives a long sleeve's width; narrower than a short sleeve's opening so it reads as following the arm"}
+  - name: loose
+    changes: "A loose or oversized fit: the shirt wide throughout, the shoulder seam dropped down the arm, the armhole deeper, the sleeves wider and longer, reaching toward the elbow, the body a little longer; pipe folds from the chest and drapes from the underarms."
+    set:
+      top_ease:      {value: 0.2, basis: choice, why: "one source says an oversized fit is wide throughout; no number"}
+      shoulder_drop: {value: 0.2, basis: choice, why: "two sources drop the seam down the arm in a loose cut and give no distance"}
+      seam_out:      {value: 0.05, basis: choice, why: loose cloth stands further off the shoulder}
+      armhole_drop:  {value: 0.25, basis: choice, why: no source read gives a number; a dropped seam needs a deeper armhole}
+      sleeve_frac:   {value: 0.8, basis: choice, why: "one source says oversized sleeves reach toward the elbow"}
+      sleeve_ease:   {value: 0.14, basis: choice, why: "one source says oversized sleeves are wider; no number"}
+      hem_frac:      {value: 0.85, basis: choice, why: "one source says an oversized fit is sometimes longer; no number"}
+      tee_fold_len:  {value: 0.35, basis: choice, why: "sources say a loose cut gives more, longer droopy folds; no number"}
+  - name: collar
+    changes: "A collared shirt or polo: a collar standing up the neck's sides and folding down to two points on the chest, over a short buttoned placket, instead of the crew neckline."
+    set:
+      neck_drop: {value: 0.03, basis: choice, why: the collar closes higher on the neck than a crew neck; no source gives a number}
+
+light:
+  - "One light from an upper side: the cloth over the shoulders and across the chest on the light's side is lightest; the underarm, the inside of the sleeve where it presses on the torso, the underside of the collar and the shadow side of each fold are darker, the deepest tone where cloth presses on cloth."
+  - "Jersey is matte: its folds are few and soft-edged and take two or three tones; a thin woven shirt's folds are sharper and more numerous."
+
+mistakes:
+  - "A straight hem ruled across the bottom: the shirt looks stiff and flat; the hem curves."
+  - "Sleeves drawn rigid and tight to the arm, with no stand-off at the opening."
+  - "On a regular fit, a shoulder seam pulled in toward the neck (too small) or falling down the arm (too big), or a neckline that gapes."
+  - "Horizontal pull lines across the chest on a shirt that is not meant to be tight: they read as a shirt too small."
+  - "Folds all over the shirt: a T-shirt's thick cloth shows few, and too many make the body look small."
+
+disagreements:
+  - about: the hem's row
+    readings:
+      - {reading: "the side lines run from the underarms to a little below the navel (a woman's basic shirt on a fashion figure)", sources: [s3]}
+      - {reading: "a standard-fit T-shirt's hem ends around the hips", sources: [s5]}
+    took: "a little over halfway from the hip crest to the widest hips; the loose variant longer"
+    why: "the default is a man's T-shirt, which the second reading describes; the first is a shorter woman's shirt, and both put the hem below the navel and above the crotch"
+
+rules: [form/cloth-fold-strokes, palette/matte-cloth-three-tones]
+
+sources:
+  s1: a community tutorial on fold kinds and fabric materials
+  s2: a second community tutorial on folds by material and stress point
+  s3: a fashion-drawing guide page on drawing a shirt on a figure
+  s4: a painting-software lesson on folds by fabric, cut and movement
+  s5: a garment printer's guide to how T-shirt fits sit on the body
+  s6: a short painting tutorial on drawing anime clothes
+  s7: an artist's blog review of the seven classical fold types

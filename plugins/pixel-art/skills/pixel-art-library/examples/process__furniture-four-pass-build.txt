@@ -1,0 +1,36 @@
+EXAMPLE 12x14 px, 2 panels, one legend; letters rise with L (OKLab 0-100); rows, cols from 1; after panel 1, - = unchanged, rows end at their last change
+SHOWS: the shelf body is one flat tone 2 at first; the finish adds dark recesses 1 and small objects of other ramps (3, 5, 7, 6) inside them, rows 3-11
+legend: 1 L26 dull crimson; 2 L31 dull crimson (background); 3 L43 red; 4 L52 dull blue; 5 L56 red; 6 L69 dull blue; 7 L71 orange
+USE the pattern at your own size and palette, never these pixels.
+```
+FRAME 8 (flat body)
+222222222222
+222222222222
+222222222222
+222222222222
+222222222222
+222222222222
+222222222222
+222222222222
+222222222222
+222222222222
+222222222222
+222222222222
+222222222222
+222222222222
+FRAME 24 (finished)
+411111111111
+4
+4-3333111111
+4-3333111111
+4-3333111116
+4-333-111116
+4-33--557116
+4-33-5577116
+4-33-5577116
+4-33-5577116
+4-33-5577116
+4
+4
+4-3333111111
+```

@@ -1,0 +1,22 @@
+EXAMPLE 13x16 px; letters rise with L (OKLab 0-100); rows, cols from 1
+SHOWS: 1-px cyan windows 5: in the right tower at col 11 on every second row; in the left tower alternating cols 3 and 5 row by row; never on the dark edge 2 or the lit edge 4
+legend: 1 L25 gray (background); 2 L42 gray; 3 L60 gray; 4 L68 gray; 5 L82 cyan
+USE the pattern at your own size and palette, never these pixels.
+```
+1111134111111
+1113334111111
+1223534111111
+1253334111111
+1223534124111
+1253334123341
+1223534123541
+1253334123341
+1223534123541
+1253334123341
+1223534123541
+1253334123341
+1223534123541
+1253334123341
+1223534123541
+1253334123341
+```
