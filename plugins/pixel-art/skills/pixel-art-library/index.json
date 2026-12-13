@@ -4510,6 +4510,38 @@
    ],
    "type": "rule"
   },
+  "form/joined-where-they-touch": {
+   "always": true,
+   "light": null,
+   "method": null,
+   "path": "entries/form/joined-where-they-touch.md",
+   "scope": {
+    "colors": [
+     2,
+     256
+    ],
+    "kind": "any",
+    "material": "any",
+    "not_for": [
+     "things that float by design"
+    ],
+    "size": [
+     8,
+     512
+    ],
+    "view": "any"
+   },
+   "sources": [
+    "briefs/2026-12-13-sea-hero-owner-review"
+   ],
+   "title": "Where two things touch, draw the join: which is in front, the grip, the contact shadow",
+   "tokens": 326,
+   "topic": [
+    "form",
+    "readability"
+   ],
+   "type": "rule"
+  },
   "form/mist-puffs-interior-arcs": {
    "light": [
     "diffuse"
@@ -4645,6 +4677,39 @@
    ],
    "type": "anti-pattern"
   },
+  "form/no-stamped-repeats": {
+   "always": true,
+   "light": null,
+   "method": null,
+   "path": "entries/form/no-stamped-repeats.md",
+   "scope": {
+    "colors": [
+     2,
+     256
+    ],
+    "kind": "any",
+    "material": "any",
+    "not_for": [
+     "repeats equal by design (rivets, tiles, rungs)"
+    ],
+    "size": [
+     8,
+     512
+    ],
+    "view": "any"
+   },
+   "sources": [
+    "briefs/2026-12-13-sea-hero-owner-review",
+    "briefs/2026-12-10-meadow-new-process"
+   ],
+   "title": "Never build a mass from one primitive repeated at one size, spacing and shading",
+   "tokens": 353,
+   "topic": [
+    "form",
+    "cluster"
+   ],
+   "type": "anti-pattern"
+  },
   "form/odd-even-width-center-feature": {
    "light": null,
    "method": [
@@ -4718,6 +4783,38 @@
     "depth"
    ],
    "type": "rule"
+  },
+  "form/readable-is-not-regular": {
+   "always": true,
+   "light": null,
+   "method": null,
+   "path": "entries/form/readable-is-not-regular.md",
+   "scope": {
+    "colors": [
+     2,
+     256
+    ],
+    "kind": "any",
+    "material": "any",
+    "not_for": [
+     "a subject asked to be broken, bent or worn"
+    ],
+    "size": [
+     8,
+     512
+    ],
+    "view": "any"
+   },
+   "sources": [
+    "briefs/2026-12-13-sea-hero-owner-review"
+   ],
+   "title": "A shape that reads is unfinished while parts equal in the real thing are unequal or bent",
+   "tokens": 358,
+   "topic": [
+    "form",
+    "proportion"
+   ],
+   "type": "anti-pattern"
   },
   "form/roots-as-jittered-polylines": {
    "light": null,
@@ -9025,6 +9122,38 @@
    ],
    "type": "rule"
   },
+  "light/one-light-every-part": {
+   "always": true,
+   "light": null,
+   "method": null,
+   "path": "entries/light/one-light-every-part.md",
+   "scope": {
+    "colors": [
+     2,
+     256
+    ],
+    "kind": "any",
+    "material": "any",
+    "not_for": [
+     "a second source that is in the piece (a lamp, a fire)"
+    ],
+    "size": [
+     8,
+     512
+    ],
+    "view": "any"
+   },
+   "sources": [
+    "briefs/2026-12-13-sea-hero-owner-review"
+   ],
+   "title": "Every part of a piece is lit by one source: the same side, hardness and colour",
+   "tokens": 306,
+   "topic": [
+    "light",
+    "shading"
+   ],
+   "type": "anti-pattern"
+  },
   "light/point-light-spill": {
    "light": [
     "emissive",
@@ -11137,6 +11266,39 @@
    ],
    "type": "rule"
   },
+  "palette/every-colour-through-the-medium": {
+   "always": true,
+   "light": null,
+   "method": null,
+   "path": "entries/palette/every-colour-through-the-medium.md",
+   "scope": {
+    "colors": [
+     2,
+     256
+    ],
+    "kind": "any",
+    "material": "any",
+    "not_for": [
+     "emissive things; UI and text"
+    ],
+    "size": [
+     8,
+     512
+    ],
+    "view": "any"
+   },
+   "sources": [
+    "briefs/2026-12-13-sea-hero-owner-review"
+   ],
+   "title": "Every thing in a place takes the cast of its medium as much as its neighbours do",
+   "tokens": 360,
+   "topic": [
+    "palette",
+    "depth",
+    "light"
+   ],
+   "type": "rule"
+  },
   "palette/feature-accent-hues": {
    "light": null,
    "method": [
@@ -12411,6 +12573,71 @@
    ],
    "title": "Draw oblique blocks as flat front elevations with depth on 1:1 diagonals only",
    "tokens": 218,
+   "topic": [
+    "perspective",
+    "form"
+   ],
+   "type": "rule"
+  },
+  "perspective/one-eye-for-the-piece": {
+   "always": true,
+   "light": null,
+   "method": null,
+   "path": "entries/perspective/one-eye-for-the-piece.md",
+   "scope": {
+    "colors": [
+     2,
+     256
+    ],
+    "kind": "any",
+    "material": "any",
+    "not_for": [
+     "UI and effects on the screen plane"
+    ],
+    "size": [
+     8,
+     512
+    ],
+    "view": "any"
+   },
+   "sources": [
+    "briefs/2026-12-13-sea-hero-owner-review",
+    "briefs/2026-12-10-meadow-new-process"
+   ],
+   "title": "Draw every thing from one eye; a thing lying on a surface is squashed as the surface is",
+   "tokens": 354,
+   "topic": [
+    "perspective",
+    "composition"
+   ],
+   "type": "rule"
+  },
+  "perspective/opening-as-narrow-as-its-axis": {
+   "always": true,
+   "light": null,
+   "method": null,
+   "path": "entries/perspective/opening-as-narrow-as-its-axis.md",
+   "scope": {
+    "colors": [
+     2,
+     256
+    ],
+    "kind": "any",
+    "material": "any",
+    "not_for": [
+     "front-on styles that show no depth"
+    ],
+    "size": [
+     8,
+     512
+    ],
+    "view": "any"
+   },
+   "sources": [
+    "briefs/2026-12-13-sea-hero-owner-review"
+   ],
+   "title": "The end of a tube, cup or ring is an ellipse as narrow as its axis direction makes it",
+   "tokens": 343,
    "topic": [
     "perspective",
     "form"
@@ -13861,6 +14088,38 @@
     "light"
    ],
    "type": "rule"
+  },
+  "readability/named-things-are-findable": {
+   "always": true,
+   "light": null,
+   "method": null,
+   "path": "entries/readability/named-things-are-findable.md",
+   "scope": {
+    "colors": [
+     2,
+     256
+    ],
+    "kind": "any",
+    "material": "any",
+    "not_for": [
+     "things asked to be hidden or hinted"
+    ],
+    "size": [
+     8,
+     512
+    ],
+    "view": "any"
+   },
+   "sources": [
+    "briefs/2026-12-13-sea-hero-owner-review"
+   ],
+   "title": "Every thing the request names can be found and named cold in the finished piece",
+   "tokens": 320,
+   "topic": [
+    "readability",
+    "composition"
+   ],
+   "type": "anti-pattern"
   },
   "readability/near-far-limb-tones": {
    "light": null,

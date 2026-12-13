@@ -154,6 +154,55 @@ def test_budget_trims_the_plan(mini, capsys):
     assert small["text_tokens"] <= 600
 
 
+def _always(text: str) -> str:
+    return text.replace("type: rule\n", "type: rule\nalways: true\ncheck: look at every mass of repeated parts\n")
+
+
+def test_always_rules_head_every_plan_and_the_budget_never_cuts_them(mini, capsys):
+    """A universal craft rule loads whatever the facets (a rule scoped to clouds did not stop a coral of
+    copied spheres); only an explicit request of the user sets one aside, and the plan says so."""
+    root, an, add = mini
+    add("form/no-stamps", "Never repeat one primitive at one size to build a mass of parts.", colors=(2, 256), size=(8, 512),
+        topic=("form",))
+    p = root / "entries/form/no-stamps.md"
+    p.write_text(_always(p.read_text()))
+    for i in range(12):
+        add(f"shading/rule-{i}", f"Rule number {i} says to place band {i} at a distinct offset value of {i}.",
+            kind=["item"])
+    L = lib.Library(root)
+    for q in ({"kind": ["item"], "colors": 16, "size": (16, 16)},
+              {"kind": ["scene"], "view": ["side"], "material": ["water"], "colors": 2000, "size": (4000, 4000)}):
+        plan = lib.build_plan(L, q, 300, 6)                      # a budget too small for anything else
+        assert plan["always"] == ["form/no-stamps"]
+        assert plan["entries"][0][0] == "form/no-stamps" and "form/no-stamps" not in plan["dropped"]
+        assert all("form/no-stamps" not in take for _, take in plan["decisions"])   # decisions stay facet-specific
+    # a query for a part of a figure loads only that part's rules
+    assert not lib.assess(L, L.entries["form/no-stamps"], {"element": ["eye"], "size": (12, 8)})["ok"]
+    code, out = run(capsys, "--lib", str(root), "query", "--kind", "item", "--size", "16x16", "--colors", "16")
+    assert code == 0
+    head = out.split("ENTRIES")[0]
+    assert "ALWAYS" in head and "explicit request of the user" in head and "form/no-stamps" in head
+    assert "form/no-stamps" in out.split("NEXT")[1]
+    code, out = run(capsys, "--lib", str(root), "show", "form/no-stamps")
+    assert "[always]" in out and "SCOPE every piece" in out and "UNLESS the user explicitly asks for the opposite" in out
+    code, _ = run(capsys, "--lib", str(root), "build", "--plugin")
+    assert json.loads((root / "index.json").read_text())["entries"]["form/no-stamps"]["always"] is True
+    assert "## always" in (root / "INDEX.md").read_text()
+
+
+def test_check_refuses_an_always_rule_that_is_scoped_or_has_no_check(mini):
+    root, an, add = mini
+    add("form/scoped", "Vary the size of every cloud lobe by three to one at least.", material=["cloud"], topic=("form",))
+    p = root / "entries/form/scoped.md"
+    p.write_text(_always(p.read_text()))
+    add("form/no-check", "Light the whole mass as one form before any of its parts.", topic=("form",))
+    p = root / "entries/form/no-check.md"
+    p.write_text(p.read_text().replace("type: rule\n", "type: rule\nalways: true\n"))
+    errs, _ = lib.check_library(lib.Library(root))
+    assert any("form/scoped" in e and "holds for every piece" in e for e in errs)
+    assert any("form/no-check" in e and "needs a check" in e for e in errs)
+
+
 def test_stale_lists_exactly_entries_from_touched_sheet(mini, capsys):
     root, an, add = mini
     sa, sb = an / "references/a-png/sheet.md", an / "references/b-png/sheet.md"
@@ -303,6 +352,19 @@ REQUESTS = {
 def test_real_library_passes_check():
     errs, _ = lib.check_library(lib.Library())
     assert errs == []
+
+
+def test_real_library_always_rules_are_few_and_in_every_plan():
+    L = lib.Library(use_overlays=False)
+    always = sorted(i for i, e in L.entries.items() if e.get("always"))
+    assert 1 <= len(always) <= lib.ALWAYS_MAX
+    for name, argv in REQUESTS.items():
+        code = lib.main(["--no-overlays", "query", *argv, "--json"])
+        assert code == 0
+    for q in ({"kind": ["icon"], "colors": 4, "size": (16, 16)}, {"kind": ["scene"], "material": ["water"], "colors": 60, "size": (320, 180)}):
+        plan = lib.build_plan(L, q, 12000, 6)
+        assert plan["always"] == always and plan["text_tokens"] <= 12000
+        assert sum(t for i, t in plan["entries"] if i in always) <= 3200, "the always set stays a small share of a plan"
 
 
 def test_real_library_ships_no_pointer():

@@ -34,8 +34,8 @@ A cold read of the black silhouette caught the knight's horse ("four long legs .
 
 ## 2. Refine: at most 3 local findings, or nothing
 Task "refine" with the 1x and zoom of the best round (neutral name), 32x tiles of the flagged areas
-(`view.py --tiles 16`), the `check.py` and `selfcheck.py` lines, the display scale, and at most 8
-library rule ids with their one-line rules. The answer:
+(`view.py --tiles 16`), the `check.py` and `selfcheck.py` lines, the display scale, the load plan's
+ALWAYS rule ids and at most 8 other library rule ids, each with its one-line rule. The answer:
 - `NOTHING TO FIX: <reason>` when nothing would visibly improve. This is a valid and often right answer.
 - Or at most 3 findings: `F<n>` / `box: x,y,w,h` (at most 16x16) / `rule: <id or none>` / `evidence:
   <detector line, or the crop and what it shows>` / `seen at display scale: yes|no, <clause>` /

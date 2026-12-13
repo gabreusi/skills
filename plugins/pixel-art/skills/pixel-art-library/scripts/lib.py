@@ -118,6 +118,12 @@ PROVENANCE_KINDS = ("study", "critique", "manual", "import")
 SCOPES = ("user", "project")
 LOCAL_BOOST = 2.0                             # rank bonus of a local rule that fits the query
 LOCAL_FIRST = 4                               # local rules loaded before the plugin's, at most
+# An entry with `always: true` is a universal craft rule: it heads every load plan whatever the facets
+# (a rule recorded for clouds did not stop a coral of copied spheres), and the budget never drops it.
+# Only an explicit request of the user for the opposite sets one aside. The set stays small.
+ALWAYS_MAX, ALWAYS_TOKENS = 12, 360           # most always rules in the plugin; rendered cap of one
+ALWAYS_UNLESS = ("UNLESS the user explicitly asks for the opposite: do what they ask "
+                 "and name this rule in your report")
 
 
 def _scopes_module():
@@ -373,6 +379,8 @@ def render_entry(lib: Library, e: dict, natives: bool = True, shipped: bool = Fa
     shipped = shipped and not local
     s = e.get("scope", {})
     typ = "" if e.get("type", "rule") == "rule" else f" [{e['type']}]"
+    if e.get("always"):
+        typ += " [always]"
     scope = [f"{fmt_range(s.get('colors'))} colors", f"{fmt_range(s.get('size'))} px",
              f"view {fmt_list(s.get('view'))}", f"material {fmt_list(s.get('material'))}",
              f"kind {fmt_list(s.get('kind'))}"]
@@ -381,10 +389,13 @@ def render_entry(lib: Library, e: dict, natives: bool = True, shipped: bool = Fa
             scope.append(f"{f} {fmt_list(s.get(f))}")
     if s.get("element") not in (None, "any", []):
         scope[1] = f"{fmt_range(s.get('size'))} px ({fmt_list(s.get('element'))} size)"
-    lines = [f"## {e['id']}{typ}", "SCOPE " + "; ".join(scope)]
+    lines = [f"## {e['id']}{typ}", "SCOPE " + ("every piece: any kind, view, material, size and palette"
+                                             if e.get("always") else "; ".join(scope))]
     nf = s.get("not_for") or []
     if nf:
         lines.append("NOT FOR " + "; ".join(nf))
+    if e.get("always"):
+        lines.append(ALWAYS_UNLESS)
     lines.append("DO " + e.get("_body", "").replace("\n", " "))
     if e.get("type") == "recipe" and e.get("steps"):
         lines.append("STEPS " + " > ".join(e["steps"]))
@@ -476,6 +487,8 @@ def assess(lib: Library, e: dict, q: dict) -> dict:
     if qpart and not part:
         return {"ok": False, "why": f"not a {','.join(qpart)} rule (an element query loads only its part's rules)"}
     part_in_figure = bool(part and not qpart)
+    if e.get("always"):                  # every piece, whatever its facets (a part query loads only its part's rules)
+        return {"ok": True, "score": 0.0, "notes": ["always"], "specific": [], "part": None}
     if part and qpart:
         score += 3
         specific.append(f"element={','.join(sorted(set(part) & set(qpart)))}")
@@ -630,8 +643,11 @@ def build_plan(lib: Library, q: dict, budget: int, max_images: int) -> dict:
         if ok[i].get("part"):
             parts.setdefault(ok[i]["part"], []).append(i)
     order = sorted((i for i in ok if not ok[i].get("part")), key=lambda i: (-ok[i]["score"], i))
-    # the user's own rules that fit come first (at most LOCAL_FIRST), so the budget does not cut them
-    chosen: list[str] = [i for i in order if lib.entries[i].get("_scope") in SCOPES][:LOCAL_FIRST]
+    # always rules head the plan and are never cut; they answer no decision (those are facet-specific)
+    always = sorted(i for i in order if lib.entries[i].get("always"))
+    order = [i for i in order if i not in always]
+    # the user's own rules that fit come next (at most LOCAL_FIRST), so the budget does not cut them
+    chosen: list[str] = always + [i for i in order if lib.entries[i].get("_scope") in SCOPES][:LOCAL_FIRST]
     decisions = []
     animated = bool([m for m in (q.get("motion") or []) if m != "still"])
     for d in decisions_spec:
@@ -667,7 +683,7 @@ def build_plan(lib: Library, q: dict, budget: int, max_images: int) -> dict:
     plan_entries, dropped = [], []
     for i in chosen:
         t = tokens(render_entry(lib, lib.entries[i]))
-        if used + t > budget:
+        if used + t > budget and i not in always:
             dropped.append(i)
             continue
         used += t
@@ -690,7 +706,7 @@ def build_plan(lib: Library, q: dict, budget: int, max_images: int) -> dict:
             continue
         images.append((rel, w, h, image_tokens(w, h), i))
         img_tok += image_tokens(w, h)
-    return {"ok": ok, "excluded": excluded, "decisions": decisions, "entries": plan_entries,
+    return {"ok": ok, "excluded": excluded, "decisions": decisions, "entries": plan_entries, "always": always,
             "dropped": dropped, "parts": parts, "methods": methods, "images": images, "text_tokens": used,
             "image_tokens": img_tok, "gaps": coverage(lib, q, ok)}
 
@@ -709,8 +725,14 @@ def print_plan(lib: Library, q: dict, plan: dict, budget: int, max_images: int) 
     print("DECISIONS")
     for name, take in plan["decisions"]:
         print(f"  {name}: {', '.join(take) if take else 'GAP (decide from general craft; no entry)'}")
+    if plan.get("always"):
+        print("\nALWAYS  (every piece, whatever its facets. Only an explicit request of the user for the opposite "
+              "sets one aside: then do what they ask and name the rule in your report)")
+        for i, t in plan["entries"]:
+            if i in plan["always"]:
+                print(f"   - {i}  [{t} tok]  {lib.entries[i].get('title', '')}")
     print("\nENTRIES  (score, tokens, scope notes)")
-    for n, (i, t) in enumerate(plan["entries"], 1):
+    for n, (i, t) in enumerate([x for x in plan["entries"] if x[0] not in plan.get("always", [])], 1):
         a = plan["ok"][i]
         extra = "; ".join(a["specific"] + a["notes"])
         mark = "  +ascii example" if example_file(lib, i) else ""
@@ -857,6 +879,17 @@ def check_library(lib: Library) -> tuple[list[str], list[str]]:
                             "a copied target would be unreachable without it)")
         if e.get("type") == "anti-pattern" and not e.get("check"):
             errs.append(f"{where}: an anti-pattern needs a check idea")
+        if e.get("always"):
+            if e["always"] is not True:
+                errs.append(f"{where}: always must be true or absent")
+            if any(entry_gate(e, f) for f in GATES + ("element",)):
+                errs.append(f"{where}: an always rule holds for every piece: kind, view and material are 'any' "
+                            "and it names no motion, style or element")
+            if not e.get("check"):
+                errs.append(f"{where}: an always rule needs a check (how to see the mistake on any subject)")
+            t_always = tokens(render_entry(lib, e, natives=False, shipped=True))
+            if t_always > ALWAYS_TOKENS:
+                errs.append(f"{where}: {t_always} tokens rendered (an always rule loads in every plan: cap {ALWAYS_TOKENS})")
         if e.get("type") != "recipe" and not e.get("failure_modes"):
             errs.append(f"{where}: failure_modes is empty")
         if e.get("type") == "recipe":
@@ -926,6 +959,10 @@ def check_library(lib: Library) -> tuple[list[str], list[str]]:
             errs.append(f"{where}: {t} tokens rendered (cap {max_at}); split the rule")
         elif t > warn_at:
             warns.append(f"{where}: {t} tokens rendered (target {warn_at})")
+    n_always = [i for i, e in lib.entries.items() if e.get("always") and e.get("_scope") not in SCOPES]
+    if len(n_always) > ALWAYS_MAX:
+        errs.append(f"{len(n_always)} always rules in the plugin (cap {ALWAYS_MAX}: they load in every plan); "
+                    "merge two or scope one")
     # one source of truth: no rule sentence in two places
     seen: dict[str, str] = {}
     for eid, e in lib.entries.items():
@@ -1159,6 +1196,8 @@ def cmd_build(lib: Library, a) -> int:
             "sources": [s["id"] for s in e.get("sources") or []],
             "tokens": tokens(render_entry(lib, e, shipped=bool(a.plugin))), "path": e["_path"],
             "origin": e.get("_scope", "plugin")}
+        if e.get("always"):
+            idx["entries"][eid]["always"] = True
     for mid, m in lib.methods.items():
         idx["methods"][mid] = {"title": m.get("title"), "status": m.get("status"), "tool": m.get("tool"),
                                "path": m["_path"], "tokens": tokens(render_method(m, shipped=bool(a.plugin)))}
@@ -1170,6 +1209,9 @@ def cmd_build(lib: Library, a) -> int:
     lines = ["# Library index (generated by `lib.py build`; do not edit)", "",
              f"{len(lib.entries)} entries, {len(lib.methods)} method guides. Facet guides below list entry ids "
              "only; the rule text lives in each entry.", ""]
+    ids = sorted(i for i, e in lib.entries.items() if e.get("always"))
+    if ids:
+        lines += ["## always", f"Loaded in every plan, whatever the facets ({len(ids)}): " + ", ".join(ids), ""]
     for f in GATES + ("topic", "light"):
         lines.append(f"## {f}")
         for v in lib.values(f):

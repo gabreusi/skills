@@ -121,7 +121,7 @@ Nothing in this section runs by itself. The user asks ("critique this", "can you
 - **Revision round**, at most 2 unless the user says more:
   1. Detectors: `check.py`, `selfcheck.py`, `consolidate.py merge` (near-duplicate colours).
   2. Critic: `pixel-art-judge`, task `refine`, with the 1x and zoomed image, 32x tiles of flagged areas
-     (`view.py --tiles 16`), the detector lines and at most 8 library rule ids. At most 3 findings, each
+     (`view.py --tiles 16`), the detector lines, the load plan's ALWAYS rule ids and at most 8 other library rule ids. At most 3 findings, each
      with box (<= 16x16), rule, evidence, `seen at display scale: yes|no` and target; or `NOTHING TO
      FIX`, which ends it. Findings seen `no` are dropped; a whole-form finding is reported, not patched.
   3. Fixer: one `pixel-art-fixer` per finding, in order, editing only through `patch.py` into

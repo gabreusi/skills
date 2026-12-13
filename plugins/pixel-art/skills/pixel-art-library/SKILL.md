@@ -26,6 +26,11 @@ query loads only that part's rules. `--style anime` ranks the manga-style face a
 uv run scripts/lib.py query --kind prop --view isometric --size 32x32 --colors 16 --material wood,metal
 ```
 The load plan lists, in order:
+- ALWAYS: the universal rules. They hold for every piece, whatever its kind, view, material, size or
+  palette, so they are in every plan and no budget cuts them: load and apply all of them. One thing
+  sets an always rule aside: the user explicitly asking for the opposite (identical stamped shapes as
+  a style, a clear-air colour under water, a deliberately crooked figure). Then do what the user asks
+  and name the rule in your report. A request that is merely silent about a rule does not set it aside.
 - DECISIONS: what this kind of asset requires (silhouette, ramps, light, outline...) and which entries
   answer each one, or GAP.
 - ENTRIES: ranked by facet match and scope fit, trimmed to the budget (default 12000 text tokens).
@@ -38,6 +43,8 @@ The load plan lists, in order:
 Then load the bundle with the `NEXT` line it prints: `uv run scripts/lib.py show <ids...>`.
 
 ## 3. Check every rule's scope before you use it
+(An always rule has no scope to check: its `CHECK` line is how to look for the mistake on any subject,
+and its `NOT FOR` line names the few cases it does not cover.)
 Each entry starts with `SCOPE` (palette size, subject size, view, material, kind) and `NOT FOR`.
 Compare them with your piece before applying the rule. A rule measured on a 2-color piece is noise
 in a 24-color piece; facets drawn for a 130-px iceberg are wrong on a 9-row slab. Lines marked
@@ -68,6 +75,8 @@ general craft, test on screen, and say in your report which decisions had no evi
 gap by stretching a rule from another scope.
 
 ## 6. Always
+- Before you call a piece finished, run the `CHECK` of every ALWAYS rule on it, each thing cut out and
+  enlarged; the critic gets those rule ids first.
 - Render early at 1x and zoomed; revise any decision that fails on screen.
 - The main figure is drawn by hand on the grid; settings can be generated (see the method guides).
 - A separate critic reads the image before the concept (`process/critic-questions`).

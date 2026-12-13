@@ -1,6 +1,6 @@
 # pixel-art-library: design
 
-Status: built, 462 entries. How a user's own rules join it: the plugin's `DESIGN.md`, section 9.
+Status: built, 470 entries (8 of them always rules). How a user's own rules join it: the plugin's `DESIGN.md`, section 9.
 
 ## Why
 The rules were first kept as analysis sheets (the output of the `pixel-art-analysis` skill), 5-7k
@@ -54,6 +54,7 @@ perspective, timing, spacing, cycle, fx, tiling, process, presentation; scene co
 ```yaml
 id: <topic>/<slug>            # equals the path under entries/
 type: rule | anti-pattern | recipe | synthesis
+always: true                  # optional: a universal rule, in every load plan (see Always rules)
 title: one line
 scope: {kind, view, material, motion?, style?, colors: [lo, hi], size: [lo, hi], not_for: [..]}
 topic: [..]; light: [..]; method: [..]
@@ -88,6 +89,29 @@ Conventions, enforced by `lib.py check` where a machine can:
 - Generation-test lessons are entries with `briefs/<test>` sources; when a sheet shows the right
   way, it is merged in as a second source.
 
+## Always rules
+Most entries are narrow on purpose: measured on a few pieces and gated by facets, so a rule is not
+stretched to a subject it was never seen on. That gating has a cost the owner met three times: a
+correction recorded for one subject ("cloud lobes as equal, evenly lit balls", 2026-12-10) was scoped
+to clouds, and the same mistake came back as smoke and as a coral of copied spheres (2026-12-13). The
+mistake was never about clouds. An entry with `always: true` records such a correction as its class of
+mistake:
+- It holds for any art: `kind`, `view` and `material` are `any`, it names no motion, style or element,
+  and `colors` and `size` are written wide and not gated. `check` refuses anything narrower.
+- It carries a `check`: how to see the mistake on any subject. `not_for` names the few cases it does not
+  cover; subject-specific numbers stay in the scoped entries (a cumulus's flat base is about clouds).
+- `query` lists the always rules first, under ALWAYS, for every whole-piece query (a query for a part of a
+  figure loads only that part's rules); the budget never drops them and they answer no decision.
+- Cost control: one always rule renders in at most 360 tokens and the plugin holds at most 12, so the
+  set stays near a quarter of a default plan. A thirteenth means merging two or scoping one.
+- **The user's explicit request wins.** When the user asks for the opposite of an always rule, the
+  generator follows the request and names the rule in its report; `show` prints that line (`UNLESS`)
+  under every always rule. Silence in the request is not a request for the opposite.
+- A user or project scope may add its own (`always: true` in a local rule); the cap counts the plugin's.
+When the owner corrects a piece, ask first whether the mistake depends on the subject. If it does not,
+it is an always rule (or a new case of one, added to its evidence); only what is true of one subject
+becomes a scoped entry.
+
 ## Pointers (maintenance)
 An entry ships as text. What its evidence points at stays with the analysis folder, on the
 machine that keeps it: `library-pointers.json` there holds, per entry, the sheet and crop of each
@@ -117,6 +141,7 @@ near-duplicate rules (5-word shingle overlap of 45% or more). Rules that several
 merged into one entry listing every source; disagreements go into `conflicts` with the separating scope.
 
 ## Query and load plan
+0. Always rules pass every whole-piece query ungated and head the plan (see Always rules).
 1. Gate every entry; collect exclusions with their reason (shown as a sample). In a scene query, a
    material-matched entry of another kind (a campfire effect, a barrel prop) passes as an element
    rule: its kind and size gates refer to the element, and the plan says so on its line.
@@ -196,3 +221,9 @@ express (index-buffer, stroke-organic, hand-grid figures), use plain numpy besid
 - Opaque sheet ids (2026-12-04): entries cite sheets as `ref-NNN`; the map to sheet folders
   (`ref-map.json`) is in the analysis folder and `lib.py` resolves ids through it.
 - Pointers out of the plugin (2026-12-10): see Pointers.
+
+## Decisions (owner, 2026-12-13)
+- Always rules: corrections that do not depend on the subject are recorded once, for any art, and load
+  in every plan; an explicit request of the user for the opposite sets one aside. First set: stamped
+  repeats, shapes that read but are crooked, one eye for the piece, an opening's ellipse, joins at
+  contacts, colour through the medium, one light, named things findable.
