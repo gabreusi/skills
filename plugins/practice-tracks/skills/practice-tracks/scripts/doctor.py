@@ -93,7 +93,7 @@ def check_hardware(r: Report):
         elif getattr(torch.backends, "mps", None) and torch.backends.mps.is_available():
             r.add("ok", "accelerator", "Apple MPS; every separation preset is practical")
         else:
-            r.add("warn", "accelerator", f"CPU only ({cpus} cores{ram}): the default preset takes about 1.3x the song's "
+            r.add("warn", "accelerator", f"CPU only ({cpus} cores{ram}): the default preset takes about 0.7x the song's "
                   "length; the 'vocals' preset (BS-RoFormer) is too slow without a GPU")
     except Exception:
         r.add("warn", "accelerator", f"unknown (torch did not load); {cpus} cores{ram}")

@@ -13,13 +13,13 @@ desenvolvimento está; o código e o histórico do git mostram o como.
 
 | | |
 |---|---|
-| **Fase** | F1 — Separação e áudios de treino (F0 concluída em 16/12) |
+| **Fase** | F2 — Análise e cifra (F0 e F1 concluídas em 16/12) |
 | **Versão publicada** | nenhuma (`plugin.json` em 0.0.1; fora do marketplace até a v0.1.0) |
 | **Branch** | `claude/pensive-noether-6mxvly` (ainda não mesclado em `main`) |
-| **Próximo passo** | `pt.py separate` com cache por hash e `song.json` (primeira caixa de F1) |
-| **Bloqueios** | nenhum. Falta rodar `/practice-tracks:setup` no computador do usuário (A2) |
+| **Próximo passo** | `pt.py analyze`: BPM, batidas, tom e acordes no `song.json` (primeira caixa de F2) |
+| **Bloqueios** | nenhum. Falta rodar `/practice-tracks:setup` no Linux do usuário e depois no Windows (D11) |
 | **Onde está o código** | `plugins/practice-tracks/` — CLI em `skills/practice-tracks/scripts/pt.py`, testes em `skills/practice-tracks/tests/` |
-| **Como testar** | `cd plugins/practice-tracks/skills/practice-tracks && uv run --frozen --project env pytest -q` (8 testes) |
+| **Como testar** | `cd plugins/practice-tracks/skills/practice-tracks && uv run --frozen --project env pytest -q` (26 testes; os 2 lentos rodam o Demucs e o pipeline do doctor — `-m "not slow"` pula) |
 
 ---
 
@@ -67,13 +67,15 @@ com licença não comercial, transcrição de bateria (fica para depois).
 | D8 | Saídas em `./practice-tracks/<nome-da-musica>/` com um `song.json` que acumula tudo | Retomar trabalho e reaproveitar stems |
 | D9 | Entrada no `marketplace.json` e no README da raiz só no release v0.1.0 | Não oferecer para instalar um plugin que ainda só tem o setup |
 | D10 | Música de teste gerada por código (`scripts/testsong.py`), usada pelos testes e pelo doctor | Gabarito conhecido, sem arquivo de áudio no repositório |
+| D12 | Stems em FLAC dentro da pasta da música; áudio do usuário decodificado uma vez para `source.wav` | Qualquer formato que o ffmpeg lê entra; o cache é a própria pasta, achada pelo SHA-256 |
+| D13 | Áudio de treino feito por um único grafo do ffmpeg (corte, volume por stem, mixagem, loop, rubberband, contagem) | Rápido (3,6 s para 80 s de áudio) e sem perda acumulada |
+| D11 | **Linux é a plataforma principal; Windows é a segunda**; macOS só documentado | O usuário roda o Claude principalmente em Linux, com dual boot Windows (16/12). O Linux da nuvem já cobre a mesma família; no Windows o madmom pede o Build Tools do Visual Studio |
 
 ## Decisões em aberto
 
 | # | Pergunta | Quando decidir |
 |---|---|---|
 | A1 | Nome final do plugin (`practice-tracks` é provisório) | Antes do primeiro release (F3) |
-| A2 | Sistema operacional do usuário para o teste real (macOS? Windows?) — o madmom compila na instalação e precisa de compilador C | Antes de fechar F3 |
 | A4 | No Linux o ambiente ocupa 6 GB porque o PyTorch do PyPI traz CUDA. Usar o índice CPU do PyTorch (`download.pytorch.org`) para quem não tem NVIDIA? Esse host é bloqueado no ambiente de nuvem usado até aqui, então não deu para travar | F3 |
 | A3 | Formato exato da cifra brasileira (acordes sobre a sílaba, cabeçalho "Tom:", afinação, capo) | F2 |
 
@@ -99,22 +101,28 @@ Objetivo: instalar e diagnosticar com um comando, e ter testes de regressão.
 - [x] Skill `setup` (como a do pixel-art): avisa o tamanho, roda o doctor, explica e baixa o modelo
 
 Pronto quando: num ambiente limpo, `setup` instala tudo e `pytest` passa. **Feito no Linux da nuvem;
-falta macOS/Windows (A2).**
+falta o Linux e o Windows do usuário (D11).**
 
 ### F1 — Separação e áudios de treino
 
-- [ ] `pt.py separate <audio> [--preset six|vocals]`: estimativa de tempo antes, cache por hash,
-      grava stems e atualiza `song.json`
-- [ ] `pt.py practice <song> --without guitar|--only guitar --speed 0.75 --semitones -2
-      --loop 1:20-1:45 --count-in 2`: um comando monta o áudio de treino
-- [ ] Testes: stems somados ≈ mistura; velocidade e transposição conferidas por análise do arquivo
+- [x] `pt.py separate <audio> [--preset six|vocals] [--estimate] [--force]`: estimativa de tempo
+      antes, cache por SHA-256, stems em FLAC, `song.json` atualizado (`scripts/song.py`, `separate.py`)
+- [x] `pt.py practice <song> --without|--only STEM --gain STEM=dB --speed --semitones --start --end
+      --loop --count-in --bpm --format`: um comando monta o áudio de treino (`scripts/practice.py`)
+- [x] Fallback sem rubberband (atempo/asetrate), testado
+- [x] Testes: stems somados ≈ mistura; sem/só/mais baixo um stem; velocidade, trecho, loop e contagem
+      pela duração; transposição de uma oitava pela frequência (com e sem rubberband); erros explicados
+- [ ] Metrônomo durante a música inteira (não só a contagem): precisa da grade de batidas → F2
 
-Pronto quando: a música CC-BY gera "sem guitarra a 75%" num comando e os testes passam.
+Pronto quando: a música CC-BY gera "sem guitarra a 75%" num comando e os testes passam. **Feito:**
+separação em 87 s (0,65× a duração, 4 núcleos), cache em 0,1 s, "sem guitarra, 75%, 0:20–0:50, 2×,
+1 compasso de contagem" em 3,6 s.
 
 ### F2 — Análise e cifra
 
 - [ ] `pt.py analyze <song>`: BPM, batidas, tempos fortes, compasso, tom + relativa + confiança,
-      acordes com início/fim, tudo no `song.json`
+      acordes com início/fim, tudo no `song.json` (a contagem do `practice` passa a usar esse BPM)
+- [ ] `practice --click`: metrônomo na música inteira, a partir das batidas
 - [ ] Grafia dos acordes a partir do tom (A#→B♭ em Si♭ maior) — feita pela skill, com uma tabela de
       referência em `references/`
 - [ ] Acordes alinhados aos compassos (quantização pelas batidas)
@@ -130,7 +138,7 @@ Pronto quando: a cifra da música sintética sai idêntica ao gabarito.
 - [ ] `references/`: grafia de acordes, formato de cifra, capotraste, rótulos de confiança
 - [ ] Evals no formato do repositório (`evals/<caso>/case.yaml` + graders), como no
       prompt-engineering
-- [ ] Teste no computador do usuário (A2)
+- [ ] Teste no Linux do usuário; depois no Windows (D11)
 - [ ] `plugin.json` 0.1.0, README com instalação e aviso de licenças
 
 ### F4 — Tablatura e exportações (v0.2.0)
@@ -163,7 +171,7 @@ Pronto quando: a cifra da música sintética sai idêntica ao gabarito.
 
 | Risco | Probabilidade | Mitigação |
 |---|---|---|
-| madmom não compila no Windows/macOS do usuário (precisa de compilador C) | Média | Testar cedo (A2); plano B: acordes por croma + templates em librosa, pior mas sem compilação |
+| madmom não compila no Windows (precisa do Build Tools do Visual Studio, vários GB) | Média | Testar no Windows do usuário em F3; plano B: madmom opcional no Windows, com acordes por croma + templates em librosa, pior mas sem compilação |
 | Versões novas quebram o ambiente | Média | `uv.lock` versionado; doctor; testes |
 | Tab errada frustra | Alta | Rótulo de rascunho; preferir desenhos de acordes; sempre exportar editável |
 | CPU fraca deixa a separação lenta | Média | Estimativa antes; cache; preset leve |
@@ -180,3 +188,6 @@ Uma linha por sessão: data, o que foi feito, onde parou.
   0.17.dev0 do git, Basic Pitch 0.4.0 em ONNX sem TensorFlow, numpy 2.5). F0 concluída: esqueleto do
   plugin, ambiente travado, doctor, setup-models, música de teste, 8 testes passando, skill `setup`.
   Medido: ambiente de 6 GB no Linux (A4), modelo padrão 53 MB, doctor completo em ~13 s. Próximo: F1.
+- **16/12/2026** (cont.) — Usuário: Linux principal, Windows em dual boot (D11). F1 concluída: `separate`
+  (cache por hash, estimativa corrigida para 10 s + 0,7× a duração em 4 núcleos), `practice` (um grafo
+  do ffmpeg), 26 testes. Próximo: F2.

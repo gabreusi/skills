@@ -12,7 +12,7 @@ SKILL = HERE.parent
 # Separation models the skill knows, by preset. Sizes are what the download weighs.
 MODELS = {
     "six": {"file": "htdemucs_6s.yaml", "stems": ["vocals", "drums", "bass", "guitar", "piano", "other"],
-            "size_mb": 53, "note": "Demucs v4, 6 stems; the default, about 1.3x the song's length on 4 CPU cores"},
+            "size_mb": 53, "note": "Demucs v4, 6 stems; the default, about 0.7x the song's length on 4 CPU cores"},
     "vocals": {"file": "model_bs_roformer_ep_317_sdr_12.9755.ckpt", "stems": ["vocals", "instrumental"],
                "size_mb": 610, "note": "BS-RoFormer; best vocals/instrumental split, needs a GPU (CUDA or Apple MPS)"},
 }

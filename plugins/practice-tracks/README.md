@@ -1,6 +1,7 @@
 # practice-tracks
 
-**In development (0.0.x): only `/practice-tracks:setup` works so far.** Plan and status:
+**In development (0.0.x): `/practice-tracks:setup` works; separation and practice tracks work from the
+command line (`scripts/pt.py`) but the skill that drives them is not written yet.** Plan and status:
 [`research/practice-tracks/PLAN.md`](../../research/practice-tracks/PLAN.md).
 
 A Claude Code plugin that turns a song file on your computer into what you need to practise it:
@@ -16,7 +17,8 @@ files. Guitar comes first; other instruments follow.
   Visual Studio on Windows, `build-essential` on Linux.
 - Disk: the Python environment takes up to 6 GB on Linux (PyTorch with its GPU libraries; measured) and
   less on macOS and Windows (not measured yet); the default separation model 53 MB.
-- No GPU needed. On a CPU, separating a song takes about as long as the song.
+- No GPU needed. On a CPU, separating a song takes a bit less than the song's length (87 s for a
+  2 min 13 s song on 4 cores); the second time it is instant, the stems are kept.
 
 ## Setup
 

@@ -31,7 +31,7 @@ last line. Stop.
      again. Do not try other ways to install.
    - A `FAIL` line: say what failed, in the doctor's words, and what fixes it. Stop there.
    - `warn` lines: one sentence each. `accelerator: CPU only` is normal; it means separating a song takes
-     about as long as the song.
+     a bit less than the song's length, once per song.
 2. **Separation model**: if the doctor says model `six` is not downloaded, say it weighs 53 MB and run
    `PT setup-models --preset six`. Offer `--preset vocals` (610 MB, the best vocals/instrumental split)
    only when the doctor's `accelerator` line is `ok` (CUDA or Apple MPS).
