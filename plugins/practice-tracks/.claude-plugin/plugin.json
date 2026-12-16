@@ -1,0 +1,9 @@
+{
+  "name": "practice-tracks",
+  "version": "0.0.1",
+  "description": "Practice tracks, chord charts and tabs from a local audio file: separates instruments and vocals, slows down or transposes, finds tempo, key and chords, and writes chord charts and tab drafts. Guitar first, any instrument in time.",
+  "author": {
+    "name": "gabreusi"
+  },
+  "license": "MIT"
+}

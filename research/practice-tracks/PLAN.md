@@ -13,11 +13,13 @@ desenvolvimento está; o código e o histórico do git mostram o como.
 
 | | |
 |---|---|
-| **Fase** | F0 — Fundação |
-| **Versão publicada** | nenhuma |
+| **Fase** | F1 — Separação e áudios de treino (F0 concluída em 16/12) |
+| **Versão publicada** | nenhuma (`plugin.json` em 0.0.1; fora do marketplace até a v0.1.0) |
 | **Branch** | `claude/pensive-noether-6mxvly` (ainda não mesclado em `main`) |
-| **Próximo passo** | ver a primeira caixa vazia de F0 |
-| **Bloqueios** | nenhum. Falta testar no computador do usuário (sistema operacional a confirmar) |
+| **Próximo passo** | `pt.py separate` com cache por hash e `song.json` (primeira caixa de F1) |
+| **Bloqueios** | nenhum. Falta rodar `/practice-tracks:setup` no computador do usuário (A2) |
+| **Onde está o código** | `plugins/practice-tracks/` — CLI em `skills/practice-tracks/scripts/pt.py`, testes em `skills/practice-tracks/tests/` |
+| **Como testar** | `cd plugins/practice-tracks/skills/practice-tracks && uv run --frozen --project env pytest -q` (8 testes) |
 
 ---
 
@@ -63,13 +65,16 @@ com licença não comercial, transcrição de bateria (fica para depois).
 | D6 | Notas: Basic Pitch via ONNX, sem TensorFlow | Único caminho que instala em Python ≥3.12 |
 | D7 | Uma CLI só (`scripts/pt.py` com subcomandos) que devolve JSON | O SKILL.md fica curto e cada passo é testável |
 | D8 | Saídas em `./practice-tracks/<nome-da-musica>/` com um `song.json` que acumula tudo | Retomar trabalho e reaproveitar stems |
+| D9 | Entrada no `marketplace.json` e no README da raiz só no release v0.1.0 | Não oferecer para instalar um plugin que ainda só tem o setup |
+| D10 | Música de teste gerada por código (`scripts/testsong.py`), usada pelos testes e pelo doctor | Gabarito conhecido, sem arquivo de áudio no repositório |
 
 ## Decisões em aberto
 
 | # | Pergunta | Quando decidir |
 |---|---|---|
 | A1 | Nome final do plugin (`practice-tracks` é provisório) | Antes do primeiro release (F3) |
-| A2 | Sistema operacional do usuário para o teste real (macOS? Windows?) — o madmom compila na instalação e precisa de compilador C | Antes de fechar F0 |
+| A2 | Sistema operacional do usuário para o teste real (macOS? Windows?) — o madmom compila na instalação e precisa de compilador C | Antes de fechar F3 |
+| A4 | No Linux o ambiente ocupa 6 GB porque o PyTorch do PyPI traz CUDA. Usar o índice CPU do PyTorch (`download.pytorch.org`) para quem não tem NVIDIA? Esse host é bloqueado no ambiente de nuvem usado até aqui, então não deu para travar | F3 |
 | A3 | Formato exato da cifra brasileira (acordes sobre a sílaba, cabeçalho "Tom:", afinação, capo) | F2 |
 
 ---
@@ -83,17 +88,18 @@ Cada fase termina com testes passando, este arquivo atualizado e um commit. As v
 
 Objetivo: instalar e diagnosticar com um comando, e ter testes de regressão.
 
-- [ ] Esqueleto do plugin: `.claude-plugin/plugin.json`, `README.md`, `LICENSE`,
-      `THIRD_PARTY_NOTICES.md`, entrada em `.claude-plugin/marketplace.json` e no README da raiz
-- [ ] Ambiente travado: `env/pyproject.toml` + `uv.lock` (D2)
-- [ ] `pt.py doctor`: checa uv, Python, ffmpeg (com `rubberband`), importa cada biblioteca, mede
-      CPU/GPU/MPS e diz o que falta, em linhas `ok` / `warn` / `FAIL`
-- [ ] `pt.py setup-models`: baixa os pesos para `${CLAUDE_PLUGIN_DATA}/models`
-- [ ] Gerador da música de teste (`tests/fixtures.py`, vindo de `prototype/synth.py`) com gabarito
-- [ ] `pytest` rodando: doctor, gabarito da música de teste
-- [ ] Skill `setup` (como a do pixel-art): roda o doctor e explica o resultado
+- [x] Esqueleto do plugin: `.claude-plugin/plugin.json`, `README.md`, `LICENSE`,
+      `THIRD_PARTY_NOTICES.md` (entrada no marketplace adiada para F3, D9). `claude plugin validate` passa
+- [x] Ambiente travado: `env/pyproject.toml` + `uv.lock` (D2), 117 pacotes, madmom fixado num commit
+- [x] `pt.py doctor`: Python, cada biblioteca, ffmpeg (com `rubberband`), CPU/GPU/MPS, pasta de
+      dados, modelos, e a música de teste passando por acordes e notas; linhas `ok` / `warn` / `FAIL`
+- [x] `pt.py setup-models [--preset six|vocals|all] [--list]`: baixa os pesos para a pasta de dados
+- [x] Gerador da música de teste (`scripts/testsong.py`, D10) com gabarito em `truth.json`
+- [x] `pytest`: 8 testes (gabarito, stems somam a mistura, doctor, CLI)
+- [x] Skill `setup` (como a do pixel-art): avisa o tamanho, roda o doctor, explica e baixa o modelo
 
-Pronto quando: num ambiente limpo, `setup` instala tudo e `pytest` passa.
+Pronto quando: num ambiente limpo, `setup` instala tudo e `pytest` passa. **Feito no Linux da nuvem;
+falta macOS/Windows (A2).**
 
 ### F1 — Separação e áudios de treino
 
@@ -170,6 +176,7 @@ Pronto quando: a cifra da música sintética sai idêntica ao gabarito.
 Uma linha por sessão: data, o que foi feito, onde parou.
 
 - **14/12/2026** — Pesquisa de viabilidade com testes reais (`README.md`, `prototype/`, `samples/`).
-- **16/12/2026** — Plano criado. Ambiente único validado: Python 3.13, `audio-separator` 0.49.1,
-  madmom 0.17.dev0 (git), Basic Pitch 0.4.0 em ONNX sem TensorFlow, numpy 2.5; acordes 8/8 e tom
-  Lá menor na música de teste.
+- **16/12/2026** — Plano criado. Ambiente único validado (Python 3.13, `audio-separator` 0.49.1, madmom
+  0.17.dev0 do git, Basic Pitch 0.4.0 em ONNX sem TensorFlow, numpy 2.5). F0 concluída: esqueleto do
+  plugin, ambiente travado, doctor, setup-models, música de teste, 8 testes passando, skill `setup`.
+  Medido: ambiente de 6 GB no Linux (A4), modelo padrão 53 MB, doctor completo em ~13 s. Próximo: F1.

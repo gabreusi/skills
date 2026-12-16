@@ -1,0 +1,44 @@
+# The one Python environment every script of this skill runs in. `uv.lock` next to this file pins it.
+# The environment itself lives in ${CLAUDE_PLUGIN_DATA}/env (UV_PROJECT_ENVIRONMENT), not here.
+[project]
+name = "practice-tracks-env"
+version = "0.0.0"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+  "audio-separator[cpu]>=0.49",  # stem separation (Demucs, RoFormer); MIT
+  "audioread",                   # audio-separator imports it; librosa 1.0 stopped bringing it
+  "librosa>=0.10",
+  "soundfile",
+  "madmom",                      # beats, key, chords; code BSD, model files CC BY-NC-SA 4.0
+  "basic-pitch[onnx]>=0.4",      # audio to notes, run through ONNX; Apache-2.0
+  "music21>=9",                  # MusicXML; BSD-3
+  "pyguitarpro>=0.10",           # Guitar Pro files; LGPL-3.0
+  "setuptools<81",               # madmom and resampy still import pkg_resources
+]
+
+[tool.uv]
+package = false
+# Resolve only for real platforms, so the "never" markers below drop packages everywhere.
+environments = [
+  "sys_platform == 'linux'",
+  "sys_platform == 'darwin'",
+  "sys_platform == 'win32'",
+]
+# basic-pitch requires TensorFlow < 2.15.1 on Python >= 3.11, which has no wheels past 3.11 and
+# breaks with numpy 2. The skill runs basic-pitch's bundled ONNX model, so TensorFlow and CoreML go.
+override-dependencies = [
+  "tensorflow; sys_platform == 'never'",
+  "tensorflow-macos; sys_platform == 'never'",
+  "coremltools; sys_platform == 'never'",
+]
+
+[tool.uv.sources]
+# madmom 0.16.1 on PyPI does not run on Python >= 3.10; this commit of main does.
+madmom = { git = "https://github.com/CPJKU/madmom", rev = "27f032e8947204902c675e5e341a3faf5dc86dae" }
+
+[tool.uv.extra-build-dependencies]
+# madmom's setup.py imports Cython and numpy without declaring them as build requirements.
+madmom = ["cython", "numpy"]
+
+[dependency-groups]
+dev = ["pytest>=8"]
