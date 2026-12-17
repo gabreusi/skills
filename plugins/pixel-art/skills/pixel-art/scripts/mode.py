@@ -14,7 +14,7 @@
 
 The skill draws by hand (by code): that is the pipeline, and what `resolve` answers unless PixelLab
 was asked for. PixelLab is an option: `--request pixellab` when the user said "with PixelLab" in this
-request, or a saved `mode: pixellab` (or `ask`) written by /pixel-art:setup. PixelLab tools being
+request, or a saved `mode: pixellab` (or `ask`) written by pixel-art-setup. PixelLab tools being
 connected never selects PixelLab by itself.
 
 `--tools` is what the caller sees in its own tool list: `yes` when tools named `mcp__pixellab__*`
@@ -63,7 +63,7 @@ def resolve(tools: bool, request: str | None = None, env=None, cwd=None) -> dict
         if tools:
             return done("pixellab", "the user asked for PixelLab in this request", LINE_PIXELLAB)
         return ask("the user asked for PixelLab but no PixelLab tools are in this session: fix the "
-                   "setup (/pixel-art:setup) or go on by hand", LINE_FALLBACK)
+                   "setup (pixel-art-setup) or go on by hand", LINE_FALLBACK)
     mode = cfg["mode"]
     if not used:
         return done("manual", "no config file: by hand is the default (PixelLab only when the request "
@@ -74,7 +74,7 @@ def resolve(tools: bool, request: str | None = None, env=None, cwd=None) -> dict
         if tools:
             return done("pixellab", f"{src} says pixellab", LINE_PIXELLAB)
         return ask(f"{src} says pixellab but no PixelLab tools are in this session: fix the setup "
-                   "(/pixel-art:setup) or go on by hand", LINE_FALLBACK)
+                   "(pixel-art-setup) or go on by hand", LINE_FALLBACK)
     if tools:
         return ask(f"{src} says ask", LINE_MANUAL)
     return done("manual", f"{src} says ask, and no PixelLab tools are in this session", LINE_MANUAL)

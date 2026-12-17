@@ -31,6 +31,20 @@ def test_user_dir_order(tmp_path):
     assert scopes.user_dir({"XDG_DATA_HOME": "/x"}, tmp_path / "s.py")[0] == Path("/x/pixel-art")
 
 
+def test_user_dir_shares_claude_data_with_other_agents(tmp_path):
+    here = tmp_path / "dev/skills/scopes.py"
+    data = tmp_path / ".claude/plugins/data/pixel-art-mkt"
+    (data / "exemplars").mkdir(parents=True)
+    (tmp_path / ".claude/plugins/data/pixel-art-empty").mkdir()
+    d, how = scopes.user_dir({"HOME": str(tmp_path)}, here)
+    assert d == data and "Claude Code" in how
+    assert scopes.user_dir({"HOME": str(tmp_path), "PIXEL_ART_HOME": ""}, here)[0] == data
+    # an XDG folder the user already has, or an explicit XDG_DATA_HOME, wins
+    assert scopes.user_dir({"HOME": str(tmp_path), "XDG_DATA_HOME": "/x"}, here)[0] == Path("/x/pixel-art")
+    (tmp_path / ".local/share/pixel-art").mkdir(parents=True)
+    assert scopes.user_dir({"HOME": str(tmp_path)}, here)[0] == tmp_path / ".local/share/pixel-art"
+
+
 def test_project_dir_found_upward(tmp_path):
     (tmp_path / "p/.pixel-art").mkdir(parents=True)
     (tmp_path / "p/a/b").mkdir(parents=True)

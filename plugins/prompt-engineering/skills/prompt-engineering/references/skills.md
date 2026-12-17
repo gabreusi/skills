@@ -4,8 +4,8 @@ A skill is packaged knowledge the model would not apply by default: a design sys
 
 ## See what is available
 
-- **Names and descriptions:** the available-skills list in your own context. Built-in skills (code-review, simplify, loop...) appear only there.
-- **Cost, scope and reference files:** `python3 <skill-dir>/scripts/skill_catalog.py` (`<skill-dir>` is the base directory shown when this skill loaded) lists every installed skill with its body tokens, on-demand reference tokens and source (`project`, `user`, `plugin`, `synced`). Pass names (`skill_catalog.py impeccable pdf`) for the full description and each reference file with its size. Pass `--project-dir PATH` when the prompt is for another repo. Run it only once a candidate exists, not on every prompt.
+- **Names and descriptions:** the available-skills list in your own context, when you are Claude Code. Built-in skills (code-review, simplify, loop...) appear only there. Another host lists its own skills, not the reader's: rely on the catalog below.
+- **Cost, scope and reference files:** `python3 <skill-dir>/scripts/skill_catalog.py` (`<skill-dir>` is the folder holding SKILL.md) lists every Claude Code skill installed on this machine with its body tokens, on-demand reference tokens and source (`project`, `user`, `plugin`, `synced`). Pass names (`skill_catalog.py impeccable pdf`) for the full description and each reference file with its size. Pass `--project-dir PATH` when the prompt is for another repo. Run it only once a candidate exists, not on every prompt.
 - Skills marked `*` are user-only (`disable-model-invocation`). A model reader cannot invoke them.
 
 ## When a skill earns its place

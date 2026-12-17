@@ -3,9 +3,9 @@
 
 Usage: collect_facts.py [ROOT] [--projects-dir PATH] [--max-chars N]
 
-Reports git root, branch, uncommitted files, recent commits, CLAUDE.md files, build and test commands
-from the manifests present, saved prompts with their state, and the prompt profile. Reads only
-manifests and prompt files; env and credential files are never opened.
+Reports git root, branch, uncommitted files, recent commits, CLAUDE.md and AGENTS.md files, build and
+test commands from the manifests present, saved prompts with their state, and the prompt profile. Reads
+only manifests and prompt files; env and credential files are never opened.
 """
 import argparse
 import json
@@ -124,11 +124,11 @@ def main():
         if len(files) >= 20000:
             out.append("(file search stopped at 20000 files)")
             break
-    mds = [f for f in files if f.name in ("CLAUDE.md", "CLAUDE.local.md")]
+    mds = [f for f in files if f.name in ("CLAUDE.md", "CLAUDE.local.md", "AGENTS.md")]
     for extra in (base / ".claude" / "CLAUDE.md", lib.home() / ".claude" / "CLAUDE.md"):
         if extra.is_file() and extra not in mds:
             mds.append(extra)
-    out += capped("CLAUDE.md files:", [f"{short(f)} ({f.stat().st_size} bytes)" for f in mds if f.is_file()]
+    out += capped("CLAUDE.md and AGENTS.md files:", [f"{short(f)} ({f.stat().st_size} bytes)" for f in mds if f.is_file()]
                   or ["none"], 8)
     manifests = sorted((f for f in files if f.name in MANIFESTS), key=lambda f: len(f.parts))
     out.append("build and test commands:" + ("" if manifests else " no manifest found"))

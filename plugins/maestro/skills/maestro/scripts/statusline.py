@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Status line that also saves plan-usage numbers where maestro can read them.
+"""Status line that also saves plan-usage numbers where maestro can read them. Claude Code only.
 
 Enable in ~/.claude/settings.json (<skill-dir>: absolute path of this skill's folder):
   "statusLine": {"type": "command", "command": "python3 <skill-dir>/scripts/statusline.py"}
 Writes ~/.claude/maestro-usage.json and appends changes to maestro-usage-history.jsonl. rate_limits exists only for Pro/Max subscribers,
-after the session's first response.
+after the session's first response. Run without Claude Code's status-line JSON on stdin, it prints
+this help and exits 0.
 """
 import json
 import os
@@ -12,12 +13,19 @@ import sys
 import time
 from pathlib import Path
 
-d = json.load(sys.stdin)
+try:
+    d = json.loads(sys.stdin.read()) if not sys.stdin.isatty() else None
+except ValueError:
+    d = None
+if not isinstance(d, dict):
+    print(__doc__.strip())
+    sys.exit(0)
 rl = d.get("rate_limits") or {}
 ctx = (d.get("context_window") or {}).get("used_percentage")
 snap = {"at": int(time.time()), "session": d.get("session_id"), "five_hour": rl.get("five_hour"), "seven_day": rl.get("seven_day"),
         "context_pct": ctx, "model": (d.get("model") or {}).get("display_name")}
 out = Path.home() / ".claude" / "maestro-usage.json"
+out.parent.mkdir(exist_ok=True)
 tmp = out.with_suffix(".tmp")
 tmp.write_text(json.dumps(snap))
 os.replace(tmp, out)

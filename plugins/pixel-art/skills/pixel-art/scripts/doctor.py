@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""doctor.py: can this machine draw, and where will the files go? Run by /pixel-art:setup.
+"""doctor.py: can this machine draw, and where will the files go? Run by pixel-art-setup.
 
     python scripts/doctor.py [--tools yes|no]
 
@@ -149,7 +149,7 @@ def knowledge():
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--tools", choices=("yes", "no"), help="are tools named mcp__pixellab__* in the session's tool list")
+    ap.add_argument("--tools", choices=("yes", "no"), help="are the PixelLab MCP tools (Claude Code: mcp__pixellab__*) in the session's tool list")
     a = ap.parse_args(argv)
     can_draw = environment()
     try:

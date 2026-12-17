@@ -7,7 +7,9 @@ description: Analyzes one pixel-art image, animation or video (or a non-pixel re
 
 Turns one reference file into a sheet (`sheet.md` plus measurements and evidence crops) that people and agents read side by side to learn how to make art like it: to design generation methods and rules, match a reference's style, or build a style guide. A sheet is only useful if its facts are exact and comparable across files, its critique explains why the piece works, and its lessons say how to make art like it with code.
 
-If you are not the `pixel-art-analyst` agent and the Agent tool offers that type, delegate instead of analyzing here (prompt: `Analyze this file: <path>`, plus `Analysis root: <folder>` when one was chosen). The agent loads only the tools this work needs, which makes each run much cheaper. For a whole collection, the user runs `/pixel-art-analysis-batch`.
+`${CLAUDE_SKILL_DIR}` below is this skill's folder: Claude Code fills it in; any other agent (Codex, Gemini CLI, Cursor...) writes this folder's real path (`realpath`) in its place.
+
+If you are not the `pixel-art-analyst` agent and your host can start it, delegate instead of analyzing here (prompt: `Analyze this file: <path>`, plus `Analysis root: <folder>` when one was chosen). In Claude Code it is an Agent tool type; elsewhere start a subagent whose instructions are the text of `../../agents/pixel-art-analyst.md` after its front matter. The agent loads only the tools this work needs, which makes each run much cheaper. With no subagents, analyze here. For a whole collection, the user runs the `pixel-art-analysis-batch` skill.
 
 ## Method
 

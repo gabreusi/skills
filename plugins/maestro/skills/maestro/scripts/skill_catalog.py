@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """List the skills a prompt can tell its reader to load, with what each costs in tokens.
 
-Usage: skill_catalog.py [NAME ...] [--project-dir PATH]
+Usage: skill_catalog.py [NAME ...] [--project-dir PATH] [--skills-dir DIR ...]
 
 No names: one line per skill (name, body tokens, on-demand reference tokens, description).
 With names: full description plus each reference file and its size, so a prompt can point
@@ -12,6 +12,9 @@ description, listed in every session and agent unless the skill is user-only; "b
 to the reader's context; "refs" is the most the skill can pull in on demand (its other .md/.txt
 files). Scripts, assets and data files are not counted: they run or get queried, not read.
 Built-in skills (code-review, simplify, loop...) have no files and don't appear here.
+
+Scans Claude Code's skill folders and plugins first, then the other agents' skill folders that exist
+(.agents, .codex, .gemini, .opencode, .cursor; project, then user), then each --skills-dir.
 """
 import argparse
 import json
@@ -21,14 +24,17 @@ from pathlib import Path
 CHARS_PER_TOKEN = 2.3
 TEXT_EXT = {".md", ".txt"}  # data files (csv/json) are queried by scripts, not read whole
 HOME = Path.home() / ".claude"
+# other agents' skill folders, relative to the project and to ~; scanned only when they exist
+OTHER_ROOTS = [".agents/skills", ".codex/skills", ".gemini/skills", ".opencode/skills", ".opencode/skill",
+               ".config/opencode/skills", ".cursor/skills"]
 
 
 def tokens(n_chars):
     return round(n_chars / CHARS_PER_TOKEN)
 
 
-def skill_dirs(project_dir):
-    """Yield (display_name, source, dir) in the order Claude Code resolves them."""
+def skill_dirs(project_dir, extra=()):
+    """Yield (display_name, source, dir): Claude Code's order first, then other agents' folders."""
     roots = [(project_dir / ".claude" / "skills", "project"), (HOME / "skills", "user")]
     if roots[0][0].resolve() == roots[1][0].resolve():
         roots = roots[1:]  # running from ~: project and user skills are the same folder
@@ -58,6 +64,20 @@ def skill_dirs(project_dir):
             if (d / "SKILL.md").exists():
                 yield f"anthropic-skills:{d.name}", "synced", d
 
+    seen_roots = set()
+    for base, src in [(project_dir, "project"), (Path.home(), "user")]:
+        for rel in OTHER_ROOTS:
+            root = base / rel
+            if root.is_dir() and root.resolve() not in seen_roots:
+                seen_roots.add(root.resolve())
+                for d in sorted(root.glob("*/")):
+                    if (d / "SKILL.md").exists():
+                        yield d.name, src, d
+    for root in extra:
+        for d in sorted(Path(root).expanduser().glob("*/")):
+            if (d / "SKILL.md").exists():
+                yield d.name, "dir", d
+
 
 def parse(skill_md):
     text = skill_md.read_text(errors="replace")
@@ -66,6 +86,9 @@ def parse(skill_md):
     desc = re.search(r"^description:\s*(.*?)(?=^\w[\w-]*:|\Z)", front, re.S | re.M)
     desc = " ".join(desc.group(1).split()).strip("\"'|> ") if desc else ""
     user_only = bool(re.search(r"^disable-model-invocation:\s*true", front, re.M))
+    oa = skill_md.parent / "agents" / "openai.yaml"  # Codex's equivalent
+    if oa.exists() and re.search(r"allow_implicit_invocation:\s*false", oa.read_text(errors="replace")):
+        user_only = True
     return desc, body, user_only
 
 
@@ -83,10 +106,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("names", nargs="*")
     ap.add_argument("--project-dir", default=".")
+    ap.add_argument("--skills-dir", action="append", default=[], help="extra folder of skill folders")
     args = ap.parse_args()
 
     seen = {}
-    for name, src, d in skill_dirs(Path(args.project_dir).resolve()):
+    for name, src, d in skill_dirs(Path(args.project_dir).resolve(), args.skills_dir):
         seen.setdefault(name, (src, d))  # project shadows user
 
     wanted = set(args.names)
@@ -111,7 +135,8 @@ def main():
               "in every session and agent (built-in skills come on top).\n"
               f"desc = listing cost; body = added when the reader invokes the skill; "
               f"refs = most it can load on demand. ~{CHARS_PER_TOKEN} chars/token.\n"
-              "* = disable-model-invocation: only the user can run it (/name), not listed, no model can invoke it.")
+              "* = disable-model-invocation or Codex allow_implicit_invocation: false: only the user can run it, "
+              "no model can invoke it.")
         return
 
     for name, src, d, desc, b, r, lt in rows:

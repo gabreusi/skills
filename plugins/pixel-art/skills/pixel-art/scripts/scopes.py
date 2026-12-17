@@ -4,14 +4,18 @@ Three scopes, read in this order (later wins for the same key or id):
   plugin   the installed skill folders; read-only at run time (replaced on every plugin update)
   user     PIXEL_ART_HOME, else CLAUDE_PLUGIN_DATA, else the plugin data folder derived from the
            install path (~/.claude/plugins/data/<plugin>-<marketplace>/), else
-           ${XDG_DATA_HOME:-~/.local/share}/pixel-art/
+           ${XDG_DATA_HOME:-~/.local/share}/pixel-art/ -- except that, with XDG_DATA_HOME unset and
+           no ~/.local/share/pixel-art/ yet, an existing Claude Code data folder of this plugin is
+           used, so another agent on the machine (Codex, Gemini CLI, ...) shares the user's settings,
+           rules and exemplars
   project  the nearest `.pixel-art/` folder from the working directory upward (PIXEL_ART_PROJECT
            names it explicitly); new ones are created at CLAUDE_PROJECT_DIR, else the git root,
            else the working directory
 
 CLAUDE_PLUGIN_DATA is substituted in skill bodies but is not in the environment of Bash commands
 (Claude Code docs, plugins reference, "Where each variable resolves"), so SKILL.md passes it as
-PIXEL_ART_HOME=${CLAUDE_PLUGIN_DATA}. Each scope folder holds:
+PIXEL_ART_HOME=${CLAUDE_PLUGIN_DATA}. Any other agent leaves the text as it is and the shell expands it
+to an empty value, which counts as unset. Each scope folder holds:
   config.yaml                    mode (manual unless set), PixelLab call cap, default sizes and palette,
                                  and `output`: where work folders and finished pieces go, in which formats
   library/entries/<topic>/*.md   overlay rules, ids `local/<topic>/<slug>`
@@ -57,7 +61,7 @@ LIST_KEYS = ("output.formats", "output.scales")
 PATH_KEYS = ("output.work_dir", "output.export_dir")
 
 # Every key a user may set, with what it means: `mode.py keys` prints this beside the value in force,
-# so /pixel-art:config and /pixel-art:setup explain the keys from one place.
+# so the pixel-art-config and pixel-art-setup skills explain the keys from one place.
 KEYS = {
     "mode": "pipeline: manual (the skill draws by hand), pixellab (PixelLab generates on every request) or ask",
     "pixellab.max_calls_per_request": "PixelLab calls one request may make before it asks; 0: never call",
@@ -94,6 +98,15 @@ def _plugin_data_from_install(here: Path) -> Path | None:
     return None
 
 
+def _claude_data_folder(home: Path) -> Path | None:
+    """An existing ~/.claude/plugins/data/pixel-art-<marketplace>/ that holds the user's data; with
+    several, the one changed last."""
+    base = home / ".claude" / "plugins" / "data"
+    found = [p for p in base.glob(f"{PLUGIN}-*") if p.is_dir()
+             and any((p / n).exists() for n in ("config.yaml", "library", "exemplars", "constructions"))]
+    return max(found, key=lambda p: p.stat().st_mtime) if found else None
+
+
 def user_dir(env=None, here: Path | None = None) -> tuple[Path, str]:
     """The user-scope folder and how it was chosen."""
     env = os.environ if env is None else env
@@ -104,8 +117,15 @@ def user_dir(env=None, here: Path | None = None) -> tuple[Path, str]:
     derived = _plugin_data_from_install(here or Path(__file__))
     if derived is not None:
         return derived, "plugin data folder (derived from the install path)"
-    xdg = env.get("XDG_DATA_HOME") or str(Path(env.get("HOME", str(Path.home()))) / ".local/share")
-    return Path(xdg).expanduser() / PLUGIN, "XDG data folder (not run from an installed plugin)"
+    home = Path(env.get("HOME", str(Path.home()))).expanduser()
+    if env.get("XDG_DATA_HOME"):
+        return Path(env["XDG_DATA_HOME"]).expanduser() / PLUGIN, "XDG data folder (not run from an installed plugin)"
+    xdg = home / ".local" / "share" / PLUGIN
+    if not xdg.exists():
+        claude = _claude_data_folder(home)
+        if claude is not None:
+            return claude, "Claude Code data folder of this plugin (shared with other agents)"
+    return xdg, "XDG data folder (not run from an installed plugin)"
 
 
 def project_dir(env=None, cwd: Path | None = None) -> Path | None:

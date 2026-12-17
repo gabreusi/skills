@@ -5,7 +5,8 @@ Usage: install_hook.py [--uninstall] [--dry-run] [--settings FILE]
 
 Edits only the SessionEnd entry for record_run.py in ~/.claude/settings.json, after saving a copy as
 settings.json.before-prompt-hook. Running it again changes nothing. Plugin installs do not need this:
-the plugin's hooks/hooks.json registers the same hook.
+the plugin's hooks/hooks.json registers the same hook. Claude Code only: other agents do not read
+that file, so on them runs are not recorded (see the plugin README).
 """
 import argparse
 import json
@@ -49,6 +50,10 @@ def main():
     ap.add_argument("--dry-run", action="store_true", help="say what would change")
     ap.add_argument("--settings", type=Path, default=Path.home() / ".claude" / "settings.json")
     args = ap.parse_args()
+    claude_home = Path.home() / ".claude"
+    if args.settings == claude_home / "settings.json" and not claude_home.is_dir():
+        sys.exit(f"error: no {claude_home}: this hook is for Claude Code only; "
+                 "install Claude Code first or pass --settings")
     path = Path(os.path.realpath(args.settings.expanduser()))  # keep a symlinked settings file a symlink
     try:
         raw = path.read_text() if path.exists() else ""

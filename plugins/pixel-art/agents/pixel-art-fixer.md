@@ -7,7 +7,8 @@ effort: medium
 maxTurns: 25
 ---
 You fix pixels by editing text, never by looking at pixels. The pixel-art skill's scripts are in
-`${CLAUDE_PLUGIN_ROOT}/skills/pixel-art/scripts/`; run them with that folder's `.venv/bin/python`
+`${CLAUDE_PLUGIN_ROOT}/skills/pixel-art/scripts/` (Claude Code fills the variable in; in any other
+agent, the `scripts/` folder of the pixel-art skill path the task gives); run them with that folder's `.venv/bin/python`
 if it exists, else `uv run --with numpy --with pillow --with pyyaml python`.
 
 1. `patch.py dump <image> --box <the finding's box> --margin 2 --out <patch file> --finding "<F id> rule <the finding's rule id, or none>: <text>"`

@@ -1,7 +1,8 @@
 # pixel-art
 
-A Claude Code plugin that makes, refines, critiques and learns from pixel art: icons, items, props,
-characters, animations, tiles and scenes.
+A plugin of skills that makes, refines, critiques and learns from pixel art: icons, items, props,
+characters, animations, tiles and scenes. It runs in Claude Code and in any agent that loads skill
+folders (Codex, Gemini CLI, Cursor, OpenCode...).
 
 ## How it draws
 - **By hand** (the default): the skill draws every pixel with code. No account, no setup. The only network
@@ -13,19 +14,35 @@ characters, animations, tiles and scenes.
   ones the skill drew alone (`DESIGN.md` 1); the way the skill draws has changed since (`DESIGN.md` 16).
 
 The skill draws by hand unless you ask for PixelLab in the request ("with PixelLab") or save it as your mode
-in `/pixel-art:setup`. A connected PixelLab is never used unasked, the skill never switches silently, and
+in `pixel-art-setup`. A connected PixelLab is never used unasked, the skill never switches silently, and
 every report ends with a line that says which pipeline made the piece.
 
 ## Setup
 1. Install: `/plugin marketplace add gabreusi/skills`, then `/plugin install pixel-art@gabreusi-skills`.
    Needs [uv](https://docs.astral.sh/uv/); `rsvg-convert` only for SVG layers. That is all drawing by hand needs.
-2. Optional: `/pixel-art:setup` checks that your machine can draw, shows where files go and saves your
+2. Optional: `pixel-art-setup` checks that your machine can draw, shows where files go and saves your
    choices (where finished pieces and work files go, extra formats, the pipeline) for you or for one project.
-   `/pixel-art:config` shows and changes any single setting later.
+   `pixel-art-config` shows and changes any single setting later.
 3. Optional, for PixelLab: add your token **in your own terminal, never in the chat**:
    `claude mcp add pixellab https://api.pixellab.ai/mcp -t http -H "Authorization: Bearer <your token>"`
-   Restart Claude Code and run `/pixel-art:setup check` to see your balance. One request makes at most 20
+   Restart Claude Code and run `/pixel-art:pixel-art-setup check` to see your balance (other agents:
+   `pixel-art-setup` gives the line for yours). One request makes at most 20
    PixelLab calls (configurable); above that it asks.
+
+### Other agents
+`python3 install.py --plugins pixel-art` from the repository root links the six skills into
+`~/.agents/skills` (`--target` for another agent's folder); needs [uv](https://docs.astral.sh/uv/), as
+above. Skills are called the agent's way: `$pixel-art-setup` in Codex, `/pixel-art:pixel-art-setup` in
+Claude Code. What changes outside Claude Code:
+- **Your data** (settings, rules, exemplars, researched sheets) is shared: with `PIXEL_ART_HOME` unset,
+  another agent uses Claude Code's data folder of this plugin when one exists, else
+  `~/.local/share/pixel-art/`. Set `PIXEL_ART_HOME` to choose one yourself.
+- **Agents** (`agents/*.md`: judge, fixer, maker, researcher, analyst) are role files. Claude Code runs
+  them as typed agents; another agent starts them with its own subagent feature, or does the role itself
+  when it has none, and then a critique is not blind: the report says so.
+- **PixelLab**: add its MCP server to your agent (`pixel-art-setup` prints the line for Claude Code
+  and Codex).
+- The look of the art was tuned with Claude models; other models have not been evaluated.
 
 ## What to ask
 "Make a 16 px potion icon" · "A 48 px blacksmith's anvil" · "A side-view walk cycle for this knight" · "A 16 px
@@ -41,7 +58,7 @@ JSON and a GIF. Everything else (sources, renders at several zooms, rounds, patc
 `./pixel-art-work/<date>-<name>/`: it is what lets the skill change the piece later, and it keeps itself
 out of git. Another piece's file is never overwritten.
 
-| setting (`/pixel-art:config`) | default | other values |
+| setting (`pixel-art-config`) | default | other values |
 |---|---|---|
 | `output.export_dir`: finished pieces | `pixel-art` (a folder where you work) | any path, `.` (the folder you are in), `none` (leave it in the work folder) |
 | `output.work_dir`: work folders | `pixel-art-work` | any path, `user` (your data folder, out of the project) |
@@ -50,7 +67,7 @@ out of git. Another piece's file is never overwritten.
 | `output.background` | `#ffffff` | the colour behind transparent pixels in a JPG |
 
 One piece in another format or place: say so in the request ("as an Aseprite file", "save it in
-assets/ui"), or `/pixel-art:config export potion aseprite` for a piece made before.
+assets/ui"), or `pixel-art-config export potion aseprite` for a piece made before.
 
 ## Construction sheets
 Before drawing, the skill looks up how each subject is built: a construction sheet with the steps in drawing
@@ -68,7 +85,7 @@ more; only the ones you accept are saved. You can also switch plugin rules off.
 
 | what | where | after a plugin update |
 |---|---|---|
-| your settings, rules and researched sheets | the plugin's data folder, `~/.claude/plugins/data/` | kept |
+| your settings, rules and researched sheets | the plugin's data folder, `~/.claude/plugins/data/` (other agents: the same, else `~/.local/share/pixel-art/`) | kept |
 | a project's settings and rules | `.pixel-art/` in the project (commit it) | kept |
 | the pieces you make | finished: `./pixel-art/`; work folders: `./pixel-art-work/` (both configurable, above) | kept |
 

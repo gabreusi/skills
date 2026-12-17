@@ -15,13 +15,13 @@ For a first session with the plugin. Nothing here needs an account: the skill dr
      (`.pixel-art/`). Plugin updates never touch either.
 3. **Next:** a sprite, a prop, a scene, an animation, tiles or a set (`INDEX.md`); "critique this"
    (`critique-a-piece.md`), "study this piece" (`study-a-piece.md`), "show my rules" (`my-library.md`).
-4. **Setup and config, optional.** `/pixel-art:setup` checks that the machine can draw, shows where
+4. **Setup and config, optional.** `pixel-art-setup` checks that the machine can draw, shows where
    files go and asks the few choices most people make: where finished pieces and work files go, extra
-   formats (Aseprite, JPG, WebP), the default pipeline. `/pixel-art:config` shows and changes any single
+   formats (Aseprite, JPG, WebP), the default pipeline. `pixel-art-config` shows and changes any single
    setting later, for the user or for one project, and exports an older piece again in another format.
    Setup is also where PixelLab is connected, for those who want that option: the user adds the token in
-   their own terminal with the `claude mcp add pixellab ...` line setup prints, restarts, then
-   `/pixel-art:setup check` (shows the credit balance). The skill never sees the token.
+   their own terminal with the line setup prints for their agent (`claude mcp add ...`, `codex mcp add ...`), restarts, then
+   `pixel-art-setup check` (shows the credit balance). The skill never sees the token.
 5. **One with PixelLab** (only if connected, and only when asked): "Make a 32 px potion icon with
    PixelLab" runs `object-pixellab.md`. PixelLab calls cost credits: the plan shows how many calls it will
    make against the cap (default 20 per request) before the first one. It ends with `Made with PixelLab,

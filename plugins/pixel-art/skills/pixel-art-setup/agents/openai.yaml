@@ -1,0 +1,5 @@
+interface:
+  display_name: "Pixel art setup"
+  short_description: "Check the machine and choose where pixel art goes"
+policy:
+  allow_implicit_invocation: false

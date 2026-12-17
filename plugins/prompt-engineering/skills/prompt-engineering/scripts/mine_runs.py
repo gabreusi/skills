@@ -7,6 +7,7 @@ Writes a local Markdown report (default ~/.claude/prompt-mining/YYYY-MM-DD-repor
 per executed or done prompt, the follow-up messages typed in each run: counts, short redacted
 excerpts and the transcript path. Prints counts and the report path only. Tool results, system
 reminders, notifications, slash-command wrappers and subagent traffic are left out.
+Reads Claude Code transcripts (~/.claude/projects); with none it says so and reports only ledger runs.
 """
 import argparse
 import os
@@ -96,6 +97,9 @@ def main():
     print(f"prompts with a run: {len(ran)} of {sum(p['managed'] for p in prompts)}")
     print(f"runs: {runs} | follow-up messages: {follow} | runs omitted by the cap: {omitted}")
     print(f"report: {out} ({out.stat().st_size} bytes)")
+    note = lib.no_transcripts_note(args.projects_dir)
+    if note:
+        print(note)
 
 
 if __name__ == "__main__":

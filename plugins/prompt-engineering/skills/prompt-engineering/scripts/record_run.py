@@ -7,6 +7,8 @@ Reads the hook's JSON from stdin (transcript_path, cwd), matches that one transc
 folders of the home folder, of every folder the session worked in, of every prompt it was asked to
 execute and of every root already in the ledger, then appends path, match kind, date and transcript to
 ~/.claude/prompt-runs.jsonl. Stores no message text. Never moves a prompt: executed is not done.
+Claude Code only: other agents have no such hook or transcript. By hand, for one Claude Code transcript:
+  echo '{"transcript_path": "<file>.jsonl"}' | record_run.py
 """
 import argparse
 import json
@@ -22,11 +24,16 @@ def main():
     ap.add_argument("--ledger", type=Path, help="default ~/.claude/prompt-runs.jsonl")
     args = ap.parse_args()
     ledger = args.ledger or lib.ledger_path()
+    if sys.stdin.isatty():
+        sys.exit("error: expected Claude Code's SessionEnd hook JSON on stdin; see --help")
     try:
         data = json.load(sys.stdin)
         transcript = Path(data["transcript_path"]).expanduser()
     except (ValueError, KeyError, TypeError):
         sys.exit("error: expected hook JSON with transcript_path on stdin")
+    if not transcript.is_file():
+        print(f"no transcript at {transcript}: nothing recorded", file=sys.stderr)
+        return
     messages = lib.read_session(transcript)
     if not messages:
         return

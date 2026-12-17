@@ -1,0 +1,5 @@
+interface:
+  display_name: "Pixel art analysis batch"
+  short_description: "Analyze a collection of pixel-art references"
+policy:
+  allow_implicit_invocation: false

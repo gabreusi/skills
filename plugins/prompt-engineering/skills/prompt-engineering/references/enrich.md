@@ -17,7 +17,7 @@ Read this on every run (Workflow step 4). It turns a request into the prompt the
 |---|---|---|
 | Follows from the request; the user would say "obviously" | `<requirements>` | Leaving it out would give a result the user rejects |
 | A decision the request left open, with one sensible answer | `<requirements>` or `<constraints>`, and listed in the chat summary as an assumption | Changes the result, but asking would waste the user's time |
-| A decision with several sensible answers that change the result a lot | Ask the user (AskUserQuestion) before drafting | The prompt would be wrong half the time if you guess |
+| A decision with several sensible answers that change the result a lot | Ask the user before drafting (Claude Code: AskUserQuestion; elsewhere: one message with numbered options) | The prompt would be wrong half the time if you guess |
 | A trap, gotcha or way the agent is likely to fail | `<pitfalls>` | Specific to this task, repo or model |
 | A way to prove it worked | `<verification>` | Runnable or inspectable, with the evidence to report |
 | Widens scope: a feature, an extra deliverable, an alternative approach | `<ideas>` | The task succeeds without it |
@@ -87,9 +87,9 @@ Keep the user's own domain names (project terms, character names, file names) ex
 
 ## Ideas mode
 
-Triggered by `/prompt-engineering ideias <request>`.
+Triggered when the arguments start with `ideias` or `ideas` (Claude Code: `/prompt-engineering:prompt-engineering ideias <request>`).
 
 1. Do Workflow steps 1 to 3 (artifact, intent, facts).
 2. Generate 8 to 15 ideas grouped by kind (product, robustness, approach, future). To avoid the obvious, use the Verbalized Sampling method of the `creativity` skill, if installed: sample candidates across the probability range and keep the low-probability ones that still serve the intent.
-3. Ask with AskUserQuestion (multiSelect; at most 4 questions of up to 4 options, so group or keep the strongest). Each option's description says what it adds and costs.
+3. Ask the user to pick (Claude Code: AskUserQuestion, multiSelect; at most 4 questions of up to 4 options, so group or keep the strongest; elsewhere: one message listing the ideas by number, answered with the numbers). Each option's description says what it adds and costs.
 4. Chosen ideas become requirements; strong unchosen ones may stay in `<ideas>`; rejected ones are dropped. Continue the default workflow from step 4.

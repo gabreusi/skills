@@ -1,0 +1,5 @@
+interface:
+  display_name: "Pixel art library"
+  short_description: "Query the pixel-art craft rules"
+policy:
+  allow_implicit_invocation: false

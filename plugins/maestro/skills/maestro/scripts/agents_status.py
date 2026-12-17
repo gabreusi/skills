@@ -3,8 +3,9 @@
 
 Usage: agents_status.py [--hours N] [--project-dir PATH]
 
-Reads Claude Code's subagent transcripts (~/.claude/projects/<slug>/<session>/subagents/)
-and prints, per agent: state, idle time, context size, and a recommendation.
+Claude Code only: reads Claude Code's subagent transcripts (~/.claude/projects/<slug>/<session>/subagents/)
+and prints, per agent: state, idle time, context size, and a recommendation. With no transcripts
+(another host, or no workers yet) it says so and exits 0; resume from git status and progress files.
 The decision rule lives in SKILL.md ("Resuming after a break"); this only measures.
 """
 import argparse
@@ -50,6 +51,10 @@ def main():
     slug = re.sub(r"[^A-Za-z0-9]", "-", str(Path(args.project_dir).resolve()))
     root = Path.home() / ".claude" / "projects" / slug
     cutoff = time.time() - args.hours * 3600
+    if not root.is_dir():
+        print(f"no Claude Code transcripts for this project ({root}). This script reads Claude Code's files only; "
+              "on other hosts, resume from git status, the plan file and the progress files.")
+        return
     files = [f for f in root.glob("*/subagents/agent-*.jsonl") if f.stat().st_mtime >= cutoff]
     if not files:
         print(f"no subagent transcripts in the last {args.hours:g}h under {root}")

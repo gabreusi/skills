@@ -9,6 +9,16 @@ The goal is a complete, robust prompt that a capable model with none of this con
 
 Tokens still matter, but only filler gets cut (generic advice, repetition, text the reader can fetch). Substance stays: task-specific caveats, decisions, acceptance criteria, verification. Sources: [references/evidence.md](references/evidence.md); read it only when the user asks why.
 
+## Host
+
+The prompts target Claude Code and Claude models, but any agent that loads Agent Skills can run this skill. A prompt for another agent (e.g. Codex's AGENTS.md) follows the same structure; the model notes are Claude's.
+
+- `${CLAUDE_SKILL_DIR}` and `<skill-dir>`: the folder this SKILL.md is in. Claude Code fills the variable; elsewhere use that path. Scripts need only `python3`.
+- Arguments: the text after the command (Claude Code: `/prompt-engineering:prompt-engineering <request>`, or `/prompt-engineering` when installed as a skill folder); elsewhere, the user's request.
+- Ask the user in one question (Claude Code: AskUserQuestion, multiSelect where stated; elsewhere: one message with numbered options, answered with the numbers).
+- Scratchpad: Claude Code's session scratchpad; elsewhere a temporary folder outside the repository.
+- Run evidence for `status` and `mine` comes from Claude Code transcripts (`~/.claude/projects/`) and the ledger its SessionEnd hook writes. Other hosts produce neither, so their runs are not recorded and their prompts stay "pending (no evidence)"; `move`, `clean` and the rest of the skill work unchanged.
+
 ## Standards (every run, no exceptions)
 
 1. **Language: English.** The whole prompt is in English: tags, instructions, ideas. Add no line about which language the reader should answer in. Only quoted data keeps its own language (UI copy, captions, an email to answer, dialogue), inside a data tag.
@@ -19,26 +29,26 @@ Tokens still matter, but only filler gets cut (generic advice, repetition, text 
      An optional one-line role sentence may precede the tags. Inside tags write prose and `-` lists: no `#` headings, no bold. Data gets its own descriptive tag (`<customer_email>`, `<error_log>`), placed in `<context>` or `<materials>`. Invent no other section tags.
    - CLAUDE.md, SKILL.md, agent definition, slash command: Markdown, their native format. Use XML inside them only for data and examples.
 3. **The request is not content.** Never quote, translate or paraphrase the request sentence by sentence, and never put it in a tag (`<user_request>`, `<original_prompt>`, `<review>`...). Copy literally only true data the user supplied: numbers, exact strings, file names, an email or log to process. Everything else is rebuilt from the intent.
-4. **Location: the repository.** Write to `<git root of cwd>/.prompts/YYYY-MM-DD-<slug>.md` (create the folder; if the name exists there or in its `done/`, append `-2`). Outside a git repo, use `~/.prompts/YYYY-MM-DD-<slug>.md`. Never `/tmp` or the scratchpad. Don't commit it or touch `.gitignore`. Exceptions: the user asks for no file (deliver in chat only), or you loaded this skill yourself to brief your own subagent (send the brief to the Agent tool, no file, no `<ideas>`). When improving an existing prompt file, write the new version in place unless the user asks for a copy.
+4. **Location: the repository.** Write to `<git root of cwd>/.prompts/YYYY-MM-DD-<slug>.md` (create the folder; if the name exists there or in its `done/`, append `-2`). Outside a git repo, use `~/.prompts/YYYY-MM-DD-<slug>.md`. Never `/tmp` or the scratchpad. Don't commit it or touch `.gitignore`. Exceptions: the user asks for no file (deliver in chat only), or you loaded this skill yourself to brief your own subagent (send the brief to the subagent; Claude Code: the Agent tool; other hosts: their subagent feature; no file, no `<ideas>`). When improving an existing prompt file, write the new version in place unless the user asks for a copy.
 5. **Delivery: path and summary, at most 8 lines,** in the conversation's language: the path; how to run it (`claude "$(cat .prompts/<file>)"` or "Execute `.prompts/<file>`"); size (`wc -c` / 2.3 tokens) and estimated run cost if delegated; the 3 to 5 most important things you added that the user did not ask for; assumptions to confirm. Show the full prompt only when asked.
 
 ## Modes
 
-- **Default** (`/prompt-engineering <request>`): full workflow with automatic enrichment. A request that names an existing prompt file means: improve that file under the same standards.
-- **`ideias`** (first word of the arguments is `ideias` or `ideas`): before drafting, run the deep idea pass in [references/enrich.md](references/enrich.md) ("Ideas mode"), let the user pick with AskUserQuestion, then continue the default workflow with their picks as requirements.
+- **Default** (the skill run with a request): full workflow with automatic enrichment. A request that names an existing prompt file means: improve that file under the same standards.
+- **`ideias`** (first word of the arguments is `ideias` or `ideas`): before drafting, run the deep idea pass in [references/enrich.md](references/enrich.md) ("Ideas mode"), let the user pick in one question (see Host), then continue the default workflow with their picks as requirements.
 - **`status`**, **`clean`** (or `limpar`), **`mine`** (or `minerar`): list saved prompts and move confirmed ones to `done/`; delete confirmed finished ones; draw lessons from past runs. A word counts as a mode only when it is the whole argument or is followed only by options (`--all`, `--root <path>`); "clean up the project code" or "status page for my app" are ordinary requests. In these modes read only [references/manage.md](references/manage.md) and skip the workflow.
 
 ## Workflow
 
 1. **Artifact and reader.** Identify them and read only that template (table below). Ask the user only when the answer changes the prompt materially; otherwise decide and list it as an assumption.
 2. **Intent.** Write down for yourself, not in the prompt: the outcome, why the user wants it, who it serves, what done looks like, and what they would be disappointed by.
-3. **Facts.** First run `python3 ${CLAUDE_SKILL_DIR}/scripts/collect_facts.py <root>`, and read the profile it reports ("Project profile"), re-checking every path and command the profile names. Then collect the real paths, commands, names, conventions and known gotchas from the repo (CLAUDE.md, the files involved, recent commits) and the conversation (failures already seen). An invented path becomes a confident mistake.
+3. **Facts.** First run `python3 ${CLAUDE_SKILL_DIR}/scripts/collect_facts.py <root>`, and read the profile it reports ("Project profile"), re-checking every path and command the profile names. Then collect the real paths, commands, names, conventions and known gotchas from the repo (CLAUDE.md or AGENTS.md, the files involved, recent commits) and the conversation (failures already seen). An invented path becomes a confident mistake.
 4. **Enrich.** Read [references/enrich.md](references/enrich.md) and apply every lens. Safe additions become requirements, pitfalls and checks. Scope-widening additions go to `<ideas>` (3 to 7).
 5. **Skills.** If the reader has the Skill tool and an installed skill might fit, run `python3 ${CLAUDE_SKILL_DIR}/scripts/skill_catalog.py <name>` and apply [references/skills.md](references/skills.md). Most prompts need none.
 6. **Size** delegated work ([templates/brief.md](references/templates/brief.md), "Budget") and split it if it passes the ceiling.
 7. **Draft** in the standard format, following the principles below.
 8. **Trace** (not in the prompt). For each point of the request, name what the prompt added: a reason, an observable criterion, an edge case, a repo pointer or a check. A point with nothing added is an echo: rewrite it. Then confirm every enrichment lens produced something or was judged irrelevant.
-9. **Lint and audit.** Save the request to a file in the scratchpad and run `python3 ${CLAUDE_SKILL_DIR}/scripts/lint_prompt.py <prompt> --kind <task|brief|api|md> --source <request file> --root <repo>`. Fix every WARN that is not a path the prompt itself creates, audit against the checklist, then fix and lint again.
+9. **Lint and audit.** Save the request to a file in the scratchpad (see Host) and run `python3 ${CLAUDE_SKILL_DIR}/scripts/lint_prompt.py <prompt> --kind <task|brief|api|md> --source <request file> --root <repo>`. Fix every WARN that is not a path the prompt itself creates, audit against the checklist, then fix and lint again.
 10. **Save and deliver** following Standards 4 and 5. If the run surfaced a durable project fact, propose it as a profile line.
 
 | Artifact | Reader | Read only |
@@ -60,7 +70,7 @@ When improving an existing prompt, read all of it first, and keep its facts (pat
 
 ## Token economy
 
-A prompt is paid for on every turn of every reader that has it in context. Delegation adds a fixed floor: on this machine (2026-11-26, evidence M1) ~80k tokens for a subagent and ~100k for a main session, plus ~0.9k per tool call, and text costs ~1 token per 2.3 characters. Run `python3 ${CLAUDE_SKILL_DIR}/scripts/calibrate.py` (add `--record`) to measure instead.
+A prompt is paid for on every turn of every reader that has it in context. Delegation adds a fixed floor: on this machine (2026-11-26, evidence M1) ~80k tokens for a subagent and ~100k for a main session, plus ~0.9k per tool call, and text costs ~1 token per 2.3 characters. Run `python3 ${CLAUDE_SKILL_DIR}/scripts/calibrate.py` (add `--record`) to measure instead; it reads Claude Code transcripts, and without them these figures stand.
 
 - Point, don't paste: `path:lines`, an existing pattern, a command. Paste only what the reader can't fetch.
 - Cap what the reader pulls in: name files and line ranges; send long command output to a file read with grep or tail.

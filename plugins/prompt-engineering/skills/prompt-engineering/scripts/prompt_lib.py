@@ -53,7 +53,16 @@ def home():
 
 
 def default_projects_dir():
+    """Claude Code's transcripts; other agents keep none there."""
     return home() / ".claude" / "projects"
+
+
+def no_transcripts_note(projects_dir):
+    """A line explaining missing run evidence when the transcripts folder is absent, else None."""
+    if Path(projects_dir).is_dir():
+        return None
+    return (f"note: no Claude Code transcripts at {projects_dir}. Run evidence comes from them and from the "
+            "ledger of Claude Code's SessionEnd hook; runs in other agents are not recorded.")
 
 
 def git_root(path):

@@ -9,6 +9,7 @@ Usage: prompt_status.py [status] [--root PATH ...] [--all] [--projects-dir PATH]
 Folders read per root: .prompts/ and the legacy .claude/prompts/, each with its done/.
 The default root is the git root of the current directory, or the home folder outside a repository.
 --all adds every root with prompt folders among the working directories found in transcripts.
+Transcripts are Claude Code's (~/.claude/projects); without them, only the hook's ledger gives run evidence.
 move and delete change files: run them only for files the owner selected and confirmed.
 """
 import argparse
@@ -55,6 +56,9 @@ def status(args):
     dates = [m[0]["date"] for _, m in sessions if m and m[0]["date"]]
     print(f"transcripts searched: {len(sessions)} under {short(args.projects_dir)}"
           + (f", oldest message {min(dates)}" if dates else ""))
+    note = lib.no_transcripts_note(args.projects_dir)
+    if note:
+        print(note)
     print("pending = no evidence of a run found, which does not prove it was not run "
           "(deleted transcripts, pasted or run elsewhere).")
     for root in roots:

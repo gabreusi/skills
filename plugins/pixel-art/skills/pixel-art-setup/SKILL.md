@@ -1,5 +1,5 @@
 ---
-name: setup
+name: pixel-art-setup
 description: Optional first-time setup of the pixel-art plugin - checks that this machine can draw, shows where files go, lets the user choose where finished pieces and work files go and in which formats (png, gif, aseprite, jpg, webp), saves a default pipeline, and connects and checks PixelLab for those who want that option.
 disable-model-invocation: true
 argument-hint: "[check]"
@@ -9,22 +9,28 @@ argument-hint: "[check]"
 
 Optional: with no setup the pixel-art skill draws by hand, keeps its work files in `./pixel-art-work/`
 and copies the finished piece to `./pixel-art/`. Setup checks the machine, shows those places, saves
-other choices and checks PixelLab access. One setting at a time, later: `/pixel-art:config`.
+other choices and checks PixelLab access. One setting at a time, later: `pixel-art-config`.
 
-Never ask for, read, store or print a PixelLab token, and never open `~/.claude.json` or `.mcp.json`
-(they hold it): the user adds the token in their own terminal.
+Never ask for, read, store or print a PixelLab token, and never open the agent's MCP settings
+(`~/.claude.json`, `.mcp.json`, `~/.codex/config.toml` and the like: they hold it): the user adds the
+token in their own terminal.
 
-Commands (`S` = `${CLAUDE_PLUGIN_ROOT}/skills/pixel-art/scripts`):
+Commands (`S` = the pixel-art skill's scripts: `${CLAUDE_PLUGIN_ROOT}/skills/pixel-art/scripts` in
+Claude Code; in any other agent `<this folder's real path>/../pixel-art/scripts`):
 - `MODE` = `PIXEL_ART_HOME=${CLAUDE_PLUGIN_DATA} uv run --with pyyaml python S/mode.py`
 - `DOCTOR` = `PIXEL_ART_HOME=${CLAUDE_PLUGIN_DATA} uv run --with numpy --with pillow --with pyyaml python S/doctor.py`
 
-Run both from the folder the session started in: relative folders are resolved from there. PixelLab
-tools are present when your tool list has tools named `mcp__pixellab__*`.
+`${CLAUDE_PLUGIN_DATA}` is filled in by Claude Code only; elsewhere it expands to nothing and the
+scripts find the data folder themselves. Run both from the folder the session started in: relative
+folders are resolved from there. PixelLab tools are present when your tool list has the PixelLab MCP
+server's tools (Claude Code: `mcp__pixellab__*`). Questions below are asked with the host's question
+tool (Claude Code: AskUserQuestion); with none, in one message, questions numbered and options lettered,
+and wait for the answer.
 
 ## With the argument `check`
 No questions. Run `DOCTOR --tools <yes|no>` and `MODE resolve --tools <yes|no>`. If PixelLab tools are
-present, call the PixelLab balance tool (`mcp__pixellab__get_balance`, or the tool whose name says
-balance) and report the balance. Give the user the doctor's `FAIL` and `warn` lines as they are, its
+present, call the PixelLab balance tool (`get_balance` on the PixelLab server, or the tool whose name
+says balance) and report the balance. Give the user the doctor's `FAIL` and `warn` lines as they are, its
 last line, where work folders and finished pieces go, and the resolver's mode, reason and report line.
 Stop.
 
@@ -39,7 +45,7 @@ Stop.
 2. **Where things stand.** `MODE where` and `MODE keys`. Tell the user in a few lines, not as a dump:
    the pipeline, where work folders go, where finished pieces go, the formats and scales, and which of
    those are defaults and which they saved before (`MODE keys` names the scope of each value).
-3. **Ask**, in one AskUserQuestion call with these four questions. Mark the option in force now by
+3. **Ask**, in one question call (or one message) with these four questions. Mark the option in force now by
    ending its label with "(current)".
    - **Pipeline**: "By hand (Recommended)" (the skill draws by code; no account; PixelLab still runs on
      a request that says "with PixelLab", if it is connected) · "PixelLab" (it generates on every
@@ -53,7 +59,7 @@ Stop.
    - **Work files** (sources, renders at several zooms, rounds: needed to change a piece later):
      "pixel-art-work/ here (Recommended)" (visible, next to the art, kept out of git by its own
      `.gitignore`) · "Hidden: .pixel-art-work/" (the same, out of sight in file listings) · "Out of the
-     project" (your data folder; only the finished piece appears in the project, and Claude Code may ask
+     project" (your data folder; only the finished piece appears in the project, and the agent may ask
      before writing files there).
    - **Extra formats**, multi-select, besides PNG and a GIF for an animation: "None: PNG and GIF are
      enough (Recommended)" · "Aseprite (.aseprite)" (layers, frames and palette, to keep editing in
@@ -82,14 +88,18 @@ Stop.
    as an option?"; skip the question if they chose "PixelLab": then it is needed).
    - Tools present: call the balance tool and report the balance; say the call cap per request (default
      20; `MODE set --scope ... pixellab.max_calls_per_request N`).
-   - Tools absent: tell the user to get their token from their PixelLab account page and run, in
-     their own terminal (not in this chat):
-     `claude mcp add pixellab https://api.pixellab.ai/mcp -t http -H "Authorization: Bearer <their token>"`
-     (add `-s user` to use it in every project). Then restart Claude Code (or reconnect with
-     `/mcp`) and run `/pixel-art:setup check`. With "PixelLab" as the default, do not continue until
+   - Tools absent: tell the user to get their token from their PixelLab account page and add the
+     server `https://api.pixellab.ai/mcp` (streamable HTTP, header `Authorization: Bearer <token>`) to
+     their agent, in their own terminal (not in this chat). The line for the agent you run in:
+     - Claude Code: `claude mcp add pixellab https://api.pixellab.ai/mcp -t http -H "Authorization: Bearer <their token>"`
+       (add `-s user` to use it in every project).
+     - Codex: put `export PIXELLAB_TOKEN=<their token>` in their shell profile, then
+       `codex mcp add pixellab --url https://api.pixellab.ai/mcp --bearer-token-env-var PIXELLAB_TOKEN`.
+     - Another agent: its MCP settings, with that URL and header; its documentation says where.
+     Then restart the agent session (Claude Code can reconnect with `/mcp`) and run `pixel-art-setup check`. With "PixelLab" as the default, do not continue until
      they have.
 7. **End** with `MODE where` and `MODE resolve --tools <yes|no>`: tell the user where the next piece's
    files will go, in which formats, and the resolver's report line (which pipeline the next request
    uses). Then two lines: a first request to try ("Make a 16 px potion icon"), and that
-   `/pixel-art:config` changes any single setting later (scales, the JPG background, numbered frames,
+   `pixel-art-config` changes any single setting later (scales, the JPG background, numbered frames,
    default size and palette, research).

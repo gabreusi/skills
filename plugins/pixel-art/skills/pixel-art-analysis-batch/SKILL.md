@@ -13,7 +13,9 @@ Options: `--parallel N` is how many analyses run at the same time (default 1, at
 
 Why one at a time by default: usage limits are per time window, so running analyses in parallel does not fit more work in a window, it only spends it faster, and when the limit hits every analysis in flight stops halfway. With one at a time, at most one analysis is left unfinished.
 
-`T` stands for `uv run --quiet ${CLAUDE_SKILL_DIR}/../pixel-art-analysis/scripts/measure_art.py`; write the full command in every shell call (variables do not persist, and zsh does not split them into words).
+`T` stands for `uv run --quiet ${CLAUDE_SKILL_DIR}/../pixel-art-analysis/scripts/measure_art.py`; write the full command in every shell call (variables do not persist, and zsh does not split them into words). `${CLAUDE_SKILL_DIR}` is this skill's folder: Claude Code fills it in; any other agent writes this folder's real path (`realpath`) in its place.
+
+**Other agents.** The steps name Claude Code's tools (the Agent tool, SendMessage, completion notifications). Elsewhere use the host's subagent feature: each analyst is a subagent whose instructions are the text of `../../agents/pixel-art-analyst.md` after its front matter, then the prompt of step 6; keep the same limits on how many run at once. A host that cannot resume a stopped subagent reruns the batch instead (step 7, "In a new session"). A host with no subagents: stop after step 2 and tell the user to analyze each queued file with the `pixel-art-analysis` skill, one fresh agent session per file (a sheet costs too much context to run several in one session), then to run this skill again for the index.
 
 ## Steps
 

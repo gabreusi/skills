@@ -9,7 +9,7 @@ Running workers in parallel shortens wall-clock time. It doesn't make the work s
 Also free:
 - **Your own parallel tool calls.** Read several files or run several greps in one message.
 - **Working while workers run.** Ground and brief the next task, or review a finished report, instead of idling. This is pipelining.
-- **Cheap read-only fan-out.** Several `Explore` workers on `haiku`, each answering one well-defined question.
+- **Cheap read-only fan-out.** Several read-only workers on the small tier (Claude Code: `Explore` on `haiku`), each answering one well-defined question.
 
 **Paid parallelism.** This adds tokens or risk, so offer it to the user as an option, with an estimate.
 - **Splitting finer to create width.** Each extra worker pays a cold start of about 15–20k tokens, plus the files it re-reads that another worker also reads. The extra cost is roughly (N − 1) × (cold start + shared reads).
@@ -50,10 +50,10 @@ Patterns that look parallel but aren't:
 
 ## Unlocking width cheaply
 
-- **Pilot, then fan out.** For N similar tasks, run one first, usually with `sonnet`. Fix the brief based on what went wrong, then launch the rest, possibly on a cheaper model or effort. This turns N repeated mistakes into one.
+- **Pilot, then fan out.** For N similar tasks, run one first, usually on the mid tier (`sonnet`). Fix the brief based on what went wrong, then launch the rest, possibly on a cheaper model or effort. This turns N repeated mistakes into one.
 - **Contract first.** When parts are coupled through an interface, write the interface yourself or with one worker: types, signatures, stubs and a short spec. Then implementation and tests can run in parallel against it.
 - **Partition by ownership.** Give each worker a directory or module that it alone writes. This beats worktrees, which cost merges and cold builds.
-- **Read-only before write.** Fan out cheap `haiku` research, synthesize it yourself, then run the editing workers with exact pointers.
+- **Read-only before write.** Fan out cheap small-tier research, synthesize it yourself, then run the editing workers with exact pointers.
 
 ## Shared-checkout hazards
 
@@ -65,13 +65,15 @@ Disjoint files aren't enough when parallel workers share one working tree:
 
 ## Forks and caches
 
-- **Fresh subagents of the same type and model** share an identical system prompt and CLAUDE.md prefix, which may be served from cache. Don't count on more sharing than that.
-- **Subagent caches live about 5 minutes,** even on a subscription. Continuing a worker with `SendMessage` is cheap within that window. After it, the worker's whole context is re-read at full input price, and a fresh worker with a tight brief may be cheaper.
-- **A fork** starts cheap because it reads your cache, but it runs on your model and every turn carries your full context. Use one for a short side task that needs the whole conversation. A long fork task costs more than a fresh, cheaper worker with a good brief.
+Cache figures here are Claude Code's; on other hosts assume no cache sharing unless they document it.
+
+- **Fresh subagents of the same type and model** share an identical system prompt and project-instructions prefix, which may be served from cache. Don't count on more sharing than that.
+- **Subagent caches live about 5 minutes,** even on a subscription. Continuing a worker (Claude Code: `SendMessage`) is cheap within that window. After it, the worker's whole context is re-read at full input price, and a fresh worker with a tight brief may be cheaper.
+- **A fork** (Claude Code) starts cheap because it reads your cache, but it runs on your model and every turn carries your full context. Use one for a short side task that needs the whole conversation. A long fork task costs more than a fresh, cheaper worker with a good brief.
 
 ## Agent teams
 
-Prefer subagents. Agent teams are experimental and off by default (`CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`). They cost roughly 7× a single session in plan mode, and once enabled they turn named subagents into teammates. Consider them only when the user has enabled them and the workers truly need to talk to each other, for example adversarial debugging where each challenges the others' hypotheses.
+Prefer subagents. Claude Code's agent teams are experimental and off by default (`CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`). They cost roughly 7× a single session in plan mode, and once enabled they turn named subagents into teammates. Consider them only when the user has enabled them and the workers truly need to talk to each other, for example adversarial debugging where each challenges the others' hypotheses.
 
 ## Batch checklist
 
@@ -82,7 +84,7 @@ Before launching a batch:
 - workers don't commit
 - each report has a short format, since N reports land at once
 - 3 workers by default; more only with clear width and usage headroom
-- for speculative workers: at most 3, and stop the rest with `TaskStop` once one succeeds
+- for speculative workers: at most 3, and stop the rest once one succeeds (Claude Code: `TaskStop`)
 
 After the batch:
 - review each diff

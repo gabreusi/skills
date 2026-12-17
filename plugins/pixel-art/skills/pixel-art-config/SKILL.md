@@ -1,5 +1,5 @@
 ---
-name: config
+name: pixel-art-config
 description: See and change the pixel-art plugin's settings, for the user or for one project - where work folders and finished pieces go, the exported formats (png, jpg, webp, gif, aseprite, numbered frames) and scales, the default pipeline and PixelLab call cap, drawing defaults (size, palette, colours, display scale) and research.
 disable-model-invocation: true
 argument-hint: "[show | <key> [<value>] | reset [<key>] | export <piece> [formats]] [project]"
@@ -10,13 +10,17 @@ argument-hint: "[show | <key> [<value>] | reset [<key>] | export <piece> [format
 Settings live in `config.yaml`, in two scopes: the user's (every project, kept across plugin updates)
 and a project's (`.pixel-art/config.yaml` at the project root, committed so a team shares it). The
 project's value wins over the user's, and the user's over the default. Nothing here is a credential:
-never ask for, read or store a PixelLab token (`/pixel-art:setup` explains how the user adds it).
+never ask for, read or store a PixelLab token (`pixel-art-setup` explains how the user adds it).
 
-Commands (`S` = `${CLAUDE_PLUGIN_ROOT}/skills/pixel-art/scripts`):
+Commands (`S` = the pixel-art skill's scripts: `${CLAUDE_PLUGIN_ROOT}/skills/pixel-art/scripts` in
+Claude Code; in any other agent `<this folder's real path>/../pixel-art/scripts`):
 - `MODE` = `PIXEL_ART_HOME=${CLAUDE_PLUGIN_DATA} uv run --with pyyaml python S/mode.py`
 - `EXPORT` = `PIXEL_ART_HOME=${CLAUDE_PLUGIN_DATA} uv run --with numpy --with pillow --with pyyaml python S/export.py`
 - `FOLDERS` = `PIXEL_ART_HOME=${CLAUDE_PLUGIN_DATA} uv run --with pyyaml python S/work.py`
 
+`${CLAUDE_PLUGIN_DATA}` is filled in by Claude Code only; elsewhere it expands to nothing and the
+scripts find the data folder themselves. Questions are asked with the host's question tool (Claude
+Code: AskUserQuestion); with none, in one message, questions numbered and options lettered.
 Run them from the folder the session started in: relative folders are resolved from there.
 `MODE keys` prints every key with the value in force, the scope it comes from and what it means: it is
 the reference. Read it before answering; do not describe a key from memory.
@@ -50,14 +54,14 @@ accepted. Do not edit `config.yaml` by hand to get around it.
 
 ## With no argument
 1. `MODE where` and `MODE keys`. Show a short table of the values in force and where each comes from.
-2. Ask what to change (AskUserQuestion, one question): "Where files go" · "Formats and scales" ·
+2. Ask what to change (one question): "Where files go" · "Formats and scales" ·
    "Pipeline and PixelLab" · "Drawing defaults and research".
-3. Ask that group's questions in one AskUserQuestion call, the option in force marked "(current)":
+3. Ask that group's questions in one call (or one message), the option in force marked "(current)":
    - **Where files go.** Finished pieces (`output.export_dir`): "pixel-art/ here" · "The folder I am
      in" (`.`) · "One folder for everything" (`<pictures>/pixel-art`; `<pictures>` from
      `xdg-user-dir PICTURES` when that command exists, else `~/Pictures`) · "Leave it in the work folder"
      (`none`). Work files (`output.work_dir`): "pixel-art-work/ here" · "Hidden: .pixel-art-work/" ·
-     "Out of the project" (`user`: the data folder; Claude Code may ask before writing files there).
+     "Out of the project" (`user`: the data folder; the agent may ask before writing files there).
      "Other" is a path.
    - **Formats and scales.** Formats (`output.formats`, multi-select): PNG · GIF (animations) ·
      Aseprite · more (then a second question: JPG · WebP · numbered frames). Scales (`output.scales`):
@@ -69,7 +73,7 @@ accepted. Do not edit `config.yaml` by hand to get around it.
    - **Drawing defaults and research.** One question per key the user wants to change, with options
      from the key's meaning in `MODE keys` (`defaults.size`, `defaults.palette`, `defaults.max_colors`,
      `defaults.display_scale`, `library.study_scope`, `research.allowed`, `research.max_pages`,
-     `research.store`). Bundled palette names: the files in `${CLAUDE_PLUGIN_ROOT}/skills/pixel-art/palettes/`.
+     `research.store`). Bundled palette names: the files in `S/../palettes/`.
 4. The scope (above), then `MODE set` for each answer that differs from the value in force.
 5. Show the result: the changed keys with `MODE get`, and for a folder change `MODE where`.
 

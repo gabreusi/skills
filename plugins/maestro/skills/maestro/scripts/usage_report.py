@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """One line per finished worker: its real size and spend, and the usage window before and after.
 
+Claude Code only: it reads Claude Code's transcripts and the files statusline.py writes. Without them
+(another host, or not enabled) it prints why on one line and exits 0.
+
 Runs as a UserPromptSubmit hook: when the prompt is a task notification in a session that
 loaded maestro, the line is printed and Claude Code adds it to the orchestrator's context,
 so no tool call is spent on it. Enable in ~/.claude/settings.json (<skill-dir>: absolute path of this skill's folder) under hooks.UserPromptSubmit:
@@ -27,7 +30,7 @@ def window_line(since=None, session=None):
     try:
         now = json.loads((HOME / "maestro-usage.json").read_text())
     except (OSError, ValueError):
-        return "usage window unknown (status line not enabled)"
+        return "usage window unknown (Claude Code status line statusline.py not enabled, or not Claude Code)"
     # other sessions write the same files and may report other windows, so keep to this session's rows
     rows = []
     try:
@@ -86,6 +89,8 @@ def main():
         args = ap.parse_args()
         slug = re.sub(r"[^A-Za-z0-9]", "-", str(Path(args.project_dir).resolve()))
         mains = sorted((HOME / "projects" / slug).glob("*.jsonl"), key=lambda p: p.stat().st_mtime)
+        if args.ids and not mains:
+            print(f"no Claude Code transcripts for this project ({HOME / 'projects' / slug}): worker sizes need Claude Code")
         if not args.ids or not mains:
             print(window_line())
             return

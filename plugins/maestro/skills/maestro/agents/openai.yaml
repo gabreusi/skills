@@ -1,0 +1,5 @@
+interface:
+  display_name: "Maestro"
+  short_description: "Orchestrate project work through subagents"
+policy:
+  allow_implicit_invocation: false

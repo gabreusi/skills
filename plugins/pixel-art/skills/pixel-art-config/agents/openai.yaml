@@ -1,0 +1,5 @@
+interface:
+  display_name: "Pixel art config"
+  short_description: "See and change pixel-art settings"
+policy:
+  allow_implicit_invocation: false

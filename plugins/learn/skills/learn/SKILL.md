@@ -7,6 +7,8 @@ argument-hint: "What would you like to learn about?"
 
 The user has asked you to teach them something. This is a stateful request - they intend to learn the topic over multiple sessions.
 
+Host note: `${CLAUDE_SKILL_DIR}` below is Claude Code's path to the folder this SKILL.md is in; other agents use that folder's path. The topic is the text the user gave with the request (Claude Code: `/learn:learn <topic>`).
+
 ## Teaching Workspace
 
 Treat the current directory as a teaching workspace. The state of their learning is captured in this directory in several files:

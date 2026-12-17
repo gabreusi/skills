@@ -10,7 +10,9 @@ One-rule entries, each with its measured scope, its numbers, 1-3 pieces of evide
 words and its failure modes. Load only what fits.
 
 All commands run from this folder: `PIXEL_ART_HOME=${CLAUDE_PLUGIN_DATA} uv run scripts/lib.py <command>`.
-The pixel-art skill calls it by path; this skill is user-invoked only (`/pixel-art:pixel-art-library`).
+`${CLAUDE_PLUGIN_DATA}` is filled in by Claude Code only; in any other agent it expands to nothing and
+`lib.py` finds the user's data folder itself.
+The pixel-art skill calls it by path; this skill is user-invoked only (`pixel-art-library`).
 Queries merge the plugin's entries with the user's and the project's local rules (`local/...` ids)
 and leave out entries those scopes disabled; see `scripts/lib.py --help`.
 

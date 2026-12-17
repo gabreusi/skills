@@ -89,9 +89,9 @@ Plugin `commands/` are the older format, so there are none.
 | Component | Kind | Invoked by | Notes |
 |---|---|---|---|
 | `skills/pixel-art` | skill | model | the one entry skill; section 0 resolves the mode (by hand unless PixelLab was asked for); sections 1-8 are the manual pipeline, section 9 the PixelLab option; routes to the playbooks (`playbooks/INDEX.md`), including critique, study and library management |
-| `skills/setup` | skill | user (`/pixel-art:setup [check]`) | optional: checks the machine (`doctor.py`: a test piece drawn and exported in every format), shows where files go, asks where finished pieces and work files go, extra formats and the default mode, and saves the answers in the user or project scope; for the PixelLab option, tells the user the `claude mcp add` command and checks access with the balance tool (section 18) |
-| `skills/config` | skill | user (`/pixel-art:config [show \| key [value] \| reset [key] \| export piece]`) | shows and changes any single key (`mode.py keys`, `get`, `set`, `unset`), for the user or the project; exports an older piece again in other formats (section 18) |
-| `skills/pixel-art-library` | skill | user (`/pixel-art:pixel-art-library`) | the pixel-art skill calls `lib.py` by path; its description costs no context |
+| `skills/pixel-art-setup` | skill | user (`pixel-art-setup [check]`) | optional: checks the machine (`doctor.py`: a test piece drawn and exported in every format), shows where files go, asks where finished pieces and work files go, extra formats and the default mode, and saves the answers in the user or project scope; for the PixelLab option, tells the user the `claude mcp add` command and checks access with the balance tool (section 18) |
+| `skills/pixel-art-config` | skill | user (`pixel-art-config [show \| key [value] \| reset [key] \| export piece]`) | shows and changes any single key (`mode.py keys`, `get`, `set`, `unset`), for the user or the project; exports an older piece again in other formats (section 18) |
+| `skills/pixel-art-library` | skill | user (`pixel-art-library`) | the pixel-art skill calls `lib.py` by path; its description costs no context |
 | `skills/pixel-art-analysis` | skill | model | "analyze this reference": the heavy path, a 5-7k-word sheet per image |
 | `skills/pixel-art-analysis-batch` | skill | user | a collection of references, one analyst agent per file |
 | `agents/pixel-art-maker` | agent (Bash, Read, Write, Edit), the session's model | the session, optionally | draws one whole manual piece; never a required stage (section 16) |
@@ -111,7 +111,7 @@ it is read.
 | Scope | Where | Written at run time | Holds |
 |---|---|---|---|
 | plugin | `${CLAUDE_PLUGIN_ROOT}` (the versioned install folder) | never (maintainers only: `lib.py build --plugin`, `lib.py assets`) | skills, scripts, the library, palettes |
-| user | `PIXEL_ART_HOME`, else `CLAUDE_PLUGIN_DATA`, else derived `~/.claude/plugins/data/<plugin>-<marketplace>/`, else `${XDG_DATA_HOME:-~/.local/share}/pixel-art/` | yes | `config.yaml`, `library/`, `palettes/`, `constructions/`, `exemplars/`, `cache/` |
+| user | `PIXEL_ART_HOME`, else `CLAUDE_PLUGIN_DATA`, else derived `~/.claude/plugins/data/<plugin>-<marketplace>/`, else `${XDG_DATA_HOME:-~/.local/share}/pixel-art/` (or an existing Claude Code data folder, below) | yes | `config.yaml`, `library/`, `palettes/`, `constructions/`, `exemplars/`, `cache/` |
 | project | nearest `.pixel-art/` from the working directory upward (`PIXEL_ART_PROJECT` overrides); created at `CLAUDE_PROJECT_DIR`, else the git root, else the working directory | yes | `config.yaml`, `library/`, `palettes/`, `constructions/` (no cache, no images: it is committed) |
 
 Precedence: project over user over plugin, for config keys (deep merge), for library ids and for
@@ -123,7 +123,10 @@ is the plugin identifier with every character other than a letter, digit, `_` or
 `-`). It is substituted in skill bodies but not present in the environment of Bash commands. Hence
 `SKILL.md` prefixes script calls with `PIXEL_ART_HOME=${CLAUDE_PLUGIN_DATA}`, and the scripts also
 derive the same folder from their own install path (`scopes._plugin_data_from_install`) when the
-prefix is missing. The XDG fallback is for runs outside an installed plugin (development).
+prefix is missing. The XDG fallback is for runs outside an installed plugin: development, and every
+agent other than Claude Code (skills linked by the repository's `install.py`), where the prefix expands
+to nothing. There, with `XDG_DATA_HOME` unset and no `~/.local/share/pixel-art/` yet, an existing Claude
+Code data folder of this plugin is used instead, so all agents on a machine share one user scope.
 
 Implementation: `skills/pixel-art/scripts/scopes.py` (`user_dir`, `project_dir`, `project_root`,
 `load_config`, `validate_config`, `cache_dir`); `lib.py` loads it by path. Tests: `tests/test_mode.py`.

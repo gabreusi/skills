@@ -1,6 +1,6 @@
 ---
 name: pixel-art
-description: Makes pixel art of any kind and size (icons, items, props, characters, animations, tiles, isometric pieces, scenes) by drawing it with code. The agent writes its own art direction, splits the piece into elements, builds each with the method that suits it (hand-drawn ASCII, masks and polygons, organic strokes and stamps, a 3D raymarcher, traced references and a code mannequin, SVG rasterized by coverage vote, YAML specs), and checks its own work with detectors and zoomed inspection; a blind critic judges it when the user asks. PixelLab is an optional generator, used only when the user asks for it (/pixel-art:setup connects it). It also critiques a piece, or studies one the user likes into rules of their own library. Use whenever a request involves pixel art, sprites, tilesets or retro assets.
+description: Makes pixel art of any kind and size (icons, items, props, characters, animations, tiles, isometric pieces, scenes) by drawing it with code. The agent writes its own art direction, splits the piece into elements, builds each with the method that suits it (hand-drawn ASCII, masks and polygons, organic strokes and stamps, a 3D raymarcher, traced references and a code mannequin, SVG rasterized by coverage vote, YAML specs), and checks its own work with detectors and zoomed inspection; a blind critic judges it when the user asks. PixelLab is an optional generator, used only when the user asks for it (pixel-art-setup connects it). It also critiques a piece, or studies one the user likes into rules of their own library. Use whenever a request involves pixel art, sprites, tilesets or retro assets.
 ---
 
 # pixel-art
@@ -9,12 +9,35 @@ You make the art decisions, code renders them, and you look at every render befo
 `../../DESIGN.md` (sections 2, 15, 16, 17). Craft rules: `../pixel-art-library/scripts/lib.py query`,
 never whole sheets. Paths are relative to this folder (`<skill>`).
 
+**Every piece, in this order; skip none** (details in the sections named). First read this whole file,
+to its last line, and the playbook for the piece's class: steps 5-7 are only described further down.
+1. `scripts/mode.py resolve` (section 0); keep its `report:` line.
+2. `scripts/work.py new` (section 2): the work folder, with `make.py`, `art-direction.md` and `state.md`; save `brief.md` there.
+3. `scripts/exemplar.py list`; `scripts/construction.py find` for each main subject, then the `lib.py query` it prints (section 3).
+4. Draw in that folder's `make.py`, with pixkit (`Piece`, layers, `grid.from_ascii`, ...), ending in `piece.export("out")`.
+   Never a script of your own that writes PNGs: the checks, snapshot and ship read what `export` writes.
+5. Look at the renders (1x, 4x, crops) and revise; then `scripts/check.py` (and `selfcheck.py` with a rule block) on `out/<n>-1x.png`.
+6. `scripts/rounds.py snapshot`, then `scripts/rounds.py ship`: the only way a piece reaches the export folder.
+7. Report as section 8 says, last line the `report:` line.
+
+**Any agent** (Claude Code, Codex, Gemini CLI, Cursor, OpenCode...). Take `<skill>` as this folder's real
+path (`realpath`), so `../` paths reach the plugin when the skill is installed as a link.
+`${CLAUDE_PLUGIN_DATA}` is filled in by Claude Code only; elsewhere it expands to nothing and the scripts
+find the user's data folder themselves (`mode.py where` shows it). The agents named here
+(`pixel-art-judge`, `-maker`, `-fixer`, `-researcher`) are role files, `../../agents/<name>.md`: start
+one with your host's subagent feature (Claude Code: the Agent tool, that agent type; elsewhere: a new
+subagent given the file's text after its front matter as instructions, the real path of each skill
+its front matter lists under `skills:` (to read that SKILL.md first) or of this skill, then the task). With no
+subagents, do the role yourself and say so in the report; a judge's verdict is then not blind. The
+skills named here (`pixel-art-setup`, `pixel-art-config`) run the host's way (Claude Code:
+`/pixel-art:<name>`; Codex: `$<name>`).
+
 ## 0. Pipeline: by hand, unless PixelLab is asked for (first, every request)
 The skill draws the piece itself, by code: sections 1-8 are that pipeline and it is the default. PixelLab is
 an option (section 9), used only when the user says "with PixelLab" in the request or saved it as their mode
-with `/pixel-art:setup`. PixelLab tools being connected is not a reason to use it.
+with `pixel-art-setup`. PixelLab tools being connected is not a reason to use it.
 `PIXEL_ART_HOME=${CLAUDE_PLUGIN_DATA} python <skill>/scripts/mode.py resolve --tools <yes|no> [--request manual|pixellab]`
-`--tools yes` when tools named `mcp__pixellab__*` are in your tool list; `--request` only when the user
+`--tools yes` when the PixelLab MCP server's tools are in your tool list (Claude Code: `mcp__pixellab__*`); `--request` only when the user
 said "by hand" or "with PixelLab". It answers `manual` unless PixelLab was asked for; `ask`: ask the user
 once, by hand first. The final report ends with the `report:` line. Never switch pipeline silently, in either direction: do not start
 PixelLab on a request that did not ask for it, and when PixelLab was asked for and fails, ask before going
@@ -38,7 +61,7 @@ took. Do not ask the user for decisions you can make and test.
   sheet and a GIF), in the formats of `output.formats`. Where both folders are: `mode.py where`. Another
   format or place for one piece ("as Aseprite", "save it in assets/ui"): `scripts/export.py WORK --formats
   aseprite --to <dir>`. A lasting change ("always put my art in ..."): `mode.py set --scope user <key>
-  <value>` (keys: `mode.py keys`), or `/pixel-art:config`.
+  <value>` (keys: `mode.py keys`), or `pixel-art-config`.
 - Run code with `PYTHONPATH=<skill>/scripts` and `<skill>/.venv/bin/python` if it exists, else
   `uv run --with numpy --with pillow --with pyyaml python`. Prefix script calls with
   `PIXEL_ART_HOME=${CLAUDE_PLUGIN_DATA}` (config and local rules). No images in a git repository.
@@ -193,7 +216,7 @@ Only when section 0 resolved `pixellab`. PixelLab draws, you direct and refine. 
 Faces, hands, anatomy: PixelLab inpaint/edit; pixel defects: `patch.py`; a still-region fix goes to every
 frame (`frames.py propagate`; `flicker` must not grow). Playbooks: `character-8dir-walk-pixellab.md`,
 `object-pixellab.md`, `tiles-pixellab.md`, and the last part of `asset-set.md`. Tools missing: say so, and
-offer to go on by hand or `/pixel-art:setup`. Never ask for, read or print a PixelLab token.
+offer to go on by hand or `pixel-art-setup`. Never ask for, read or print a PixelLab token.
 
 ## Files
 `playbooks/` (INDEX.md), `references/` (workflow, critic, methods, trace, checks, pixellab-prompts), `templates/` (make.py,

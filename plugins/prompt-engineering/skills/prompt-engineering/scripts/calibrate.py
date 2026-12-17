@@ -72,7 +72,8 @@ def main():
     root = Path.home() / ".claude" / "projects" / re.sub(r"[^A-Za-z0-9]", "-", str(Path(args.project_dir).resolve()))
     files = sorted(list(root.glob("*.jsonl")) + list(root.glob("*/subagents/*.jsonl")), key=lambda p: p.stat().st_mtime)[-args.last:]
     if not files:
-        print(f"no transcripts under {root}; use the defaults in this script's docstring")
+        print(f"no Claude Code transcripts under {root} (other agents keep none there); "
+              "use calibration-log.jsonl or the defaults in this script's docstring")
         return
 
     floor = {"subagent": [], "main": []}
